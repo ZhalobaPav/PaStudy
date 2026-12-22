@@ -55,6 +55,14 @@ public class AssignmentRepository: IAssignmentRepository
         await _dbContext.SaveChangesAsync(ct);
         return section;
     }
+    public async Task<int?> GetSectionCourseIdAsync(int sectionId, CancellationToken ct = default)
+    {
+        return await _dbContext.Set<Section>()
+            .AsNoTracking()
+            .Where(s => s.Id == sectionId)
+            .Select(s => (int?)s.CourseId)
+            .FirstOrDefaultAsync(ct);
+    }
     public async Task<ImmutableArray<SectionDto>> GetSectionsAsync(int courseId, CancellationToken cancellationToken, ClaimsPrincipal user)
     {
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);

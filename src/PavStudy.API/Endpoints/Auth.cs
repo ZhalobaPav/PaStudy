@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using PaStudy.Core.Helpers.DTOs.Identity;
 using PaStudy.Core.Helpers.DTOs.Users;
+using PaStudy.Core.Helpers.StaticData;
 using PaStudy.Infrastructure.ConfigureDependencies;
 using PaStudy.Infrastructure.Models;
 using PaStudy.Infrastructure.Services;
@@ -12,13 +13,19 @@ public class Auth : EndpointGroupBase
 {
     public override void Map(WebApplication app)
     {
-        app.MapGroup(this)
+        var group = app.MapGroup(this);
+
+        group
             .MapPost(Login, "login")
             .MapPost(Register, "register")
-            .MapPost(GoogleLogin, "google-login")
+            .MapPost(GoogleLogin, "google-login");
+
+        // Only teachers may create accounts in bulk (including other teachers).
+        group.MapGroup("")
+            .RequireAuthorization(policy => policy.RequireRole(BaseConsts.TeacherRole))
             .MapPost(BulkRegister, "bulk-register");
     }
-    
+
 
     public async Task<IResult> Login(LoginUserDto model, IdentityService identityService)
     {
@@ -44,6 +51,9 @@ public class Auth : EndpointGroupBase
 
     public async Task<IResult> Register(CreateUserDto model, IdentityService identityService)
     {
+        // Public self-registration must never grant elevated roles: ignore the client-supplied role.
+        model.Role = UserRole.Student;
+
         var result = await identityService.RegisterUserAsync(model);
 
         if (!result.Succeeded)

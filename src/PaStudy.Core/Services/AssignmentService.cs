@@ -32,7 +32,16 @@ public class AssignmentService: IAssignmentService
     public async Task<BaseResponse<Assignment>> CreateAssignmentAsync(CreateAssignmentDto dto, string userId)
     {
         var teacher = await _teacherRepository.GetByUserIdAsync(userId);
-        if (teacher == null) BaseResponse<Assignment>.Failure("Teacher not found");
+        if (teacher == null)
+            return BaseResponse<Assignment>.Failure("Teacher not found");
+
+        var courseId = await _assignmentRepository.GetSectionCourseIdAsync(dto.SectionId);
+        if (courseId == null)
+            return BaseResponse<Assignment>.Failure("Section not found");
+
+        var hasAccess = await _teacherRepository.CanTeacherManageCourse(teacher.Id, courseId.Value);
+        if (!hasAccess)
+            return BaseResponse<Assignment>.Failure("Teacher has no access to this course");
 
         var assignment = _assignmentFactory.CreateAssignment(dto);
         var result = await _assignmentRepository.CreateAsync(assignment);
@@ -42,10 +51,12 @@ public class AssignmentService: IAssignmentService
     public async Task<BaseResponse<Section>> CreateSectionAsync(CreateSectionDto dto, string userId)
     {
         var teacher = await _teacherRepository.GetByUserIdAsync(userId);
-        if (teacher == null) BaseResponse<Section>.Failure("Teacher not found");
+        if (teacher == null)
+            return BaseResponse<Section>.Failure("Teacher not found");
 
         var hasAccess = await _teacherRepository.CanTeacherManageCourse(teacher.Id, dto.CourseId);
-        if (!hasAccess) BaseResponse<Section>.Failure("Teacher has no access to this course");
+        if (!hasAccess)
+            return BaseResponse<Section>.Failure("Teacher has no access to this course");
 
         var section = dto.ToSectionEntity();
         var result = await _assignmentRepository.CreateSectionAsync(section);

@@ -15,13 +15,20 @@ public class Submission : EndpointGroupBase
 {
     public override void Map(WebApplication app)
     {
-        app.MapGroup(this).RequireAuthorization()
+        var group = app.MapGroup(this).RequireAuthorization();
+
+        group
             .MapGet(GetSubmissionsByAssignmentId)
             .MapGet(GetSubmissionById, "/{id}")
             .MapGet(GetStudentAwnsers, "quizAttempt/{attemptId}")
             .MapPost(SubmitAssignment)
-            .MapPost(SubmitAssignmentDev, "dev-submit/{userId}")
             .MapPut(GradeSubmissionTask);
+
+        // Lets the caller submit on behalf of any user: never expose it outside local development.
+        if (app.Environment.IsDevelopment())
+        {
+            group.MapPost(SubmitAssignmentDev, "dev-submit/{userId}");
+        }
     }
 
     public async Task<IResult> SubmitAssignment(CreateSubmissionDto dto, ISubmissionService submissionService, ClaimsPrincipal user)
@@ -127,7 +134,7 @@ public class Submission : EndpointGroupBase
 
     public static async Task<IResult> SubmitAssignmentDev(
     [FromBody] CreateSubmissionDto dto,
-    [FromRoute] string userId, // Передаємо в Postman через URL: ?userId=твій-guid
+    [FromRoute] string userId, // Dev only: POST /api/Submission/dev-submit/{userId}
     ISubmissionService submissionService)
     {
         if (string.IsNullOrEmpty(userId))

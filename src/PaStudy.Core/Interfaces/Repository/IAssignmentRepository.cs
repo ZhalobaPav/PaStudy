@@ -17,6 +17,7 @@ public interface IAssignmentRepository
     Task<ImmutableArray<SectionDto>> GetSectionsAsync(int courseId, CancellationToken cancellationToken, ClaimsPrincipal user);
     Task<Assignment> CreateAsync(Assignment assignment, CancellationToken ct = default);
     Task<Section> CreateSectionAsync(Section section, CancellationToken ct = default);
+    Task<int?> GetSectionCourseIdAsync(int sectionId, CancellationToken ct = default);
     Task AddAttachmentsToAssignment(ICollection<CreateAttachmentDto> createAttachmentDtoList, int assignmentId);
     Task<StudentQuizDto?> GetQuizForPassingAsync(int quizId, CancellationToken cancellation);
     Task<string> SaveFileAsync(IFormFile file);
