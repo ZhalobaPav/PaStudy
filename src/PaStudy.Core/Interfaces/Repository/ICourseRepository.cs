@@ -9,6 +9,7 @@ using System.Security.Claims;
 
 namespace PaStudy.Core.Interfaces.Repository
 {
+    // ARCH-DEVIATION AD-03: ClaimsPrincipal must not leave the API layer; pass userId instead.
     public interface ICourseRepository
     {
         Task<ImmutableArray<CourseDto>> GetCourses(CancellationToken cancellationToken, CourseFilter courseFilter, ClaimsPrincipal user);

@@ -24,6 +24,7 @@ public class StudentRepository: IStudentRepository
         _userManager = userManager;
     }
 
+    // ARCH-DEVIATION AD-14: business checks belong in a Core service.
     public async Task<Student> CreateStudentAsync(Student student)
     {
         var students = _context.Set<Student>();

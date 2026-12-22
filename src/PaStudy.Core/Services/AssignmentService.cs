@@ -10,6 +10,7 @@ using PaStudy.Core.Interfaces.Service;
 
 namespace PaStudy.Core.Services;
 
+// ARCH-DEVIATION AD-17: failures should be domain exceptions, not a result object.
 public class AssignmentService: IAssignmentService
 {
     private readonly IAssignmentRepository _assignmentRepository;

@@ -7,6 +7,7 @@ using System.Collections.Immutable;
 
 namespace PaStudy.Infrastructure.Services;
 
+// ARCH-DEVIATION AD-21: service is in the wrong layer.
 public class AttachmentService: IAttachmentService
 {
     private readonly PaStudyDbContext _context;

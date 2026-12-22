@@ -7,6 +7,7 @@ using System.Security.Claims;
 
 namespace PavStudy.API.Endpoints;
 
+// ARCH-DEVIATION AD-16: handled per endpoint; should be one global exception handler.
 public class Overview : EndpointGroupBase
 {
     public override void Map(WebApplication app)

@@ -19,6 +19,7 @@ using System.Security.Claims;
 
 namespace PaStudy.Infrastructure.Repositories;
 
+// ARCH-DEVIATION AD-15: repositories must not depend on other repositories.
 public class CourseRepository : ICourseRepository
 {
     private readonly PaStudyDbContext _context;
@@ -109,6 +110,7 @@ public class CourseRepository : ICourseRepository
         })
         .ToImmutableArrayAsync(ct);
     }
+    // ARCH-DEVIATION AD-11: access rules belong in a Core CourseService.
     public async Task<ImmutableArray<NoteDto>> GetNotesAsync(int courseId, CancellationToken cancellationToken, ClaimsPrincipal user, BaseFilterRequest filter)
     {
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -169,6 +171,7 @@ public class CourseRepository : ICourseRepository
         return results.ToImmutableArray();
     }
 
+    // ARCH-DEVIATION AD-11: access rules belong in a Core CourseService.
     public async Task<CourseResponseDto> CreateCourseAsync(CreateCourseDto dto, ClaimsPrincipal user, CancellationToken ct)
     {
         Teacher? teacher;
@@ -241,6 +244,7 @@ public class CourseRepository : ICourseRepository
         return teacherCourseIds;
     }
 
+    // ARCH-DEVIATION AD-11: access rules belong in a Core CourseService.
     public async Task UpdateCourseAsync(UpdateCourseDto updateCourseDto, ClaimsPrincipal user, CancellationToken ct)
     {
         var course = await _context.Set<Course>()

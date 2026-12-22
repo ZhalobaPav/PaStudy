@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.SignalR;
 using PaStudy.Core.Interfaces.Repository;
 
 namespace PaStudy.NotificationService;
+// ARCH-DEVIATION AD-23: should rely on Contracts messages, not Core repositories.
 [Authorize]
 public class NotificationHub: Hub
 {

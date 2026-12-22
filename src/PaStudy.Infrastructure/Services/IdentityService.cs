@@ -17,6 +17,7 @@ using System.Text;
 
 namespace PaStudy.Infrastructure.Services;
 
+// ARCH-DEVIATION AD-06: should be used through an IIdentityService interface declared in Core.
 public class IdentityService
 {
     private readonly UserManager<ApplicationUser> _userManager;

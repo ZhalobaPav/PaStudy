@@ -56,6 +56,7 @@ public class NotificationRepository: INotificationRepository
 
     // PaStudy.Infrastructure.Repositories.NotificationRepository.cs
 
+    // ARCH-DEVIATION AD-14: business checks belong in a Core service.
     public async Task<(bool Success, int? CourseId)> RespondToInvitationAsync(
         int notificationId,
         string userId,

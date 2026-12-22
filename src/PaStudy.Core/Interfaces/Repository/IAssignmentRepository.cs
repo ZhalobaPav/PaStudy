@@ -10,6 +10,7 @@ using System.Security.Claims;
 
 namespace PaStudy.Core.Interfaces.Repository;
 
+// ARCH-DEVIATION AD-03: ClaimsPrincipal must not leave the API layer; pass userId instead.
 public interface IAssignmentRepository
 {
     Task<ImmutableArray<AssignmentDto>> GetAssignmentsAsync(int courseId, CancellationToken cancellationToken);
@@ -20,6 +21,7 @@ public interface IAssignmentRepository
     Task<int?> GetSectionCourseIdAsync(int sectionId, CancellationToken ct = default);
     Task AddAttachmentsToAssignment(ICollection<CreateAttachmentDto> createAttachmentDtoList, int assignmentId);
     Task<StudentQuizDto?> GetQuizForPassingAsync(int quizId, CancellationToken cancellation);
+    // ARCH-DEVIATION AD-02: IFormFile is an ASP.NET type; Core should accept a Stream and metadata.
     Task<string> SaveFileAsync(IFormFile file);
     Task DeleteAssignmentAsync(int assignmentId, ClaimsPrincipal user);
 }

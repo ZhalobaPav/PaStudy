@@ -5,6 +5,7 @@ using PavStudy.API.Extensions;
 
 namespace PavStudy.API.Endpoints;
 
+// ARCH-DEVIATION AD-16: handled per endpoint; should be one global exception handler.
 public class Category : EndpointGroupBase
 {
     public override void Map(WebApplication app)

@@ -13,6 +13,7 @@ using System.Security.Claims;
 
 namespace PavStudy.API.Endpoints;
 
+// ARCH-DEVIATION AD-16: handled per endpoint; should be one global exception handler.
 public class Courses : EndpointGroupBase
 {
 
@@ -41,6 +42,7 @@ public class Courses : EndpointGroupBase
         return await repository.GetNotesAsync(courseId, cancellationToken, user, courseFilter);
     }
 
+    // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<IResult> GetStudentsGradebook(int courseId, CancellationToken ct, IEnrollmentRepository repository)
     {
         try
@@ -60,6 +62,7 @@ public class Courses : EndpointGroupBase
     }
 
 
+    // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<IResult> CreateCourseAsync(CreateCourseDto dto, CancellationToken cancellationToken, ICourseRepository repository, ClaimsPrincipal user)
     {
         try
@@ -76,6 +79,8 @@ public class Courses : EndpointGroupBase
             return Results.Problem(ex.Message);
         }
     }
+    // ARCH-DEVIATION AD-07: business logic belongs in a Core service.
+    // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<IResult> BulkCreateCoursesAsync(List<CreateCourseDto> dtos, CancellationToken cancellationToken, ICourseRepository repository, ClaimsPrincipal user)
     {
         try
@@ -109,6 +114,7 @@ public class Courses : EndpointGroupBase
         }
     }
 
+    // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<IResult> EnrollToCourse(int id, CancellationToken cancellationToken, IEnrollmentRepository repository, ClaimsPrincipal user)
     {
         try
@@ -125,6 +131,7 @@ public class Courses : EndpointGroupBase
             return Results.NotFound(ex.Message);
         }
     }
+    // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<IResult> UpdateCourse(UpdateCourseDto courseDto, CancellationToken ct, ICourseRepository repository, ClaimsPrincipal user)
     {
         try
@@ -143,6 +150,7 @@ public class Courses : EndpointGroupBase
     }
     public record BulkEnrollmentDto(int CourseId, List<string> Emails);
 
+    // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<IResult> BulkEnroll(
         BulkEnrollmentDto dto,
         CancellationToken cancellationToken,

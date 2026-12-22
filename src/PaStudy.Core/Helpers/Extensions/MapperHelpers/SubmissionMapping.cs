@@ -7,6 +7,7 @@ namespace PaStudy.Core.Helpers.Extensions.MapperHelpers;
 
 public static class SubmissionMapping
 {
+    // ARCH-DEVIATION AD-03: ClaimsPrincipal must not leave the API layer; pass userId instead.
     public static TaskSubmissionDto MapToTaskDto(Submission s, ClaimsPrincipal user)
     {
         var taskSub = s as TaskSubmission;

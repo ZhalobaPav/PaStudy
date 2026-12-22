@@ -11,6 +11,7 @@ using System.Security.Claims;
 
 namespace PavStudy.API.Endpoints;
 
+// ARCH-DEVIATION AD-16: handled per endpoint; should be one global exception handler.
 public class Submission : EndpointGroupBase
 {
     public override void Map(WebApplication app)
@@ -50,6 +51,7 @@ public class Submission : EndpointGroupBase
             return Results.StatusCode(500);
         }
     }
+    // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<IResult> GetSubmissionById(int id, ISubmissionRepository submissionService, ClaimsPrincipal user)
     {
         try
@@ -68,6 +70,7 @@ public class Submission : EndpointGroupBase
             return Results.StatusCode(500);
         }
     }
+    // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<IResult> GetSubmissionsByAssignmentId([AsParameters] SubmissionFilter filter, ISubmissionRepository submissionService, ClaimsPrincipal user)
     {
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -88,6 +91,8 @@ public class Submission : EndpointGroupBase
         }
     }
 
+    // ARCH-DEVIATION AD-07: business logic belongs in a Core service.
+    // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<IResult> GetStudentAwnsers(int attemptId, ClaimsPrincipal user, IQuizRepository quizRepository)
     {
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -110,6 +115,7 @@ public class Submission : EndpointGroupBase
         }
 
     }
+    // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<IResult> GradeSubmissionTask(GradeSubmissionDto dto, ISubmissionRepository submissionRepository, ClaimsPrincipal user)
     {
         try

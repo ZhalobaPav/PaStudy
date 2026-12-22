@@ -9,6 +9,7 @@ using PavStudy.API.Extensions;
 
 namespace PavStudy.API.Endpoints;
 
+// ARCH-DEVIATION AD-06: should be used through an IIdentityService interface declared in Core.
 public class Auth : EndpointGroupBase
 {
     public override void Map(WebApplication app)
@@ -27,6 +28,7 @@ public class Auth : EndpointGroupBase
     }
 
 
+    // ARCH-DEVIATION AD-17: failures should be domain exceptions, not a result object.
     public async Task<IResult> Login(LoginUserDto model, IdentityService identityService)
     {
         var result = await identityService.LoginAsync(model);
@@ -49,6 +51,7 @@ public class Auth : EndpointGroupBase
         return Results.Ok(result);
     }
 
+    // ARCH-DEVIATION AD-07: business logic belongs in a Core service.
     public async Task<IResult> Register(CreateUserDto model, IdentityService identityService)
     {
         // Public self-registration must never grant elevated roles: ignore the client-supplied role.
@@ -64,6 +67,7 @@ public class Auth : EndpointGroupBase
         return Results.Ok("User registered successfully.");
     }
 
+    // ARCH-DEVIATION AD-07: business logic belongs in a Core service.
     public async Task<IResult> BulkRegister(List<CreateUserDto> models, IdentityService identityService)
     {
         if (models == null || !models.Any())

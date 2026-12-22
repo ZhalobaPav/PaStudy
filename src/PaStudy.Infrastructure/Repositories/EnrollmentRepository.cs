@@ -19,6 +19,7 @@ public class EnrollmentRepository: IEnrollmentRepository
         _dbContext = dbContext;
     }
 
+    // ARCH-DEVIATION AD-12: enrollment rules belong in a Core EnrollmentService.
     public async Task<bool> CreateEnrollmentAsync(int courseId, ClaimsPrincipal user, CancellationToken cancellationToken)
     {
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -76,6 +77,7 @@ public class EnrollmentRepository: IEnrollmentRepository
             .ToListAsync(cancellationToken);
     }
 
+    // ARCH-DEVIATION AD-12: enrollment rules belong in a Core EnrollmentService.
     public async Task<BulkEnrollmentResult> BulkEnrollStudentsByEmailsAsync(
     int courseId,
     List<string> emails,

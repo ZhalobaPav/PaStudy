@@ -3,6 +3,7 @@ using System.Security.Claims;
 
 namespace PaStudy.Core.Interfaces.Repository;
 
+// ARCH-DEVIATION AD-03: ClaimsPrincipal must not leave the API layer; pass userId instead.
 public interface IEnrollmentRepository
 {
     Task<bool> CreateEnrollmentAsync(int courseId, ClaimsPrincipal user, CancellationToken cancellationToken);

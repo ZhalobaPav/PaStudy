@@ -25,6 +25,7 @@ builder.Services.AddCors(opt =>
     });
 });
 var app = builder.Build();
+// ARCH-DEVIATION AD-16: handled per endpoint; should be one global exception handler.
 app.UseSerilogRequestLogging();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

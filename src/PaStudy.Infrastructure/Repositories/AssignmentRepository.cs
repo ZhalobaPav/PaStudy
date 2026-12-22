@@ -22,6 +22,7 @@ using System.Security.Claims;
 
 namespace PaStudy.Infrastructure.Repositories;
 
+// ARCH-DEVIATION AD-15: repositories must not depend on other repositories.
 public class AssignmentRepository: IAssignmentRepository
 {
     private readonly PaStudyDbContext _dbContext;
@@ -63,6 +64,7 @@ public class AssignmentRepository: IAssignmentRepository
             .Select(s => (int?)s.CourseId)
             .FirstOrDefaultAsync(ct);
     }
+    // ARCH-DEVIATION AD-13: access checks and file storage do not belong in a repository.
     public async Task<ImmutableArray<SectionDto>> GetSectionsAsync(int courseId, CancellationToken cancellationToken, ClaimsPrincipal user)
     {
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -154,6 +156,7 @@ public class AssignmentRepository: IAssignmentRepository
         return await _dbContext.Set<Assignment>().Where(a => a.Section.CourseId == courseId).Select(a => a.ToAssignmentDto())
             .ToImmutableArrayAsync(cancellationToken);
     }
+    // ARCH-DEVIATION AD-13: access checks and file storage do not belong in a repository.
     public async Task AddAttachmentsToAssignment(ICollection<CreateAttachmentDto> createAttachmentDtoList, int assignmentId)
     {
         var assignment = await _dbContext.Set<Assignment>()
@@ -168,6 +171,7 @@ public class AssignmentRepository: IAssignmentRepository
         }
         await _dbContext.SaveChangesAsync();
     }
+    // ARCH-DEVIATION AD-13: access checks and file storage do not belong in a repository.
     public async Task<string> SaveFileAsync(IFormFile file)
     {
         var fileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
@@ -353,6 +357,7 @@ public class AssignmentRepository: IAssignmentRepository
 
         return dto;
     }
+    // ARCH-DEVIATION AD-13: access checks and file storage do not belong in a repository.
     public async Task DeleteAssignmentAsync(int assignmentId, ClaimsPrincipal user)
     {
         var assignment = await _dbContext.Set<Assignment>()

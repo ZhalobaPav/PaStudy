@@ -9,6 +9,7 @@ using System.Security.Claims;
 
 namespace PaStudy.Infrastructure.Services;
 
+// ARCH-DEVIATION AD-21: service is in the wrong layer.
 public class OverviewService: IOverviewService
 {
     private readonly ICourseRepository _courseRepository;

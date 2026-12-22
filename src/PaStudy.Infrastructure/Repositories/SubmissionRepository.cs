@@ -22,6 +22,7 @@ using System.Security.Claims;
 
 namespace PaStudy.Infrastructure.Repositories;
 
+// ARCH-DEVIATION AD-15: repositories must not depend on other repositories.
 public class SubmissionRepository: ISubmissionRepository
 {
     private readonly PaStudyDbContext _dbContext;
@@ -98,6 +99,7 @@ public class SubmissionRepository: ISubmissionRepository
             .ToImmutableArrayAsync(cancellationToken);
     }
 
+    // ARCH-DEVIATION AD-10: access checks, grading and progress rules belong in Core services.
     public async Task<TaskSubmissionDto> GradeSubmissionAsync(GradeSubmissionDto dto, ClaimsPrincipal user)
     {
         var submission = await _dbContext.Set<Submission>()
@@ -144,6 +146,7 @@ public class SubmissionRepository: ISubmissionRepository
         return SubmissionMapping.MapToTaskDto(submission, user);
     }
 
+    // ARCH-DEVIATION AD-10: access checks, grading and progress rules belong in Core services.
     public async Task UpdateCourseProgress(int studentId, int courseId)
     {
         if (courseId == 0) return;
@@ -199,6 +202,7 @@ public class SubmissionRepository: ISubmissionRepository
         await _dbContext.SaveChangesAsync();
     }
 
+    // ARCH-DEVIATION AD-10: access checks, grading and progress rules belong in Core services.
     public async Task<TaskSubmissionDto> GetSubmissionByIdAsync(int id, ClaimsPrincipal user)
     {
         if (!user.IsInRole("Teacher"))

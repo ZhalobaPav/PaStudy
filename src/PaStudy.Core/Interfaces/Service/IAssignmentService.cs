@@ -7,6 +7,7 @@ using PaStudy.Core.Helpers.DTOs.Section;
 
 namespace PaStudy.Core.Interfaces.Service;
 
+// ARCH-DEVIATION AD-08: exposes EF entities; return DTOs.
 public interface IAssignmentService
 {
     Task<BaseResponse<Assignment>> CreateAssignmentAsync(CreateAssignmentDto dto, string userId);

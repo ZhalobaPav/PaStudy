@@ -11,6 +11,8 @@ using PaStudy.Core.Helpers.Enums;
 
 namespace PaStudy.Infrastructure.Repositories;
 
+// ARCH-DEVIATION AD-09: attempt rules and grading belong in a Core service.
+// ARCH-DEVIATION AD-15: repositories must not depend on other repositories.
 public class QuizRepository: IQuizRepository
 {
     private readonly PaStudyDbContext _dbContext;
@@ -113,6 +115,7 @@ public class QuizRepository: IQuizRepository
         );
 
     }
+    // ARCH-DEVIATION AD-22: quiz scoring is implemented twice (ScoringService and QuizRepository).
     public async Task<AttemptResultDto> SubmitAttemptAsync(int attemptId, string userId)
     {
         var attempt = await _dbContext.Set<QuizAttempt>()

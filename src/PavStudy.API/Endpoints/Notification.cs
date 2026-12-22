@@ -8,6 +8,7 @@ using System.Security.Claims;
 
 namespace PavStudy.API.Endpoints;
 
+// ARCH-DEVIATION AD-16: handled per endpoint; should be one global exception handler.
 public class Notification : EndpointGroupBase
 {
     public override void Map(WebApplication app)
@@ -28,6 +29,7 @@ public class Notification : EndpointGroupBase
             return Results.Problem(ex.Message);
         }
     }
+    // ARCH-DEVIATION AD-07: business logic belongs in a Core service.
     public async Task<IResult> SendCourseInviteAsync(
         [FromBody] SendInviteDto dto,
         INotificationRepository notificationRepo,
@@ -54,6 +56,7 @@ public class Notification : EndpointGroupBase
         }
     }
 
+    // ARCH-DEVIATION AD-07: business logic belongs in a Core service.
     public async Task<IResult> RespondToInviteAsync(
         int id,
         [FromBody] RespondToInviteDto dto,

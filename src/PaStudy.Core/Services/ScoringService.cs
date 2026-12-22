@@ -4,6 +4,7 @@ using PaStudy.Core.Interfaces.Service;
 
 namespace PaStudy.Core.Services;
 
+// ARCH-DEVIATION AD-22: quiz scoring is implemented twice (ScoringService and QuizRepository).
 public class ScoringService: IScoringService
 {
     public decimal CalculateScore(Question question, QuestionAnswer answer)
