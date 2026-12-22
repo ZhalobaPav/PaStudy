@@ -1,6 +1,6 @@
 # PaStudy
 
-Навчальна платформа: Angular 17 + ASP.NET Core (.NET 8) + MSSQL.
+Навчальна платформа: Angular 17 + ASP.NET Core (.NET 10) + MSSQL.
 
 ## Де що лежить
 
