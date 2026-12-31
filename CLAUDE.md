@@ -12,6 +12,8 @@ Learning platform: Angular 17 + ASP.NET Core (.NET 10) + MSSQL.
 - `docs/domain.md`: roles, access, quizzes, points and progress. Read it before changing these rules and update it together with the code.
 - `docs/decisions/`: why things are the way they are. Check the list in its `README.md` before proposing a different approach.
 - `docs/design/`: page mockups, rules in its `README.md`.
+- `tools/page-check/`: opens the app pages with demo data on a temporary database and saves screenshots next to the mockups. `node tools/page-check/run.mjs --help`.
+- `.claude/agents/`: `reviewer`, `page-checker`, `test-writer`.
 - Work is tracked in GitHub Issues (`gh issue list`). Put the issue number in the commit.
 
 ## Rules outrank existing code
