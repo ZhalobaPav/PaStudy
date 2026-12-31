@@ -247,7 +247,7 @@ public class QuizRepository: IQuizRepository
         }
 
         var studentQuestions = attempt.Quiz.Questions
-            .Select(q => q.ToStudentQuestionDto(withCorrectMatches: true))
+            .Select(q => q.ToStudentQuestionDto(withAnswerKey: true))
             .ToImmutableArray();
 
         var attachments = attempt.Quiz.Attachments

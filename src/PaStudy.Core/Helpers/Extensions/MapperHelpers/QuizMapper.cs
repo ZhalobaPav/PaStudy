@@ -49,7 +49,7 @@ public static class QuizMapper
         );
     }
 
-    public static StudentQuestionDto ToStudentQuestionDto(this Question question, bool withCorrectMatches = false)
+    public static StudentQuestionDto ToStudentQuestionDto(this Question question, bool withAnswerKey = false)
     {
         StudentChoiceInfo? choiceInfo = null;
         StudentMatchingInfo? matchingInfo = null;
@@ -57,7 +57,7 @@ public static class QuizMapper
         if (question is ChoiceQuestion cq)
         {
             choiceInfo = new StudentChoiceInfo(
-                cq.Options.Select(o => new StudentAnswerOption(o.Id, o.Text))
+                cq.Options.Select(o => new StudentAnswerOption(o.Id, o.Text, withAnswerKey ? o.IsCorrect : null))
                           .OrderBy(_ => Guid.NewGuid())
                           .ToList()
             );
@@ -71,7 +71,7 @@ public static class QuizMapper
                 mq.Pairs.ToRightOptions()
                         .OrderBy(_ => Guid.NewGuid()).ToList(),
 
-                withCorrectMatches ? mq.Pairs.ToCorrectMatches() : null
+                withAnswerKey ? mq.Pairs.ToCorrectMatches() : null
             );
         }
 

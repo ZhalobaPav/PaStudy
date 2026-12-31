@@ -49,7 +49,8 @@ public record SavedAnswerDto(
     string? TextResponse
 );
 
-public record StudentAnswerOption(int Id, string Text);
+/// <param name="IsCorrect">Part of the answer key: filled only for teachers.</param>
+public record StudentAnswerOption(int Id, string Text, bool? IsCorrect = null);
 public record StudentChoiceInfo(List<StudentAnswerOption> Options);
 
 public record StudentMatchingInfo(

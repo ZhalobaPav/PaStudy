@@ -4,7 +4,8 @@ import { Attachment } from '../models/attachment';
 export interface StudentAnswerOption {
   id: number;
   text: string;
-  isCorrect?: boolean;
+  /** Only teachers receive it. */
+  isCorrect?: boolean | null;
 }
 
 export interface StudentChoiceInfo {
