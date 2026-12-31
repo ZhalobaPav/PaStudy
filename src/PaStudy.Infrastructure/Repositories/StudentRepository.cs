@@ -110,6 +110,18 @@ public class StudentRepository: IStudentRepository
         return students;
     }
 
+    public async Task<List<int>> GetIdsByEmailsAsync(IReadOnlyCollection<string> emails, CancellationToken ct = default)
+    {
+        return await _context.Set<Student>()
+            .Join(_context.Set<ApplicationUser>(),
+                student => student.UserId,
+                user => user.Id,
+                (student, user) => new { student.Id, user.Email })
+            .Where(x => emails.Contains(x.Email))
+            .Select(x => x.Id)
+            .ToListAsync(ct);
+    }
+
     public async Task<Student?> GetByUserIdAsync(string userId, CancellationToken ct = default)
     {
         return await _context.Set<Student>()

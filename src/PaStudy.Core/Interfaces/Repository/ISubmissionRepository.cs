@@ -11,7 +11,8 @@ public interface ISubmissionRepository
 {
     Task CreateSubmission(Submission submission);
     Task<ImmutableArray<SubmissionListItemDto>> GetSubmissionsByAssignmentIdAsync(SubmissionFilter filter, CancellationToken cancellationToken);
-    Task<TaskSubmissionDto> GetSubmissionByIdAsync(int id, ClaimsPrincipal user);
+    Task<TaskSubmissionDto> GetSubmissionByIdAsync(int id, CancellationToken ct = default);
+    Task<int?> GetCourseIdAsync(int submissionId, CancellationToken ct = default);
     Task<TaskSubmissionDto> GradeSubmissionAsync(GradeSubmissionDto dto, ClaimsPrincipal user);
     Task UpdateCourseProgress(int studentId, int courseId);
 }

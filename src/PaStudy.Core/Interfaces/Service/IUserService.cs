@@ -6,5 +6,5 @@ namespace PaStudy.Core.Interfaces.Service;
 
 public interface IUserService
 {
-    Task<ImmutableArray<UserProfileResponseDto>> GetUsers(UserFilter userFilter, CancellationToken cancellationToken);
+    Task<ImmutableArray<UserProfileResponseDto>> GetUsers(UserFilter userFilter, string userId, CancellationToken cancellationToken);
 }

@@ -13,7 +13,7 @@ import { User } from '../../../shared/models/user';
 import { LoaderService } from '../../../shared/services/loader.service';
 import { AuthService } from '../../auth/auth.service';
 import { FilterUserProfile } from '../../users/enums/filterUserProfile';
-import { tableConfig } from '../../users/helpers/user-list-table.config';
+import { getUserTableConfig } from '../../users/helpers/user-list-table.config';
 import { UserFilter } from '../../users/models/user-filter';
 import { UserService } from '../../users/user.service';
 
@@ -28,11 +28,11 @@ export class CourseStudentsComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private loaderService = inject(LoaderService);
   private authService = inject(AuthService);
-  public tableConfig = tableConfig;
   public users = signal<User[]>([]);
   @Input() isEditMode!: boolean;
 
   public isTeacher = computed(() => this.authService.isTeacher());
+  public tableConfig = getUserTableConfig(this.isTeacher());
   ngOnInit(): void {}
 
   public fetchUsers() {

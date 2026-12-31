@@ -15,9 +15,10 @@ namespace PaStudy.Core.Interfaces.Repository
         Task<ImmutableArray<CourseDto>> GetCourses(CancellationToken cancellationToken, CourseFilter courseFilter, ClaimsPrincipal user);
         Task<CourseDto> GetCourseByIdAsync(int id, CancellationToken cancellationToken, ClaimsPrincipal user);
         Task<ImmutableArray<NoteDto>> GetNotesAsync(int courseId, CancellationToken cancellationToken, ClaimsPrincipal user, BaseFilterRequest filter);
-        Task<CourseResponseDto> CreateCourseAsync(CreateCourseDto dto, ClaimsPrincipal user, CancellationToken ct);
+        Task<bool> ExistsAsync(int courseId, CancellationToken ct = default);
+        Task<CourseResponseDto> CreateAsync(CreateCourseDto dto, int teacherId, CancellationToken ct = default);
         Task<ImmutableArray<CategoryBriefDto>> GetCategoryBriefInfo(CancellationToken ct);
         Task<List<int>> GetUserCourseIdsAsync(string userId);
-        Task UpdateCourseAsync(UpdateCourseDto updateCourseDto, ClaimsPrincipal user, CancellationToken ct);
+        Task UpdateAsync(UpdateCourseDto dto, CancellationToken ct = default);
     }
 }

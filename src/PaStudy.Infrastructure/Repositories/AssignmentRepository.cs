@@ -56,6 +56,15 @@ public class AssignmentRepository: IAssignmentRepository
         await _dbContext.SaveChangesAsync(ct);
         return section;
     }
+    public async Task<int?> GetCourseIdAsync(int assignmentId, CancellationToken ct = default)
+    {
+        return await _dbContext.Set<Assignment>()
+            .AsNoTracking()
+            .Where(a => a.Id == assignmentId)
+            .Select(a => (int?)a.Section.CourseId)
+            .FirstOrDefaultAsync(ct);
+    }
+
     public async Task<int?> GetSectionCourseIdAsync(int sectionId, CancellationToken ct = default)
     {
         return await _dbContext.Set<Section>()
@@ -268,9 +277,8 @@ public class AssignmentRepository: IAssignmentRepository
         );
     }
 
-    public async Task<AssignmentDto> GetAssignmentByIdAsync(int assignmentId, CancellationToken cancellationToken, ClaimsPrincipal user)
+    public async Task<AssignmentDto> GetAssignmentByIdAsync(int assignmentId, string userId, CancellationToken cancellationToken)
     {
-        var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
         var dto = await _dbContext.Set<Assignment>()
             .AsNoTracking()
             .Where(a => a.Id == assignmentId)

@@ -28,6 +28,10 @@ public static class DependencyInjection
 
         //Services
         services.AddScoped<IUserService, UserService>();
+        services.AddScoped<ICourseAccessService, CourseAccessService>();
+        services.AddScoped<ICourseService, CourseService>();
+        services.AddScoped<IEnrollmentService, EnrollmentService>();
+        services.AddScoped<IQuizAttemptService, QuizAttemptService>();
         services.AddScoped<IdentityService>();
         services.AddScoped<DataSeederService>();
         services.AddScoped<IAssignmentService, AssignmentService>();

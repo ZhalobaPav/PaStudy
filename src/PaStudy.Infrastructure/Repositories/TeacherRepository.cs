@@ -115,6 +115,12 @@ public class TeacherRepository : ITeacherRepository
         return isTeacher;
     }
 
+    public async Task<bool> TeachesCourseAsync(string userId, int courseId, CancellationToken ct = default)
+    {
+        return await _dbContext.Set<TeacherCourses>()
+            .AnyAsync(tc => tc.Teacher.UserId == userId && tc.CourseId == courseId, ct);
+    }
+
     public async Task<bool> CanTeacherManageCourse(int teacherId, int courseId)
     {
         var teacherCourses = _dbContext.Set<TeacherCourses>();

@@ -10,7 +10,8 @@ import {
   TableConfig,
 } from '../../../shared/components/table/models/table.models';
 import { User } from '../../../shared/models/user';
-import { tableConfig } from '../helpers/user-list-table.config';
+import { AuthService } from '../../auth/auth.service';
+import { getUserTableConfig } from '../helpers/user-list-table.config';
 
 @Component({
   selector: 'app-user-list',
@@ -19,9 +20,10 @@ import { tableConfig } from '../helpers/user-list-table.config';
 })
 export class UserListComponent implements OnInit {
   ngOnInit(): void {
-    this.tableConfig = tableConfig;
+    this.tableConfig = getUserTableConfig(this.showContacts);
   }
   private userService = inject(UserService);
+  public showContacts = inject(AuthService).isTeacher();
   @ViewChild(TableComponent, { static: true })
   tableComponent!: TableComponent<UserFilter>;
   users: User[] = [];

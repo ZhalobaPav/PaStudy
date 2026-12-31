@@ -34,7 +34,7 @@ dotnet ef migrations add <Name> --project src/PaStudy.Infrastructure --startup-p
 
 ## Сервіс і репозиторій
 
-- Бізнес-правила і перевірки доступу лише в сервісах. Кожне правило має одну реалізацію.
+- Бізнес-правила і перевірки доступу лише в сервісах. Кожне правило має одну реалізацію. Доступ до курсу перевіряє `ICourseAccessService`.
 - Репозиторій лише читає і пише: не перевіряє права, не викликає інші репозиторії.
 - Для читання проєктуй у DTO через `Select` і додавай `AsNoTracking()`. Пагінація завжди з `OrderBy`.
 - Не запускай паралельні запити на одному `DbContext`.
@@ -44,7 +44,7 @@ dotnet ef migrations add <Name> --project src/PaStudy.Infrastructure --startup-p
 ## Помилки
 
 - Кидай нащадків `DomainException`: `NotFoundException`, `ForbiddenException`, `BadRequestException`. Не `BaseResponse.Failure` і не `Exception`.
-- На HTTP-код їх перетворює глобальний обробник. Його ще немає (AD-16), тому, якщо задача на нього спирається, скажи про це.
+- На HTTP-код їх перетворює `GlobalExceptionHandler` в API. Стандартні винятки .NET він віддає як 500.
 - Клієнту не віддавай stack trace і об'єкт винятку.
 - Масова операція не падає на першій помилці, а повертає підсумок: що вдалося і що ні, з причиною.
 

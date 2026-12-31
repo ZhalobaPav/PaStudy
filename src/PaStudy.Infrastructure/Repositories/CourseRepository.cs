@@ -7,7 +7,6 @@ using PaStudy.Core.Helpers.DTOs.Course;
 using PaStudy.Core.Helpers.DTOs.Course.Note;
 using PaStudy.Core.Helpers.DTOs.Teacher;
 using PaStudy.Core.Helpers.Enums;
-using PaStudy.Core.Helpers.Exceptions;
 using PaStudy.Core.Helpers.Extensions.MapperHelpers;
 using PaStudy.Core.Helpers.FilterObjects;
 using PaStudy.Core.Helpers.FilterObjects.CourseFilters;
@@ -19,16 +18,13 @@ using System.Security.Claims;
 
 namespace PaStudy.Infrastructure.Repositories;
 
-// ARCH-DEVIATION AD-15: repositories must not depend on other repositories.
 public class CourseRepository : ICourseRepository
 {
     private readonly PaStudyDbContext _context;
-    private readonly ITeacherRepository _teacherRepository;
 
-    public CourseRepository(PaStudyDbContext context, ITeacherRepository teacherRepository)
+    public CourseRepository(PaStudyDbContext context)
     {
         _context = context;
-        _teacherRepository = teacherRepository;
     }
 
     public async Task<ImmutableArray<CourseDto>> GetCourses(CancellationToken cancellationToken, CourseFilter courseFilter, ClaimsPrincipal user)
@@ -110,15 +106,9 @@ public class CourseRepository : ICourseRepository
         })
         .ToImmutableArrayAsync(ct);
     }
-    // ARCH-DEVIATION AD-11: access rules belong in a Core CourseService.
     public async Task<ImmutableArray<NoteDto>> GetNotesAsync(int courseId, CancellationToken cancellationToken, ClaimsPrincipal user, BaseFilterRequest filter)
     {
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (!user.IsInRole("Student"))
-        {
-            throw new ForbiddenException("Only students can look at their notes");
-        }
-
         var query = _context.Set<Assignment>()
             .Where(a => a.Section.CourseId == courseId);
 
@@ -171,46 +161,21 @@ public class CourseRepository : ICourseRepository
         return results.ToImmutableArray();
     }
 
-    // ARCH-DEVIATION AD-11: access rules belong in a Core CourseService.
-    public async Task<CourseResponseDto> CreateCourseAsync(CreateCourseDto dto, ClaimsPrincipal user, CancellationToken ct)
+    public async Task<bool> ExistsAsync(int courseId, CancellationToken ct = default)
     {
-        Teacher? teacher;
+        return await _context.Set<Course>().AnyAsync(c => c.Id == courseId, ct);
+    }
 
-        if (dto.TeacherId.HasValue)
-        {
-            teacher = await _teacherRepository.GetByIdAsync(dto.TeacherId.Value, ct);
-            if (teacher == null)
-            {
-                throw new NotFoundException("Teacher not found.");
-            }
-        }
-        else
-        {
-            var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (string.IsNullOrWhiteSpace(userId))
-            {
-                throw new ForbiddenException("You cannot create courses");
-            }
-
-            teacher = await _teacherRepository.GetByUserIdAsync(userId, ct);
-            if (teacher == null)
-            {
-                throw new ForbiddenException("You cannot create courses");
-            }
-        }
+    public async Task<CourseResponseDto> CreateAsync(CreateCourseDto dto, int teacherId, CancellationToken ct = default)
+    {
         var course = new Course
         {
             Title = dto.Title,
             Description = dto.Description,
             CategoryId = dto.CategoryId,
-            TeacherCourses = new List<TeacherCourses>()
+            TeacherCourses = new List<TeacherCourses> { new() { TeacherId = teacherId } }
         };
 
-        course.TeacherCourses.Add(new TeacherCourses
-        {
-            TeacherId = teacher.Id,
-            Course = course
-        });
         _context.Set<Course>().Add(course);
         await _context.SaveChangesAsync(ct);
 
@@ -221,7 +186,6 @@ public class CourseRepository : ICourseRepository
             course.CategoryId,
             course.Created
         );
-
     }
 
     public async Task<List<int>> GetUserCourseIdsAsync(string userId)
@@ -244,29 +208,13 @@ public class CourseRepository : ICourseRepository
         return teacherCourseIds;
     }
 
-    // ARCH-DEVIATION AD-11: access rules belong in a Core CourseService.
-    public async Task UpdateCourseAsync(UpdateCourseDto updateCourseDto, ClaimsPrincipal user, CancellationToken ct)
+    public async Task UpdateAsync(UpdateCourseDto dto, CancellationToken ct = default)
     {
-        var course = await _context.Set<Course>()
-            .Include(c => c.TeacherCourses)
-            .ThenInclude(ct => ct.Teacher)
-            .FirstOrDefaultAsync(c => c.Id == updateCourseDto.Id, ct);
+        var course = await _context.Set<Course>().FirstAsync(c => c.Id == dto.Id, ct);
 
-        if (course == null)
-        {
-            throw new NotFoundException("Course not found");
-        }
-
-        var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (!course.TeacherCourses.Any(tc => tc.Teacher.UserId == userId))
-        {
-            throw new ForbiddenException("You cannot edit this course");
-        }
-
-        course.Title = updateCourseDto.Title;
-        course.Description = updateCourseDto.Description;
-        course.CategoryId = updateCourseDto.CategoryId;
-
+        course.Title = dto.Title;
+        course.Description = dto.Description;
+        course.CategoryId = dto.CategoryId;
         await _context.SaveChangesAsync(ct);
     }
 }

@@ -22,15 +22,15 @@
 | [AD-08](#ендпоінти) | Сутності EF у відповідях API | 7 | P2 |
 | [AD-09](#логіка-в-репозиторіях) | Спроби й оцінювання квізів у `QuizRepository` | 3, 4 | **P1** |
 | [AD-10](#логіка-в-репозиторіях) | Оцінки й прогрес у `SubmissionRepository` | 3, 4 | **P1** |
-| [AD-11](#логіка-в-репозиторіях) | Правила курсів у `CourseRepository` | 3, 4 | **P1** |
-| [AD-12](#логіка-в-репозиторіях) | Правила запису на курс в `EnrollmentRepository` | 3, 4 | **P1** |
+| [AD-11](#логіка-в-репозиторіях) | Правила курсів у `CourseRepository` | 3, 4 | Виправлено |
+| [AD-12](#логіка-в-репозиторіях) | Правила запису на курс в `EnrollmentRepository` | 3, 4 | Виправлено |
 | [AD-13](#логіка-в-репозиторіях) | Доступ і файли в `AssignmentRepository` | 3, 4, 8 | P2 |
 | [AD-14](#логіка-в-репозиторіях) | Правила в репозиторіях студентів, викладачів, нотифікацій | 3, 4 | P3 |
 | [AD-15](#логіка-в-репозиторіях) | Репозиторії викликають інші репозиторії | 4 | P2 |
-| [AD-16](#помилки) | Немає глобального обробника помилок | 5 | **P1** |
+| [AD-16](#помилки) | Немає глобального обробника помилок | 5 | Виправлено |
 | [AD-17](#помилки) | `BaseResponse` замість винятків | 5 | P2 |
 | [AD-18](#помилки) | Стандартні винятки .NET для помилок користувача | 5 | P2 |
-| [AD-19](#помилки) | HTTP-коди в доменних винятках | 1, 5 | P3 |
+| [AD-19](#помилки) | HTTP-коди в доменних винятках | 1, 5 | Виправлено |
 | [AD-20](#розташування-та-дублювання) | Реалізація в папці інтерфейсів | 9 | P3 |
 | [AD-21](#розташування-та-дублювання) | Сервіси не у своєму шарі | 4, 9 | P3 |
 | [AD-22](#розташування-та-дублювання) | Дві реалізації оцінювання квізів | 3 | **P1** |
@@ -44,7 +44,7 @@
 **AD-02. `IFormFile` у Core.** Тип ASP.NET використовують `IFileService`, `FileService`, `IUploadFactory`, `UploadFactory`, `CreateAttachmentRequest` та `IAssignmentRepository.SaveFileAsync`.
 *Як має бути:* ендпоінт передає `Stream`, назву файлу і тип вмісту. `CreateAttachmentRequest` ніде не використовується, його можна видалити.
 
-**AD-03. `ClaimsPrincipal` у Core і репозиторіях.** Його приймають п'ять інтерфейсів репозиторіїв (`Assignment`, `Course`, `Enrollment`, `Submission`, `Teacher`), `IOverviewService` та `SubmissionMapping`.
+**AD-03. `ClaimsPrincipal` у Core і репозиторіях.** Його приймають чотири інтерфейси репозиторіїв (`Assignment`, `Course`, `Submission`, `Teacher`), `IOverviewService` та `SubmissionMapping`.
 *Як має бути:* параметр `string userId`.
 *Помилка вже зараз:* `SubmissionMapping.MapToTaskDto` бере email з токена поточного користувача. Тому відповідь після оцінювання містить у полі студента email **викладача**.
 
@@ -53,18 +53,18 @@
 
 ## Ендпоінти
 
-**AD-05. Ендпоінти оминають сервіс там, де він потрібен.** Напряму в репозиторії ходять 24 підключені ендпоінти. Для 16 з них потрібен сервіс, бо там є правило або перевірка доступу:
+**AD-05. Ендпоінти оминають сервіс там, де він потрібен.** Лишилося 5 ендпоінтів, де є правило або перевірка доступу, а виклик іде напряму в репозиторій. Доступ у них перевіряється, але не там, де треба:
 
 | Група | Методи |
 |---|---|
-| `Assignment` | `GetAssignments`, `GetAssignmentById`, `StartAttemptAsync`, `SaveAnswer`, `SubmitAnswers`, `DeleteAssignment` |
-| `Courses` | `GetStudentsGradebook`, `EnrollToCourse`, `CreateCourseAsync`, `BulkCreateCoursesAsync`, `UpdateCourse`, `BulkEnroll` |
-| `Submission` | `GetSubmissionById`, `GetSubmissionsByAssignmentId`, `GetStudentAwnsers`, `GradeSubmissionTask` |
+| `Assignment` | `GetAssignments`, `SaveAnswer`, `SubmitAnswers`, `DeleteAssignment` |
+| `Submission` | `GradeSubmissionTask` |
 
-Решта 8 відповідають правилу 2 і відхиленням **не є**: `GetAllCategories`, `CreateCategory`, `GetGroups`, `GetNotifciationsAsync`, `GetCourses`, `GetCourseById`, `GetCategories`, `GetNotes`.
+Ще 11 методів уже переведено на `CourseService`, `EnrollmentService`, `SubmissionService`, `AssignmentService` і `QuizAttemptService`. Доступ до курсу вони перевіряють через `ICourseAccessService`.
+
+Відхиленням **не є** прямі виклики репозиторію в `GetAllCategories`, `CreateCategory`, `GetGroups`, `GetNotifciationsAsync`, `GetCourses`, `GetCourseById`, `GetCategories`, `GetNotes`.
 
 *Як має бути:* виклик через сервіс.
-*Помилка вже зараз:* журнал оцінок курсу і список робіт до завдання віддаються будь-якому залогіненому користувачу, бо доступ не перевіряє ніхто.
 
 **AD-06. `IdentityService` без інтерфейсу.** `Auth` залежить від конкретного класу з Infrastructure. Сам клас поєднує три справи: Identity і JWT, створення профілю студента чи викладача, керування транзакцією.
 *Як має бути:* `IIdentityService` у Core. Створення профілю робить сервіс Core.
@@ -72,9 +72,8 @@
 **AD-07. Бізнес-логіка в ендпоінтах.**
 
 - `Auth.Register`: правило «публічна реєстрація створює лише студента». Додано разом з виправленням безпеки, місце цьому правилу в сервісі.
-- `Auth.BulkRegister` і `Courses.BulkCreateCoursesAsync`: цикл і підрахунок результатів.
+- `Auth.BulkRegister`: цикл і підрахунок результатів.
 - `Notification.SendCourseInviteAsync` і `RespondToInviteAsync`: текст запрошення і сценарій «прийняти, потім зарахувати». Обидва методи не підключені до маршрутів.
-- `Submission.GetStudentAwnsers`: перевірка ролі всередині методу.
 
 **AD-08. Сутності EF у відповідях API.** `IAssignmentService` повертає `Assignment` і `Section`, `ICategoryRepository` повертає `Category`, і вони йдуть клієнту як є.
 *Як має бути:* DTO. Інакше зміна таблиці змінює API, а навігаційні властивості можуть дати цикл у JSON.
@@ -82,18 +81,14 @@
 ## Логіка в репозиторіях
 
 **AD-09. `QuizRepository`.** Старт спроби, перевірка часу, оцінювання відповідей і зміна статусу.
-*Як має бути:* `QuizAttemptService` у Core. Оцінювання робить `IScoringService` (див. AD-22).
+*Як має бути:* `QuizAttemptService` у Core. Сервіс уже є, але поки лише перевіряє доступ. Оцінювання робить `IScoringService` (див. AD-22).
 
-**AD-10. `SubmissionRepository`.** `GradeSubmissionAsync` перевіряє права і межі оцінки та створює нотифікацію. `UpdateCourseProgress` рахує прогрес і завершує курс. `GetSubmissionByIdAsync` перевіряє роль, але не те, чи викладач веде цей курс.
+**AD-10. `SubmissionRepository`.** `GradeSubmissionAsync` перевіряє права і межі оцінки та створює нотифікацію. `UpdateCourseProgress` рахує прогрес і завершує курс.
 *Як має бути:* `SubmissionService` і окремий сервіс прогресу.
 
-**AD-11. `CourseRepository`.** `CreateCourseAsync`, `UpdateCourseAsync` і `GetNotesAsync` вирішують, кому дозволена дія.
-*Як має бути:* `CourseService` для створення й редагування. Для `GetNotesAsync` сервіс не потрібен: достатньо перенести перевірку ролі на маршрут.
-*Помилка вже зараз:* якщо передати `TeacherId`, `CreateCourseAsync` не перевіряє, хто викликає, тому курс може створити і студент.
+**AD-11. `CourseRepository`. Виправлено.** Правила створення й редагування перенесено в `CourseService`, роль для `GetNotes` перевіряє маршрут.
 
-**AD-12. `EnrollmentRepository`.** `CreateEnrollmentAsync` і `BulkEnrollStudentsByEmailsAsync` містять правила зарахування і тексти для користувача.
-*Як має бути:* `EnrollmentService`.
-*Помилка вже зараз:* масове зарахування не перевіряє, чи веде користувач цей курс.
+**AD-12. `EnrollmentRepository`. Виправлено.** Правила зарахування перенесено в `EnrollmentService`.
 
 **AD-13. `AssignmentRepository`.** `GetSectionsAsync` і `DeleteAssignmentAsync` перевіряють доступ, `AddAttachmentsToAssignment` створює вкладення через фабрику, `SaveFileAsync` пише файл на диск.
 *Як має бути:* доступ перевіряє `AssignmentService`. `SaveFileAsync`, `AddAttachmentsToAssignment`, `GetQuizForPassingAsync` і `GetAssignmentsAsync` ніхто не викликає, їх можна видалити.
@@ -106,7 +101,6 @@
 | Репозиторій | Залежить від |
 |---|---|
 | `AssignmentRepository` | `ITeacherRepository`, `IStudentRepository` (не використовується) |
-| `CourseRepository` | `ITeacherRepository` |
 | `QuizRepository` | `ISubmissionRepository`, `IStudentRepository` |
 | `SubmissionRepository` | `ITeacherRepository`, `INotificationRepository` |
 
@@ -114,23 +108,20 @@
 
 ## Помилки
 
-**AD-16. Немає глобального обробника помилок.** Частина ендпоінтів ловить винятки сама і по-різному, решта не ловить зовсім, тож `ForbiddenException` там стає 500. `try/catch` є в `Category`, `Courses`, `Notification`, `Overview` і `Submission`.
-*Як має бути:* `IExceptionHandler` + `AddProblemDetails()`, а `try/catch` з ендпоінтів прибрати.
-*Помилка вже зараз:* `Category` і `Submission` передають у відповідь сам об'єкт винятку, а `Overview` віддає stack trace.
+**AD-16. Глобальний обробник помилок. Виправлено.** `GlobalExceptionHandler` в API, `try/catch` з ендпоінтів прибрано.
 
 **AD-17. `BaseResponse` замість винятків.** `AssignmentService` повертає `Failure`, і клієнт отримує HTTP 200 з `succeeded: false`. Так само поводиться `Auth.Login` з `AuthResultDto`: неправильний пароль дає 200.
 *Як має бути:* доменні винятки.
 *Увага:* `login.component.ts` у фронтенді читає `succeeded`, тож міняти треба разом.
 
-**AD-18. Стандартні винятки .NET.** `ArgumentException`, `KeyNotFoundException`, `InvalidOperationException`, `UnauthorizedAccessException` і просто `Exception` замість доменних. У Core, Infrastructure та API таких `throw` 44 разом з `ArgumentNullException` і `NotSupportedException`, частина з яких доречна.
+**AD-18. Стандартні винятки .NET.** `ArgumentException`, `KeyNotFoundException`, `InvalidOperationException`, `UnauthorizedAccessException` і просто `Exception` замість доменних. Обробник перетворює їх на 500. `ArgumentNullException` і `NotSupportedException` для помилок програміста доречні.
 Міток у коді **немає**, бо їх було б забагато. Знайти:
 
 ```powershell
 git grep -nE "throw new (Exception|UnauthorizedAccess|KeyNotFound|InvalidOperation|Argument|NotSupported)" -- "*.cs"
 ```
 
-**AD-19. HTTP-коди в доменних винятках.** `ForbiddenException` і `NotEnrolledException` мають властивість `StatusCode`.
-*Як має бути:* код визначає обробник в API.
+**AD-19. HTTP-коди в доменних винятках. Виправлено.** `StatusCode` прибрано, код визначає `GlobalExceptionHandler`.
 
 ## Розташування та дублювання
 
@@ -148,8 +139,6 @@ git grep -nE "throw new (Exception|UnauthorizedAccess|KeyNotFound|InvalidOperati
 
 ## Порядок виправлення
 
-1. **AD-16.** Обробник помилок. Без нього доменні винятки з нових сервісів стануть 500.
-2. **AD-12, AD-11, AD-10** разом з їхньою частиною AD-05. Тут закриваються дірки в доступі.
-3. **Рішення про транзакції**, далі **AD-09 і AD-22**. Рішення потрібне і для перенесення оцінювання з AD-10.
-4. **AD-17 і AD-08** разом з правками фронтенду.
-5. Решта, коли правимо відповідний файл.
+1. **Рішення про транзакції**, далі **AD-09, AD-10 і AD-22** разом з рештою AD-05.
+2. **AD-17 і AD-08** разом з правками фронтенду.
+3. Решта, коли правимо відповідний файл.

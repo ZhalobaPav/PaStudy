@@ -13,6 +13,7 @@ public interface ITeacherRepository
     Task<ImmutableArray<TeacherDto>> GetTeachers(CancellationToken cancellationToken, UserFilter userFilter);
     Task<Teacher?> GetByUserIdAsync(string userId, CancellationToken ct = default);
     Task<Teacher?> GetByIdAsync(int teacherId, CancellationToken ct = default);
+    Task<bool> TeachesCourseAsync(string userId, int courseId, CancellationToken ct = default);
     Task<bool> CanTeacherManageCourse(int teacherId, int courseId);
     Task<bool> CanUserManageCourse(ClaimsPrincipal user, int courseId);
     bool IsTeacher(ClaimsPrincipal user);

@@ -57,7 +57,7 @@ public class SubmissionRepository: ISubmissionRepository
 
         if (assignmentInfo == null)
         {
-            throw new KeyNotFoundException($"Завдання з ID {filter.AssignmentId} не знайдено.");
+            throw new NotFoundException($"Завдання з ID {filter.AssignmentId} не знайдено.");
         }
 
         if (assignmentInfo.AssignmentType == AssignmentType.Quiz)
@@ -110,7 +110,7 @@ public class SubmissionRepository: ISubmissionRepository
         .FirstOrDefaultAsync(s => s.Id == dto.SubmissionId);
         if (submission == null)
         {
-            throw new ArgumentException($"Submission with id {dto.SubmissionId} not found");
+            throw new NotFoundException($"Submission with id {dto.SubmissionId} not found");
         }
         var courseId = submission.Assignment.Section.CourseId;
         var courseTitle = submission.Assignment.Section.Course.Title;
@@ -202,14 +202,8 @@ public class SubmissionRepository: ISubmissionRepository
         await _dbContext.SaveChangesAsync();
     }
 
-    // ARCH-DEVIATION AD-10: access checks, grading and progress rules belong in Core services.
-    public async Task<TaskSubmissionDto> GetSubmissionByIdAsync(int id, ClaimsPrincipal user)
+    public async Task<TaskSubmissionDto> GetSubmissionByIdAsync(int id, CancellationToken ct = default)
     {
-        if (!user.IsInRole("Teacher"))
-        {
-            throw new UnauthorizedAccessException("Only teachers can access submission details");
-        }
-
         var query = from s in _dbContext.Set<Submission>()
                     join u in _dbContext.Users on s.Student.UserId equals u.Id
                     where s.Id == id
@@ -239,15 +233,24 @@ public class SubmissionRepository: ISubmissionRepository
                         ),
                     };
 
-        var result = await query.AsNoTracking().FirstOrDefaultAsync();
+        var result = await query.AsNoTracking().FirstOrDefaultAsync(ct);
 
         if (result == null)
         {
-            throw new ArgumentException($"Submission with id {id} not found");
+            throw new NotFoundException($"Submission with id {id} not found");
         }
 
         return result;
     }
+    public async Task<int?> GetCourseIdAsync(int submissionId, CancellationToken ct = default)
+    {
+        return await _dbContext.Set<Submission>()
+            .AsNoTracking()
+            .Where(s => s.Id == submissionId)
+            .Select(s => (int?)s.Assignment.Section.CourseId)
+            .FirstOrDefaultAsync(ct);
+    }
+
     public async Task CreateSubmission(Submission submission)
     {
         if(submission == null)

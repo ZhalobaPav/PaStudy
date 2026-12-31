@@ -1,6 +1,7 @@
 using PaStudy.Infrastructure.ConfigureDependencies;
 using PaStudy.Infrastructure.ConfigureDependencies.BindConfigurations;
 using PaStudy.Infrastructure.Extensions;
+using PavStudy.API.ErrorHandling;
 using PavStudy.API.Extensions;
 using Serilog;
 
@@ -13,6 +14,8 @@ builder.Host.UseSerilog((context, configuration) =>
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddAntiforgery();
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddDbDependencies(builder.Configuration).AddInfrastructureIdentity(builder.Configuration); 
 builder.Services.BindCloudinaryConfiguration(builder.Configuration);
 
@@ -25,8 +28,8 @@ builder.Services.AddCors(opt =>
     });
 });
 var app = builder.Build();
-// ARCH-DEVIATION AD-16: handled per endpoint; should be one global exception handler.
 app.UseSerilogRequestLogging();
+app.UseExceptionHandler();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
