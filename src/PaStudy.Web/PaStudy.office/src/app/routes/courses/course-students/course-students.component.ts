@@ -33,7 +33,7 @@ export class CourseStudentsComponent implements OnInit {
   public tableConfig = getUserTableConfig(this.isTeacher());
   ngOnInit(): void {}
 
-  public fetchUsers() {
+  public fetchUsers({ searchTerm }: FetchOptions<UserFilter>) {
     const courseId = this.route.snapshot.paramMap.get('id');
     if (!courseId) {
       throw new Error('No course id');
@@ -41,6 +41,7 @@ export class CourseStudentsComponent implements OnInit {
     const filters: UserFilter = {
       filterUserProfile: FilterUserProfile.OnlyStudents,
       courseId: +courseId,
+      searchTerm,
     };
     const options: FetchOptions<UserFilter> = {
       ...filters,

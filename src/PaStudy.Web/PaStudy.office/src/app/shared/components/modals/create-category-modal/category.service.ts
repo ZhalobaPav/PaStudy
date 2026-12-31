@@ -9,7 +9,7 @@ import { Category } from '../../../models/category';
 export class CategoryService {
   private httpAuth = inject(HttpAuth);
 
-  public createCategory(category: { title: string }): Observable<unknown> {
+  public createCategory(category: { name: string }): Observable<unknown> {
     return this.httpAuth.post('category', category);
   }
 

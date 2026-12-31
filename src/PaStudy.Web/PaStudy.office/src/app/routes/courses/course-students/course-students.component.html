@@ -6,7 +6,7 @@
 
 <app-table
   [rowTemplate]="rowTemplate"
-  (fetch)="fetchUsers()"
+  (fetch)="fetchUsers($event)"
   [rows]="users()"
   [config]="tableConfig"
 >

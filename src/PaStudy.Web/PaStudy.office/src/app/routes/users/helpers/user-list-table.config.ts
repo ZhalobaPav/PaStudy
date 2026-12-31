@@ -5,7 +5,7 @@ import { TableConfig } from '../../../shared/components/table/models/table.model
 const tableConfig: TableConfig = {
   headers: [
     {
-      name: 'userName',
+      name: 'searchTerm',
       label: "Ім'я",
       component: SearchFilterComponent,
       width: 200,

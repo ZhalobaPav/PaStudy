@@ -38,9 +38,9 @@
       <button
         type="submit"
         class="btn primary"
-        [disabled]="form.invalid || isSubmitting"
+        [disabled]="form.invalid || isSubmitting()"
       >
-        @if (isSubmitting) {
+        @if (isSubmitting()) {
           Очікування...
         } @else {
           Створити

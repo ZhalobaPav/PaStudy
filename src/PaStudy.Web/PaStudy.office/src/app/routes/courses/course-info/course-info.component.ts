@@ -58,15 +58,10 @@ export class CourseInfoComponent implements OnInit {
     if (this.infoForm.invalid || !currentCourse || this.isSubmitting()) return;
 
     this.isSubmitting.set(true);
-    const { title, description } = this.infoForm.getRawValue();
+    const { title, description, categoryId } = this.infoForm.getRawValue();
 
     this.courseService
-      .updateCourse(
-        currentCourse.id,
-        title,
-        description,
-        currentCourse.categoryId,
-      )
+      .updateCourse(currentCourse.id, title, description, categoryId)
       .pipe(
         tap(() => {
           this.courseUpdated.emit();
