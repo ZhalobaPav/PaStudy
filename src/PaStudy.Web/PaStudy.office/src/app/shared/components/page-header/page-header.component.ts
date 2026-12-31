@@ -13,7 +13,6 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BreadcrumbComponent } from '../breadcrumb/breadcrumb.component';
 import { MenuService } from '../../../core/bootstrap/menu.service';
 import { AuthService } from '../../../routes/auth/auth.service';
-import { NotificationService } from '../../services/notification.service';
 import { MessagingService } from '../../services/messaging.service';
 import { take, tap } from 'rxjs';
 import { Notification } from '../../models/notification';
@@ -64,8 +63,6 @@ export class PageHeaderComponent implements OnInit {
     this.isDropdownOpen.update((v) => !v);
   }
   public readNotif(notif: Notification) {
-    if (!notif.isRead) {
-    }
     this.isDropdownOpen.set(false);
 
     if (notif.clickActionUrl) {

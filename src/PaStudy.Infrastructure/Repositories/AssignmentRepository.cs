@@ -48,7 +48,7 @@ public class AssignmentRepository : IAssignmentRepository
         int nextOrder = await sections
             .Where(s => s.CourseId == section.CourseId)
             .Select(s => (int?)s.Order)
-            .MaxAsync() ?? 0;
+            .MaxAsync(ct) ?? 0;
         section.Order = nextOrder + 1;
         await sections.AddAsync(section, ct);
         await _dbContext.SaveChangesAsync(ct);

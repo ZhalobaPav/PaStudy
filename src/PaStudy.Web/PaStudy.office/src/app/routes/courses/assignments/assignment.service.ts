@@ -3,7 +3,6 @@ import { HttpAuth } from '../../../core/services/http-auth';
 import {
   Assignment,
   GradeSubmissionDto,
-  TaskSubmission,
   TaskSubmissionDetails,
 } from './models/assignment-item';
 import { Observable } from 'rxjs';

@@ -19,6 +19,11 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      - name: Check formatting
+        run: |
+          dotnet restore PaStudy.sln
+          dotnet format PaStudy.sln --no-restore --verify-no-changes --severity warn --diagnostics IDE0005 IDE0161
+
       - name: Test with coverage
         run: >
           dotnet test --project tests/PaStudy.UnitTests
@@ -56,5 +61,7 @@ jobs:
           cache-dependency-path: src/PaStudy.Web/PaStudy.office/package-lock.json
 
       - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
       - run: npm test -- --watch=false --browsers=ChromeHeadless
       - run: npm run build

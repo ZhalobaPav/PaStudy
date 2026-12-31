@@ -43,7 +43,7 @@ public class OverviewService : IOverviewService
         }
         else
         {
-            var teacher = await _teacherRepository.GetByUserIdAsync(userId);
+            var teacher = await _teacherRepository.GetByUserIdAsync(userId, cancellationToken);
             fullName = teacher.LastName + " " + teacher.FirstName;
         }
 

@@ -87,7 +87,7 @@ export class CreateCourseModalComponent
     this.modalService
       .open(CreateCategoryModalComponent, {})
       .closed.pipe(
-        switchMap((closed) => {
+        switchMap(() => {
           return this.categoryService.getCategories();
         }),
         tap((newCategories) => {

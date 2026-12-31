@@ -18,6 +18,7 @@ Full rules with explanations: `docs/architecture.md`. Read it before adding a se
 dotnet build src/PavStudy.API/PavStudy.API.csproj
 dotnet test --project tests/PaStudy.UnitTests
 dotnet run --project src/PavStudy.API --launch-profile https
+dotnet format PaStudy.sln --severity warn --diagnostics IDE0005 IDE0161
 dotnet ef migrations add <Name> --project src/PaStudy.Infrastructure --startup-project src/PavStudy.API
 ```
 

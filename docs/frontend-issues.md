@@ -35,13 +35,13 @@ Result of the frontend review of 2026-12-31. Every entry is **Open** unless stat
 | FE-23 | Subscriptions without an end | P2 | code |
 | FE-24 | No `OnPush`, methods computed in templates | P2 | code |
 | FE-25 | `shared` depends on `routes` | P2 | code |
-| FE-26 | Untyped code and private Angular API | P2 | code |
+| FE-26 | Untyped code | P2 | code |
 | FE-27 | Mixed styles: modules and standalone, two kinds of interceptors | P3 | code |
 | FE-28 | Unused code | P3 | code |
 | FE-29 | Dates in English, technical text in the interface | P2 | app |
-| FE-30 | Tabs and links that do not work from the keyboard | P2 | code |
+| FE-30 | Links that do not work from the keyboard | P2 | code |
 | FE-31 | Angular 17 is no longer supported | P2 | code |
-| FE-32 | No linter, almost no tests | P2 | code |
+| FE-32 | Almost no tests | P2 | code |
 
 ## Bundle size
 
@@ -111,19 +111,19 @@ Smaller ones: `ngx-scrollbar` (48 kB) for one scrolled area that CSS can do; `lo
 
 **FE-25.** 11 imports go from `shared` to `routes`: dialogs, the header and the text editor use course and sign-in services. Because of this the bundler puts feature code into common files. Move the dialogs to their feature.
 
-**FE-26.** About 60 uses of `any`. `ɵInternalFormsSharedModule` is a private Angular symbol and may disappear in any version.
+**FE-26.** About 60 uses of `any`.
 
 **FE-27.** Two bootstrap configurations (`app.config.ts` is not used), `HttpClientModule` together with `provideHttpClient`, a class interceptor next to a functional one, `@Input` next to `input()`. The rules for new code are already in the frontend `CLAUDE.md`.
 
-**FE-28.** Not used anywhere: `AttachmentComponent`, `GroupsComponent`, `StudentsComponent`, `FileUploadComponent`, `QuizServiceStore`, `app.config.ts`, most of `MenuService`. 16 `console` calls, one of them prints the groups on the registration page.
+**FE-28.** Not used anywhere: `AttachmentComponent`, `GroupsComponent`, `StudentsComponent`, `FileUploadComponent`, `QuizServiceStore`, `app.config.ts`, most of `MenuService`.
 
 **FE-29.** The Ukrainian locale is not registered, so dates look like "Apr 12, 2005". The course page says "Edit mode", the quiz review shows the description with visible `<p>` tags.
 
-**FE-30.** Course tabs are `li`, notifications are `div`, task names in the grades are `p` with `routerLink`. They cannot be reached with Tab. On the profile page a `button` lies inside an `a`.
+**FE-30.** Task names in the grades are `p` with `routerLink`, so they cannot be reached with Tab. Course tabs, notifications and form labels are already fixed.
 
 **FE-31.** Support of Angular 17 ended in May 2025. New versions of libraries already need newer Angular: Lucide is pinned to 1.23.0 for this reason. Update one major version at a time.
 
-**FE-32.** `angular-eslint` would find a large part of this list by itself. It is a new dependency and needs approval. There is one frontend test file.
+**FE-32.** ESLint and Prettier are set up and run on every pull request. Errors are fixed; what is left are the warnings: `any` (FE-26), missing `OnPush` (FE-24) and browser `alert`. Only a few components have tests, the scenarios are in `docs/testing.md`.
 
 ## Order of fixing
 

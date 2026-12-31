@@ -31,13 +31,13 @@ public class Assignment : EndpointGroupBase
 
     public async Task<BaseResponse<PaStudy.Core.Entities.Assignments.Assignment>> CreateAssignment(CreateAssignmentDto dto, IAssignmentService assignmentService, ClaimsPrincipal user)
     {
-        var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+        var userId = user.GetUserId();
         return await assignmentService.CreateAssignmentAsync(dto, userId);
     }
 
     public async Task<BaseResponse<Section>> CreateSectionAsync(CreateSectionDto dto, IAssignmentService assignmentService, ClaimsPrincipal user)
     {
-        var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+        var userId = user.GetUserId();
         return await assignmentService.CreateSectionAsync(dto, userId);
     }
 
@@ -60,12 +60,7 @@ public class Assignment : EndpointGroupBase
     // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<IResult> SaveAnswer(int attemptId, [FromBody] AttemptAnswerPatchDto request, ClaimsPrincipal user, IQuizRepository quizRepository)
     {
-        var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
-
-        if (string.IsNullOrEmpty(userId))
-        {
-            return Results.Unauthorized();
-        }
+        var userId = user.GetUserId();
 
         await quizRepository.SaveAnswerAsync(attemptId, userId, request);
 
@@ -75,12 +70,7 @@ public class Assignment : EndpointGroupBase
     // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<IResult> SubmitAnswers(int attemptId, ClaimsPrincipal user, IQuizRepository quizRepository)
     {
-        var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
-
-        if (string.IsNullOrEmpty(userId))
-        {
-            return Results.Unauthorized();
-        }
+        var userId = user.GetUserId();
 
         var result = await quizRepository.SubmitAttemptAsync(attemptId, userId);
 
@@ -95,10 +85,7 @@ public class Assignment : EndpointGroupBase
     }
     public async Task<BaseResponse<List<Section>>> BulkCreateSectionsAsync(BulkCreateSectionDto dto, IAssignmentService assignmentService, ClaimsPrincipal user)
     {
-        var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
-
-        if (string.IsNullOrWhiteSpace(userId))
-            return BaseResponse<List<Section>>.Failure("User is not authenticated");
+        var userId = user.GetUserId();
 
         return await assignmentService.BulkCreateSectionsAsync(dto, userId);
     }

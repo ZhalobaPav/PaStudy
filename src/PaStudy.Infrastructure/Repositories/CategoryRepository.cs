@@ -24,7 +24,7 @@ public class CategoryRepository : ICategoryRepository
 
     public async Task CreateCategoryAsync(CreateCategoryDto categoryDto, CancellationToken ct)
     {
-        await _dbContext.Set<Category>().AddAsync(new Category { Name = categoryDto.Name });
+        await _dbContext.Set<Category>().AddAsync(new Category { Name = categoryDto.Name }, ct);
         await _dbContext.SaveChangesAsync(ct);
     }
 }

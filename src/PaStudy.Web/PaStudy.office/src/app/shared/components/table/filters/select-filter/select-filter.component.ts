@@ -5,7 +5,6 @@ import {
   UntypedFormArray,
   UntypedFormBuilder,
   UntypedFormGroup,
-  ɵInternalFormsSharedModule,
   ReactiveFormsModule,
 } from '@angular/forms';
 import { filter, first, map, Observable, of, throttleTime } from 'rxjs';
@@ -18,7 +17,7 @@ interface IOption {
 @Component({
   selector: 'app-select-filter',
   standalone: true,
-  imports: [ɵInternalFormsSharedModule, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './select-filter.component.html',
   styleUrl: './select-filter.component.scss',
 })
@@ -99,10 +98,6 @@ export class SelectFilterComponent
       this.optionsFormArray.value.map((o: any) => ({ ...o, checked: false })),
     );
     this.isCollapsed = true;
-  }
-
-  getLabel(form: UntypedFormGroup) {
-    return this.form.get('label')?.value;
   }
 
   setCanReset() {

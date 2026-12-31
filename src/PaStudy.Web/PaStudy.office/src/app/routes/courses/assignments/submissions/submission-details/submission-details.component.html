@@ -128,11 +128,12 @@
               class="space-y-6 animate-in fade-in slide-in-from-left-4 duration-300"
             >
               <div class="flex flex-col gap-2">
-                <label class="text-sm font-semibold text-ink"
+                <label for="grade" class="text-sm font-semibold text-ink"
                   >Оцінка (0-{{ data.assignmentInfo.maxPoints }}):</label
                 >
                 <div class="relative">
                   <input
+                    id="grade"
                     type="number"
                     [(ngModel)]="grade"
                     name="grade"
@@ -145,8 +146,8 @@
               </div>
 
               <div class="flex flex-col gap-2">
-                <label class="text-sm font-semibold text-ink"
-                  >Відгук вчителя:</label
+                <span class="text-sm font-semibold text-ink"
+                  >Відгук вчителя:</span
                 >
                 <div class="border border-line rounded-lg overflow-hidden">
                   <app-text-editor

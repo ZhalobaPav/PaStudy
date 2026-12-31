@@ -17,7 +17,7 @@ public class ChoiceAnswer : QuestionAnswer
 
 public class MatchingAnswer : QuestionAnswer
 {
-    public ICollection<MatchingAnswerPair> SelectedPairs { get; set; }
+    public ICollection<MatchingAnswerPair> SelectedPairs { get; set; } = null!;
 }
 
 public class MatchingAnswerPair : BaseEntity

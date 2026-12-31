@@ -2,5 +2,5 @@
 
 public class ChoiceQuestion : Question
 {
-    public ICollection<AwnserOption> Options { get; set; }
+    public ICollection<AwnserOption> Options { get; set; } = null!;
 }

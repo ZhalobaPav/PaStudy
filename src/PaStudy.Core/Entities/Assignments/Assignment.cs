@@ -14,8 +14,8 @@ public abstract class Assignment : BaseAuditableEntity
     public AssignmentType AssignmentType { get; set; } = AssignmentType.Task;
 
     public int? SectionId { get; set; }
-    public Section Section { get; set; }
+    public Section Section { get; set; } = null!;
     public ICollection<SubmissionEntity> Submissions { get; set; } = new List<SubmissionEntity>();
-    public ICollection<Attachment> Attachments { get; set; }
+    public ICollection<Attachment> Attachments { get; set; } = null!;
     public bool IsDeleted { get; set; } = false;
 }

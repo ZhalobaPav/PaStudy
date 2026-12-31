@@ -11,7 +11,7 @@
 | Database | EF Core on in-memory SQLite | |
 | Coverage | Coverlet, report by ReportGenerator | not collected |
 
-GitHub Actions (`.github/workflows/tests.yml`) runs both sides on every pull request and on `main`. The backend coverage table is in the run summary, the detailed HTML report is the `backend-coverage` artifact. There is no minimum percentage yet: set one after the first group of tests is written.
+GitHub Actions (`.github/workflows/tests.yml`) runs both sides on every pull request and on `main`, after checking the formatting and the linter. The backend coverage table is in the run summary, the detailed HTML report is the `backend-coverage` artifact. There is no minimum percentage yet: set one after the first group of tests is written.
 
 ## Commands
 

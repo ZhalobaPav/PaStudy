@@ -1,4 +1,4 @@
-import { Directive, input, Input, OnInit } from '@angular/core';
+import { Directive, Input } from '@angular/core';
 import { BehaviorSubject, Subject } from 'rxjs';
 
 @Directive()

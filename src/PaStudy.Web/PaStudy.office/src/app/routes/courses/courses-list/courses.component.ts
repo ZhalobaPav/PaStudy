@@ -2,7 +2,6 @@ import {
   Component,
   DestroyRef,
   inject,
-  OnInit,
   signal,
   ViewChild,
 } from '@angular/core';
@@ -23,8 +22,7 @@ import { tableConfig } from '../config/courses-table.config';
   styleUrl: './courses.component.scss',
   standalone: false,
 })
-export class CoursesComponent implements OnInit {
-  ngOnInit(): void {}
+export class CoursesComponent {
   private courseService = inject(CourseService);
   private destroyRef = inject(DestroyRef);
   private loaderService = inject(LoaderService);

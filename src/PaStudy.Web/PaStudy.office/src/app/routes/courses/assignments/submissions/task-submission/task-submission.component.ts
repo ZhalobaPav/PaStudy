@@ -49,7 +49,6 @@ export class TaskSubmissionComponent implements OnInit {
 
   onSubmit = () => {
     if (this.submissionForm.invalid) return;
-    const formValues = this.submissionForm.getRawValue();
     const uploadingFiles$ =
       this.pendingImages.length > 0
         ? this.assignmentService.uploadMultipleFiles(

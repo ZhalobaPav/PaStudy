@@ -6,7 +6,6 @@ import { take, tap } from 'rxjs';
 import { FilterUserProfile } from '../enums/filterUserProfile';
 import {
   FetchOptions,
-  Header,
   TableConfig,
 } from '../../../shared/components/table/models/table.models';
 import { User } from '../../../shared/models/user';

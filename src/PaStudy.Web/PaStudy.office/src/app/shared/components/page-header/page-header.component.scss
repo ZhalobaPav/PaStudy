@@ -89,6 +89,9 @@
     }
 
     .notif-item {
+      display: block;
+      width: 100%;
+      text-align: left;
       padding: 14px 16px;
       border-bottom: 1px solid var(--line);
       cursor: pointer;
@@ -103,7 +106,8 @@
         background-color: var(--tint);
       }
 
-      h4 {
+      .notif-title {
+        display: block;
         margin: 0 0 4px 0;
         font-size: 0.95rem;
         font-weight: 600;
@@ -111,7 +115,8 @@
         line-height: 1.3;
       }
 
-      p {
+      .notif-message {
+        display: block;
         margin: 0;
         font-size: 0.85rem;
         color: var(--muted);
@@ -125,7 +130,7 @@
           background-color: var(--good-tint);
         }
 
-        h4 {
+        .notif-title {
           color: var(--ink);
         }
 

@@ -3,7 +3,6 @@ import {
   computed,
   inject,
   input,
-  OnInit,
   signal,
   ViewChild,
 } from '@angular/core';
@@ -16,7 +15,6 @@ import {
 } from '../../models/submission';
 import { catchError, finalize, of, take, tap } from 'rxjs';
 import { TableComponent } from '../../../../../shared/components/table/table.component';
-import { CoursesFilter } from '../../../models/courses-filter';
 import { TableModule } from '../../../../../shared/components/table/table.module';
 import { TableConfig } from '../../../../../shared/components/table/models/table.models';
 import { tableConfig } from './submission-table.config';
@@ -32,7 +30,7 @@ import { SubmissionStatusPipe } from '../../../../../shared/pipes/submission-sta
   templateUrl: './teacher-submission.component.html',
   styleUrl: './teacher-submission.component.scss',
 })
-export class TeacherSubmissionComponent implements OnInit {
+export class TeacherSubmissionComponent {
   private assignmentService = inject(AssignmentService);
   public submissions = signal<SubmissionListItem[]>([]);
   public assignmentId = input.required<number>();
@@ -44,7 +42,6 @@ export class TeacherSubmissionComponent implements OnInit {
   public assignmentType = input.required<AssignmentType | undefined>();
   public isQuiz = computed(() => this.assignmentType() === AssignmentType.Quiz);
   public tableConfig: TableConfig = tableConfig;
-  ngOnInit(): void {}
   @ViewChild(TableComponent, { static: true })
   tableComponentRef!: TableComponent<SubmissionFilter>;
 

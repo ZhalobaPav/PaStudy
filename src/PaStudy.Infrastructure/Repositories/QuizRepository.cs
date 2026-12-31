@@ -33,10 +33,10 @@ public class QuizRepository : IQuizRepository
             .Include(a => a.Answers)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Questions)
-                    .ThenInclude(q => (q as ChoiceQuestion).Options)
+                    .ThenInclude(q => (q as ChoiceQuestion)!.Options)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Questions)
-                    .ThenInclude(q => (q as MatchingQuestion).Pairs)
+                    .ThenInclude(q => (q as MatchingQuestion)!.Pairs)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Attachments)
             .FirstOrDefaultAsync(a => a.QuizId == quizId
@@ -68,9 +68,9 @@ public class QuizRepository : IQuizRepository
         }
         var quiz = await _dbContext.Set<QuizAssignment>()
             .Include(q => q.Questions)
-                .ThenInclude(q => (q as ChoiceQuestion).Options)
+                .ThenInclude(q => (q as ChoiceQuestion)!.Options)
             .Include(q => q.Questions)
-                .ThenInclude(q => (q as MatchingQuestion).Pairs)
+                .ThenInclude(q => (q as MatchingQuestion)!.Pairs)
             .Include(q => q.Attachments)
             .FirstOrDefaultAsync(q => q.Id == quizId);
 
@@ -117,10 +117,10 @@ public class QuizRepository : IQuizRepository
             .Include(a => a.Answers)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Questions)
-                    .ThenInclude(q => (q as ChoiceQuestion).Options)
+                    .ThenInclude(q => (q as ChoiceQuestion)!.Options)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Questions)
-                    .ThenInclude(q => (q as MatchingQuestion).Pairs)
+                    .ThenInclude(q => (q as MatchingQuestion)!.Pairs)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Section)
             .FirstOrDefaultAsync(a => a.Id == attemptId && a.UserId == userId);
@@ -224,10 +224,10 @@ public class QuizRepository : IQuizRepository
             .Include(a => a.Answers)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Questions)
-                    .ThenInclude(q => (q as ChoiceQuestion).Options)
+                    .ThenInclude(q => (q as ChoiceQuestion)!.Options)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Questions)
-                    .ThenInclude(q => (q as MatchingQuestion).Pairs)
+                    .ThenInclude(q => (q as MatchingQuestion)!.Pairs)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Attachments)
             .FirstOrDefaultAsync(a => a.Id == attemptId);

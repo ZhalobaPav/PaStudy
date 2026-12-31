@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AssignmentDetailsComponent } from './assignment-details/assignment-details.component';
-import { SubmissionDetailsComponent } from './submissions/submission-details/submission-details.component';
 
 const routes: Routes = [
   {

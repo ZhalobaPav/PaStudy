@@ -29,10 +29,7 @@ import { isEqual } from 'lodash-es';
   templateUrl: './table.component.html',
   styleUrl: './table.component.scss',
 })
-export class TableComponent<
-  TFilter extends object,
-  TRow = unknown,
-> implements OnInit {
+export class TableComponent<TFilter extends object> implements OnInit {
   ngOnInit(): void {
     this.fetch$
       .pipe(debounceTime(500), takeUntilDestroyed(this.destroyRef))
@@ -58,7 +55,7 @@ export class TableComponent<
         pairwise(),
         filter(([prev, curr]) => !isEqual(prev, curr)),
       )
-      .subscribe(([prev, currentState]) => {
+      .subscribe(() => {
         this.emitFetch();
       });
     this.gridTemplateColumns.set(this.templateColumn());

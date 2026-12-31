@@ -6,7 +6,6 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { routes } from './app.routes';
 import {
   HTTP_INTERCEPTORS,
-  HttpClient,
   HttpClientModule,
   provideHttpClient,
   withInterceptors,

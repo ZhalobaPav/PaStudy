@@ -1,5 +1,4 @@
 import { SearchFilterComponent } from '../../../shared/components/table/filters/search/search.component';
-import { SelectFilterComponent } from '../../../shared/components/table/filters/select-filter/select-filter.component';
 import { TableConfig } from '../../../shared/components/table/models/table.models';
 
 const tableConfig: TableConfig = {

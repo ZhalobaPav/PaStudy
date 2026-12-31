@@ -106,13 +106,13 @@ export class CourseDetailsComponent implements OnInit {
       .enrollToCourse(this.course()!.id)
       .pipe(
         take(1),
-        tap((response) => {
+        tap(() => {
           this.toasterService.success(
             'Ви успішно зараховані на курс',
             'Вітаємо',
           );
         }),
-        switchMap((_) => {
+        switchMap(() => {
           if (!this.course()) {
             return of(null);
           }

@@ -5,14 +5,14 @@ namespace PaStudy.Core.Entities;
 
 public class Student : BaseAuditableEntity
 {
-    public string UserId { get; set; }
+    public string UserId { get; set; } = null!;
 
-    public string LastName { get; set; }
-    public string FirstName { get; set; }
-    public string MiddleName { get; set; }
+    public string LastName { get; set; } = null!;
+    public string FirstName { get; set; } = null!;
+    public string MiddleName { get; set; } = null!;
     public DateTime DateOfBirth { get; set; }
     public int GroupId { get; set; }
-    public Group Group { get; set; }
-    public ICollection<Enrollment> Enrollments { get; set; }
+    public Group Group { get; set; } = null!;
+    public ICollection<Enrollment> Enrollments { get; set; } = null!;
 }
 
