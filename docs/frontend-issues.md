@@ -10,26 +10,26 @@ Result of the frontend review of 2026-12-31. Every entry is **Open** unless stat
 
 | ID | Problem | Priority | Checked |
 |---|---|---|---|
-| FE-01 | The first page after sign-in downloads the code of all course pages | **P1** | build |
-| FE-02 | The whole Swiper library for one list of courses | **P1** | build |
+| FE-01 | The first page after sign-in downloads the code of all course pages | Fixed | build |
+| FE-02 | The whole Swiper library for one list of courses | Fixed | build |
 | FE-03 | The full Angular Material theme for one menu | P2 | build |
 | FE-04 | Sign-in and registration pages are in the initial bundle | P2 | build |
 | FE-05 | The animation engine is downloaded although animations are off | P2 | build |
 | FE-06 | The text editor is loaded where nobody edits | P2 | build |
-| FE-07 | No page for an unknown address | **P1** | app |
+| FE-07 | No page for an unknown address | Fixed | app |
 | FE-08 | Lazy loading of assignments does not work, their routes are registered twice | P2 | app |
 | FE-09 | Tabs are not in the address | P2 | app |
 | FE-10 | The requested address is lost on sign-in | P2 | app |
 | FE-11 | Sign-in has two addresses and opens for a signed-in user | P3 | app |
 | FE-12 | No role check on routes, the users page is not in the menu | P2 | app |
-| FE-13 | After deleting an assignment the user leaves the course | P2 | app |
-| FE-14 | The "Кабінет" link reloads the application | P2 | code |
+| FE-13 | After deleting an assignment the user leaves the course | Fixed | app |
+| FE-14 | The "Кабінет" link reloads the application | Fixed | code |
 | FE-15 | Request errors disappear | **P1** | app |
-| FE-16 | A changed course category is not saved, but success is shown | **P1** | app |
-| FE-17 | A dialog gets stuck after an error | **P1** | app |
+| FE-16 | A changed course category is not saved, but success is shown | Fixed | app |
+| FE-17 | A dialog gets stuck after an error | Fixed | app |
 | FE-18 | The quiz timer sends the attempt every second and starts from 00:00 | **P1** | app |
 | FE-19 | A failed quiz submission looks like a successful one | **P1** | code |
-| FE-20 | Search does nothing in the participants list and the gradebook | **P1** | app |
+| FE-20 | Search does nothing in the participants list and the gradebook | Fixed | app |
 | FE-21 | The global loader removes page content | P2 | code |
 | FE-22 | The role stays in memory after sign-out | P2 | code |
 | FE-23 | Subscriptions without an end | P2 | code |
@@ -45,7 +45,7 @@ Result of the frontend review of 2026-12-31. Every entry is **Open** unless stat
 
 ## Bundle size
 
-Raw sizes without compression. "After" was measured on a copy with FE-01 to FE-04 applied, without other changes. The 64 kB from FE-05 come on top of both columns.
+Raw sizes without compression, as of the review. With FE-01 and FE-02 fixed, the first page after sign-in downloads 513 kB of JavaScript. "After" was measured on a copy with FE-01 to FE-04 applied, without other changes. The 64 kB from FE-05 come on top of both columns.
 
 | | Now | After |
 |---|---|---|
@@ -83,7 +83,7 @@ Smaller ones: `ngx-scrollbar` (48 kB) for one scrolled area that CSS can do; `lo
 
 **FE-13.** `navigate(['../../'])` without `relativeTo` counts from the root, so the user lands in the profile instead of the course.
 
-**FE-14.** The breadcrumb has `<a href="">`, which reloads the whole application. Use `routerLink`. Breadcrumbs themselves always show one item, because nobody fills `MenuService`.
+**FE-14.** The breadcrumb has `<a href="">`, which reloads the whole application. Use `routerLink`. Still open: breadcrumbs always show one item, because nobody fills `MenuService`.
 
 ## Errors and wrong behaviour
 
@@ -97,7 +97,7 @@ Smaller ones: `ngx-scrollbar` (48 kB) for one scrolled area that CSS can do; `lo
 
 **FE-19.** `submitQuiz` goes back to the assignment in `finalize`, so also when the request failed. Saving an answer fails silently too. Quick changes of an answer are sent in parallel, so an older one can arrive last: use `concatMap`.
 
-**FE-20.** The table sends the filter, but `CourseStudentsComponent.fetchUsers` and `StudentGradebookComponent.fetchGradebook` ignore it. Typing a name changes nothing.
+**FE-20.** The table sends the filter, but `CourseStudentsComponent.fetchUsers` and `StudentGradebookComponent.fetchGradebook` ignore it. Typing a name changes nothing. The users page had the same problem: its column was called `userName`, while the service reads `searchTerm`.
 
 **FE-21.** `LoaderService` counts all requests of the application, and pages hide their content while it is busy. Sending a quiz, for example, first removes the questions from the screen. Each page needs its own loading state.
 

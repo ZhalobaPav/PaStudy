@@ -5,7 +5,6 @@ import {
   OnInit,
   Signal,
   signal,
-  CUSTOM_ELEMENTS_SCHEMA,
 } from '@angular/core';
 import { LucideMail } from '@lucide/angular';
 import { OverviewService } from './overview.service';
@@ -14,21 +13,17 @@ import { finalize, switchMap, take, tap } from 'rxjs';
 import { LoaderService } from '../../../shared/services/loader.service';
 import { UserRole } from '../../../shared/enums/userRole';
 import { getRoleName } from '../../../shared/functions/common.functions';
-import { CourseRoutingModule } from '../../courses/course-routing.module';
 import { RouterLink } from '@angular/router';
 import { ModalService } from '../../../shared/components/modals/modal.service';
 import { CreateCourseModalComponent } from '../../../shared/components/modals/create-course-modal/create-course-modal.component';
 import { Category } from '../../../shared/models/category';
 import { CreateCourseResponseDto } from '../../../shared/models/course';
-import { register } from 'swiper/element/bundle';
-register();
 @Component({
   selector: 'app-overview',
   standalone: true,
-  imports: [CourseRoutingModule, RouterLink, LucideMail],
+  imports: [RouterLink, LucideMail],
   templateUrl: './overview.component.html',
   styleUrl: './overview.component.scss',
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class OverviewComponent implements OnInit {
   private overviewService = inject(OverviewService);
@@ -87,10 +82,4 @@ export class OverviewComponent implements OnInit {
       )
       .subscribe();
   }
-  public title = signal<string>('');
-
-  public hasManyCourses = computed(() => {
-    const courses = this.profileInfo()?.courses;
-    return courses ? courses.length > 3 : false;
-  });
 }

@@ -34,56 +34,21 @@
         @if (user.courses.length === 0) {
           <p class="empty-state">У вас поки немає активних курсів.</p>
         } @else {
-          @if (hasManyCourses()) {
-            <div class="slider-container">
-              <swiper-container
-                slides-per-view="1"
-                space-between="20"
-                navigation="true"
-                pagination="true"
-                breakpoints='{"768": {"slidesPerView": 2}, "1024": {"slidesPerView": 3}}'
-              >
-                @for (course of user.courses; track course.id) {
-                  <swiper-slide>
-                    <div class="course-card">
-                      <div class="course-category">
-                        {{ course.categoryName }}
-                      </div>
-                      <h3>{{ course.title }}</h3>
-                      <p
-                        [innerHTML]="course.description"
-                        class="course-desc"
-                      ></p>
+          <div class="courses-grid">
+            @for (course of user.courses; track course.id) {
+              <div class="course-card">
+                <div class="course-category">{{ course.categoryName }}</div>
+                <h3>{{ course.title }}</h3>
+                <p [innerHTML]="course.description" class="course-desc"></p>
 
-                      <div class="course-footer">
-                        <a
-                          [routerLink]="['/courses/course-details/', course.id]"
-                        >
-                          <button class="btn">Перейти</button>
-                        </a>
-                      </div>
-                    </div>
-                  </swiper-slide>
-                }
-              </swiper-container>
-            </div>
-          } @else {
-            <div class="courses-grid">
-              @for (course of user.courses; track course.id) {
-                <div class="course-card">
-                  <div class="course-category">{{ course.categoryName }}</div>
-                  <h3>{{ course.title }}</h3>
-                  <p [innerHTML]="course.description" class="course-desc"></p>
-
-                  <div class="course-footer">
-                    <a [routerLink]="['/courses/course-details/', course.id]">
-                      <button class="btn">Перейти</button>
-                    </a>
-                  </div>
+                <div class="course-footer">
+                  <a class="btn" [routerLink]="['/courses/course-details/', course.id]">
+                    Перейти
+                  </a>
                 </div>
-              }
-            </div>
-          }
+              </div>
+            }
+          </div>
         }
       </section>
     </div>

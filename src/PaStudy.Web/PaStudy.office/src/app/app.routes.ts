@@ -38,4 +38,11 @@ export const routes: Routes = [
       import('./routes/auth/auth.module').then((mod) => mod.AuthModule),
     data: { breadcrumb: { skip: true } },
   },
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./routes/not-found/not-found.component').then(
+        (m) => m.NotFoundComponent,
+      ),
+  },
 ];

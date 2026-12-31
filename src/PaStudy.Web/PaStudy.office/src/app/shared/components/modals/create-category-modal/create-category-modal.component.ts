@@ -1,7 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { LucideX } from '@lucide/angular';
 import { BaseModalComponent } from '../base-modal';
-import { HttpClient } from '@angular/common/http';
 import {
   FormBuilder,
   FormGroup,
@@ -9,8 +8,9 @@ import {
   Validators,
 } from '@angular/forms';
 import { CategoryService } from './category.service';
-import { catchError, finalize, of, take, tap } from 'rxjs';
+import { catchError, defaultIfEmpty, finalize, map, of } from 'rxjs';
 import { LoaderService } from '../../../services/loader.service';
+import { NotificationService } from '../../../services/notification.service';
 
 @Component({
   selector: 'app-create-category-modal',
@@ -23,31 +23,35 @@ export class CreateCategoryModalComponent extends BaseModalComponent<{}> {
   private fb = inject(FormBuilder);
   private categoryService = inject(CategoryService);
   private loaderService = inject(LoaderService);
+  private notificationService = inject(NotificationService);
   public form: FormGroup = this.fb.group({
     name: ['', [Validators.required, Validators.minLength(3)]],
   });
 
-  isSubmitting = false;
+  isSubmitting = signal(false);
 
   submit() {
-    if (this.form.invalid) return;
+    if (this.form.invalid || this.isSubmitting()) return;
     this.loaderService.busy();
-    this.isSubmitting = true;
+    this.isSubmitting.set(true);
     const dto = this.form.value;
     this.categoryService
       .createCategory(dto)
       .pipe(
-        tap((dto) => {
-          this.isSubmitting = false;
-          this.close(dto);
+        map(() => true),
+        catchError(() => of(false)),
+        defaultIfEmpty(false),
+        finalize(() => {
+          this.isSubmitting.set(false);
+          this.loaderService.idle();
         }),
-        catchError((err) => {
-          console.error(err);
-          return of(null);
-        }),
-        finalize(() => this.loaderService.idle()),
-        take(1),
       )
-      .subscribe();
+      .subscribe((created) => {
+        if (created) {
+          this.close(created);
+        } else {
+          this.notificationService.error('Не вдалося створити категорію');
+        }
+      });
   }
 }

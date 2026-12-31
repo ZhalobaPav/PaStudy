@@ -132,7 +132,7 @@ export class AssignmentDetailsComponent implements OnInit {
         .subscribe({
           next: () => {
             this.toasterService.success('Завдання видалено');
-            this.router.navigate(['../../']);
+            this.router.navigate(['../../'], { relativeTo: this.route });
           },
           error: (err) => {
             this.toasterService.error(

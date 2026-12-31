@@ -122,24 +122,6 @@
   }
 }
 
-.slider-container {
-  padding: 0 40px;
-  position: relative;
-  width: 100%;
-}
-
-swiper-container {
-  --swiper-theme-color: var(--primary);
-  --swiper-navigation-size: 24px;
-  padding-bottom: 40px;
-}
-
-swiper-slide {
-  height: auto;
-  display: flex;
-  justify-content: center;
-}
-
 .course-card {
   width: 100%;
   max-width: 350px;

@@ -4,7 +4,7 @@
     $first) {
         <li class="breadcrumb-item">
         @if(isFirst) {
-            <a href="" class="link">{{ item }}</a>
+            <a routerLink="/" class="link">{{ item }}</a>
         } @if(!isFirst) {
             <svg lucideChevronRight class="inline" size="16"></svg>
             <span>{{ item }}</span>

@@ -23,9 +23,10 @@ import { LoaderService } from './shared/services/loader.service';
   declarations: [AppComponent],
   imports: [
     BrowserModule,
-    RouterModule.forRoot(routes),
     ToastrModule.forRoot(),
+    // Before the root routes: their wildcard would otherwise catch /login and /register.
     AuthModule,
+    RouterModule.forRoot(routes),
     HttpClientModule,
     NgxSpinnerModule.forRoot({ type: 'ball-scale-multiple' }),
   ],

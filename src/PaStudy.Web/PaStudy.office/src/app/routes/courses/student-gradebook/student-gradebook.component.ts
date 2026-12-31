@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { LoaderService } from '../../../shared/services/loader.service';
 import { CourseService } from '../course.service';
@@ -22,7 +22,14 @@ export class StudentGradebookComponent {
   private loaderService = inject(LoaderService);
   private courseService = inject(CourseService);
   private route = inject(ActivatedRoute);
+  private searchTerm = signal('');
   public gradebookData = signal<TeacherGradebookDto[]>([]);
+  public visibleRows = computed(() => {
+    const term = this.searchTerm().trim().toLowerCase();
+    return this.gradebookData().filter((row) =>
+      row.studentFullName.toLowerCase().includes(term),
+    );
+  });
   public courseId!: number;
   public tableConfig = gradebookTableConfig;
   ngOnInit(): void {
@@ -37,6 +44,7 @@ export class StudentGradebookComponent {
   }
 
   fetchGradebook(filter: BaseFilter) {
+    this.searchTerm.set(filter.searchTerm ?? '');
     this.loaderService.busy();
 
     this.courseService
