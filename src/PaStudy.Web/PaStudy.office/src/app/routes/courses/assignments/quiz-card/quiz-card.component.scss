@@ -57,7 +57,6 @@
         background-color: var(--tint);
       }
 
-      // Стилі для вибраного стану
       &.selected {
         border-color: var(--primary);
         background-color: var(--primary-tint);
@@ -71,7 +70,7 @@
       }
 
       .hidden-radio {
-        display: none; // Ховаємо стандартну радіокнопку
+        display: none;
       }
 
       .custom-radio {

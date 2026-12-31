@@ -80,8 +80,6 @@ export class QuizSubmissionDetailsComponent implements OnInit {
     return rightItem?.text ?? null;
   }
 
-  // Правильна права частина для лівого елемента
-  // leftItem.id === правильний rightItem.id (бо пари мають однаковий id)
   public isMatchCorrect(
     question: StudentQuestionDto,
     leftItemId: number,
@@ -103,7 +101,6 @@ export class QuizSubmissionDetailsComponent implements OnInit {
     );
   }
 
-  // Повертає текст відкритої відповіді
   public getTextResponse(questionId: number): string | null {
     const savedAnswers = this.quizInfo()?.savedAnswers ?? [];
     const answer = savedAnswers.find((a) => a.questionId === questionId);

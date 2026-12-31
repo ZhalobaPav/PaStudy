@@ -141,11 +141,11 @@ export class QuizAttemptComponent implements OnInit {
       .subscribe({
         next: () => {
           console.log(
-            `Відповідь на питання ${patchDto.questionId} успішно збережена.`,
+            `Answer to question ${patchDto.questionId} saved.`,
           );
         },
         error: (err) => {
-          console.error('Не вдалося зберегти відповідь', err);
+          console.error('Failed to save the answer', err);
         },
       });
   }

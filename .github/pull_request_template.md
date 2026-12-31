@@ -1,9 +1,9 @@
-## Що змінено
+## What changed
 
-## Як перевірено
+## How it was checked
 
-## Тікети
+## Issues
 <!-- Closes #1, closes #2 -->
 
-- [ ] Документи в `docs/` відповідають новій поведінці
-- [ ] Модель у фронтенді оновлено, якщо змінився DTO або маршрут
+- [ ] Documents in `docs/` match the new behaviour
+- [ ] The frontend model is updated if a DTO or a route changed

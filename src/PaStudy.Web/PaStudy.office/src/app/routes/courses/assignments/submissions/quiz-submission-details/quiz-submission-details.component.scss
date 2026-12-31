@@ -7,7 +7,6 @@
   gap: 24px;
 }
 
-// Header
 .quiz-review-header {
   display: flex;
   justify-content: space-between;
@@ -68,7 +67,6 @@
   }
 }
 
-// Questions
 .questions-list {
   display: flex;
   flex-direction: column;
@@ -117,7 +115,6 @@
   }
 }
 
-// Options (SingleChoice / MultipleChoice)
 .options-group {
   display: flex;
   flex-direction: column;
@@ -165,7 +162,6 @@
   }
 }
 
-// Badges
 .badge {
   font-size: 0.75rem;
   font-weight: 500;
@@ -189,7 +185,6 @@
   }
 }
 
-// Matching table
 .matching-group {
   overflow-x: auto;
 }
@@ -244,7 +239,6 @@
   font-weight: 500;
 }
 
-// No data
 .no-data-placeholder {
   display: flex;
   justify-content: center;

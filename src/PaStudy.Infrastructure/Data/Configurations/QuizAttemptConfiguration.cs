@@ -20,7 +20,6 @@ public class QuizAttemptConfiguration : IEntityTypeConfiguration<QuizAttempt>
         builder.Property(qa => qa.UserId)
             .IsRequired();
 
-        // Зв'язок із відповідями
         builder.HasMany(qa => qa.Answers)
             .WithOne(a => a.Attempt)
             .HasForeignKey(a => a.QuizAttemptId)
@@ -66,4 +65,4 @@ public class QuizAttemptAnswerConfiguration : IEntityTypeConfiguration<QuizAttem
         builder.Property(qaa => qaa.TextResponse)
             .HasMaxLength(4000);
     }
-}
+}

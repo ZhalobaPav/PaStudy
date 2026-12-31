@@ -1,20 +1,20 @@
-# 005. Документи в репозиторії, робота в Issues
+# 005. Documents in the repository, work in Issues
 
-**Дата:** 2026-12-31
+**Date:** 2026-12-31
 
-**Питання.** Де вести документацію та історію змін?
+**Question.** Where should documentation and the history of changes be kept?
 
-**Рішення.** Кожне місце відповідає на своє питання:
+**Decision.** Each place answers its own question:
 
-| Де | Питання |
+| Where | Question |
 |---|---|
-| GitHub Issues | Що робимо |
-| `docs/*.md` | Як є зараз |
-| `docs/decisions/` | Чому так |
-| `CLAUDE.md` | Що треба знати перед правкою коду поруч |
+| GitHub Issues | What we are doing |
+| `docs/*.md` | How it is now |
+| `docs/decisions/` | Why so |
+| `CLAUDE.md` | What to know before editing the code next to it |
 
-**Чому.** Файли змінюються в одному коміті з кодом і проходять той самий перегляд, тож менше застарівають. Claude читає їх без доступу до мережі.
+**Why.** The files change in the same commit as the code and go through the same review, so they go stale less. Claude reads them without network access.
 
-**Що відкинули.** GitHub Wiki: живе окремо від коду.
+**Rejected.** GitHub Wiki: it lives apart from the code.
 
-**Обмеження.** Репозиторій публічний. Незакриті проблеми безпеки не описуємо ні в тікетах, ні в документах, доки виправлення не працює на сервері.
+**Limitation.** The repository is public. Unfixed security problems are not described in issues or documents until the fix is running on the server.

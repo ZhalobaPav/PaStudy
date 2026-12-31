@@ -1,7 +1,6 @@
 version: '3.8'
 
 services:
-  # 1. БАЗА ДАНИХ (MSSQL)
   database:
     image: mcr.microsoft.com/mssql/server:2022-latest
     container_name: pastudy_db
@@ -21,13 +20,12 @@ services:
     networks:
       - pastudy_network
 
-  # 2. БЕКЕНД (Твій .NET API)
   backend:
     image: pastudy_backend
     container_name: pastudy_backend
     build:
-      context: . # Контекст — вся коренева папка, щоб Docker бачив Core, Infrastructure тощо.
-      dockerfile: PavStudy.API/Dockerfile # Шлях до Dockerfile всередині папки API
+      context: .
+      dockerfile: PavStudy.API/Dockerfile
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       - ConnectionStrings__PaStudyConnection=Server=database;Database=PaStudyDb;User Id=sa;Password=${DB_PASSWORD};Encrypt=True;TrustServerCertificate=True;
@@ -48,12 +46,10 @@ services:
     networks:
       - pastudy_network
 
-  # 3. ФРОНТЕНД (Angular)
   frontend:
     image: pastudy_frontend
     container_name: pastudy_frontend
     build:
-      # Вказуємо точний шлях до папки, де лежить Angular-проєкт з Dockerfile
       context: ./PaStudy.Web/PaStudy.office 
       dockerfile: Dockerfile
     ports:
@@ -68,4 +64,4 @@ volumes:
 
 networks:
   pastudy_network:
-    driver: bridge
+    driver: bridge

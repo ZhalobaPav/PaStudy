@@ -1,11 +1,11 @@
-# 003. Викладачів створюють викладачі
+# 003. Teachers are created by teachers
 
-**Дата:** 2026-12-22
+**Date:** 2026-12-22
 
-**Питання.** Звідки береться акаунт викладача?
+**Question.** Where does a teacher account come from?
 
-**Рішення.** Відкрита реєстрація завжди створює студента, роль із запиту ігнорується. Викладачів додає інший викладач через `bulk-register`.
+**Decision.** Open registration always creates a student, the role in the request is ignored. Teachers are added by another teacher through `bulk-register`.
 
-**Чому.** Роль не можна довіряти тому, хто реєструється. Окремого адміністратора в системі немає, а маршрут для масової реєстрації вже був.
+**Why.** The person registering cannot be trusted with the role. The system has no separate administrator, and the bulk registration route already existed.
 
-**Наслідок.** Першого викладача треба призначити вручну в базі: [first-run.sql](../first-run.sql). Якщо з'явиться роль адміністратора, рішення варто переглянути.
+**Consequence.** The first teacher has to be appointed by hand in the database: [first-run.sql](../first-run.sql). If an administrator role appears, this decision should be reviewed.

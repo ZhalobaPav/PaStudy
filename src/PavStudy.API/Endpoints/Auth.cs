@@ -21,7 +21,6 @@ public class Auth : EndpointGroupBase
             .MapPost(Register, "register")
             .MapPost(GoogleLogin, "google-login");
 
-        // Only teachers may create accounts in bulk (including other teachers).
         group.MapGroup("")
             .RequireAuthorization(policy => policy.RequireRole(BaseConsts.TeacherRole))
             .MapPost(BulkRegister, "bulk-register");

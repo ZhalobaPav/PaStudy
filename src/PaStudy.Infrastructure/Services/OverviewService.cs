@@ -50,7 +50,6 @@ public class OverviewService: IOverviewService
         
         var email = user.FindFirst(ClaimTypes.Email)?.Value;
         courseFilter.CourseQuantity = CourseQuantity.Enrolled;
-        // The profile lists all of the user's courses, without pages.
         courseFilter.PageNumber = 1;
         courseFilter.PageSize = int.MaxValue;
         var courses = await _courseRepository.GetCourses(cancellationToken, courseFilter, user);

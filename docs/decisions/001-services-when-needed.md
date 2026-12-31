@@ -1,13 +1,13 @@
-# 001. Сервіс лише там, де є що вирішувати
+# 001. A service only where there is something to decide
 
-**Дата:** 2026-12-22
+**Date:** 2026-12-22
 
-**Питання.** Чи має кожен ендпоінт іти через сервіс?
+**Question.** Should every endpoint go through a service?
 
-**Рішення.** Ні. Сервіс потрібен для перевірки доступу до курсу чи роботи, бізнес-правила або кількох репозиторіїв. Просте читання чи запис іде з ендпоінта прямо в репозиторій.
+**Decision.** No. A service is needed for an access check to a course or a submission, a business rule, or several repositories. A plain read or write goes from the endpoint straight to the repository.
 
-**Чому.** Сервіс, який лише передає виклик далі, додає файли й нічого не дає.
+**Why.** A service that only passes the call on adds files and gives nothing.
 
-**Що відкинули.** Обов'язковий сервіс усюди. Це було в першій версії правил і переобтяжувало проєкт.
+**Rejected.** A mandatory service everywhere. That was in the first version of the rules and overburdened the project.
 
-Точне правило: [architecture.md](../architecture.md#2-ендпоінт-тонкий).
+The exact rule: [architecture.md](../architecture.md#2-the-endpoint-is-thin).

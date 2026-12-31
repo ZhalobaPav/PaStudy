@@ -11,8 +11,8 @@
   width: 100%;
   color: var(--ink);
   font-size: 1.1rem;
-  word-break: break-word; // Для старіших браузерів
-  overflow-wrap: break-word; // Переносить довгі слова/нерозривні пробіли
+  word-break: break-word;
+  overflow-wrap: break-word;
   word-wrap: break-word;
   ::ng-deep {
     img {

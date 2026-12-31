@@ -18,12 +18,10 @@
 .logout {
   margin-left: auto;
 }
-// Контейнер для всього елемента сповіщень у хедері
 .notification-container {
   position: relative;
   display: inline-block;
 
-  // Кнопка-дзвіночок
   .notification-bell {
     font-size: 1.4rem;
     cursor: pointer;
@@ -44,12 +42,11 @@
       transform: scale(0.95);
     }
 
-    // Червоний бадж із кількістю непрочитаних
     .badge {
       position: absolute;
       top: 2px;
       right: 2px;
-      background-color: var(--bad); // Яскравий червоний (Tailwind red-500)
+      background-color: var(--bad);
       color: var(--paper);
       font-size: 0.75rem;
       font-weight: 700;
@@ -60,12 +57,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid white; // Візуально відділяє бадж від фону хедера
+      border: 2px solid white;
       animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
   }
 
-  // Випадаюче вікно зі списком
   .notifications-dropdown {
     position: absolute;
     top: 100%;
@@ -81,7 +77,6 @@
     box-shadow: var(--shadow);
     animation: slideDown 0.2s ease-out;
 
-    // Скроллбар (робимо його тонким і акуратним)
     &::-webkit-scrollbar {
       width: 6px;
     }
@@ -93,7 +88,6 @@
       border-radius: 3px;
     }
 
-    // Елемент списку (одне сповіщення)
     .notif-item {
       padding: 14px 16px;
       border-bottom: 1px solid var(--line);
@@ -124,19 +118,17 @@
         line-height: 1.4;
       }
 
-      // Стилі для НЕПРОЧИТАНОГО сповіщення
       &.unread {
-        background-color: var(--good-tint); // Легкий зеленкуватий/блакитний відтінок для привернення уваги
+        background-color: var(--good-tint);
 
         &:hover {
           background-color: var(--good-tint);
         }
 
         h4 {
-          color: var(--ink); // Робимо шрифт темнішим/жирнішим
+          color: var(--ink);
         }
 
-        // Маленька кольорова крапка-індикатор непрочитаного збоку
         &::before {
           content: "";
           position: absolute;
@@ -144,13 +136,12 @@
           top: 20px;
           width: 6px;
           height: 6px;
-          background-color: var(--good); // Зелений або синій колір
+          background-color: var(--good);
           border-radius: 50%;
         }
       }
     }
 
-    // Стан, коли сповіщень взагалі немає
     .empty {
       margin: 0;
       padding: 32px 16px;
@@ -161,7 +152,6 @@
   }
 }
 
-// Анімації
 @keyframes popIn {
   0% {
     transform: scale(0);
@@ -182,11 +172,10 @@
   }
 }
 
-// Адаптивність для мобільних екранів
 @media (max-width: 480px) {
   .notification-container .notifications-dropdown {
     position: fixed;
-    top: 60px; // Висота вашого хедера
+    top: 60px;
     left: 16px;
     right: 16px;
     width: calc(100% - 32px);

@@ -1,127 +1,127 @@
-# Архітектура PaStudy (бекенд)
+# PaStudy architecture (backend)
 
-**Статус:** затверджено 2026-12-22
-**Стиль:** Clean Architecture з сервісним шаром
-**Охоплює:** `PavStudy.API`, `PaStudy.Core`, `PaStudy.Infrastructure`, `PaStudy.Contracts`, `PaStudy.NotificationService`. Angular-фронтенд цей документ не описує.
+**Status:** approved 2026-12-22
+**Style:** Clean Architecture with a service layer
+**Covers:** `PavStudy.API`, `PaStudy.Core`, `PaStudy.Infrastructure`, `PaStudy.Contracts`, `PaStudy.NotificationService`. The Angular frontend is not described here.
 
-Новий код пишемо за цими правилами. Наявний код, який їм не відповідає, перелічено в [реєстрі відхилень](architecture-deviations.md) і позначено в коді коментарем `ARCH-DEVIATION`.
+New code follows these rules. Existing code that does not is listed in the [deviation register](architecture-deviations.md) and marked in the code with an `ARCH-DEVIATION` comment.
 
-## Затверджені рішення
+## Approved decisions
 
-| Питання | Рішення | Чому |
+| Question | Decision | Why |
 |---|---|---|
-| Стиль | Clean Architecture + сервіси | Проєкти вже поділені саме так. Переносити треба логіку, а не структуру. |
-| Доступ до даних з ендпоінта | Через сервіс, якщо треба щось вирішити. Інакше можна напряму в репозиторій | [Рішення 001](decisions/001-services-when-needed.md) |
-| Помилки | Доменні винятки + один глобальний обробник | [Рішення 002](decisions/002-exceptions-for-errors.md) |
-| Облік відхилень | Реєстр у `docs/` + мітки в коді | Відхилення видно і в огляді, і під час правки файлу. |
+| Style | Clean Architecture + services | The projects are already split this way. The logic has to move, not the structure. |
+| Data access from an endpoint | Through a service if something has to be decided. Otherwise straight to the repository | [Decision 001](decisions/001-services-when-needed.md) |
+| Errors | Domain exceptions + one global handler | [Decision 002](decisions/002-exceptions-for-errors.md) |
+| Tracking deviations | Register in `docs/` + markers in the code | A deviation is visible both in the overview and while editing the file. |
 
-## Шари
+## Layers
 
 ```mermaid
 flowchart LR
-    API["PavStudy.API<br/>ендпоінти, DI, HTTP"] --> Core["PaStudy.Core<br/>сутності, сервіси, інтерфейси"]
-    API -. "лише Program.cs" .-> Infra["PaStudy.Infrastructure<br/>EF Core, Identity, Cloudinary"]
+    API["PavStudy.API<br/>endpoints, DI, HTTP"] --> Core["PaStudy.Core<br/>entities, services, interfaces"]
+    API -. "Program.cs only" .-> Infra["PaStudy.Infrastructure<br/>EF Core, Identity, Cloudinary"]
     Infra --> Core
-    Core --> Contracts["PaStudy.Contracts<br/>повідомлення для брокера"]
+    Core --> Contracts["PaStudy.Contracts<br/>broker messages"]
     Notif["PaStudy.NotificationService"] --> Contracts
 ```
 
-Стрілка означає «знає про». Core не знає ні про API, ні про Infrastructure.
+An arrow means "knows about". Core knows about neither API nor Infrastructure.
 
-| Шар | Що тут живе | Чого тут не буває |
+| Layer | What lives here | What never does |
 |---|---|---|
-| **API** | Маршрути, вимоги авторизації, читання `userId` з токена, глобальний обробник помилок | Бізнес-правил, `DbContext` |
-| **Core** | Сутності, DTO, сервіси з бізнес-правилами, інтерфейси репозиторіїв і зовнішніх систем | EF Core, ASP.NET, Cloudinary, `ClaimsPrincipal`, HTTP-кодів |
-| **Infrastructure** | Репозиторії, `DbContext`, міграції, Identity, JWT, Cloudinary, брокер | Рішень «чи можна» і «скільки балів» |
+| **API** | Routes, authorization requirements, reading `userId` from the token, the global error handler | Business rules, `DbContext` |
+| **Core** | Entities, DTOs, services with business rules, interfaces of repositories and external systems | EF Core, ASP.NET, Cloudinary, `ClaimsPrincipal`, HTTP codes |
+| **Infrastructure** | Repositories, `DbContext`, migrations, Identity, JWT, Cloudinary, the broker | Decisions about "is it allowed" and "how many points" |
 
-## Шлях запиту
+## Request path
 
 ```
-Є що вирішувати:  Ендпоінт  →  I…Service  →  I…Repository  →  БД
-Просто дані:      Ендпоінт  →  I…Repository  →  БД
+Something to decide:  Endpoint  →  I…Service  →  I…Repository  →  DB
+Just data:            Endpoint  →  I…Repository  →  DB
 ```
 
-Обидва інтерфейси оголошено в Core. Коли який шлях, визначає [правило 2](#2-ендпоінт-тонкий).
+Both interfaces are declared in Core. [Rule 2](#2-the-endpoint-is-thin) says which path applies.
 
-## Правила
+## Rules
 
-Правила 1–5 прямо випливають із затверджених рішень. Правила 6–9 їх доповнюють: я вивів їх з того самого стилю, тож їх варто переглянути окремо.
+Rules 1–5 follow directly from the approved decisions. Rules 6–9 complement them: they were derived from the same style, so they deserve a separate review.
 
-### 1. Залежності спрямовані до Core
+### 1. Dependencies point towards Core
 
-Core посилається лише на Contracts. З API до Infrastructure звертається тільки `Program.cs`, щоб зареєструвати залежності.
+Core references only Contracts. From the API, only `Program.cs` touches Infrastructure, to register dependencies.
 
-### 2. Ендпоінт тонкий
+### 2. The endpoint is thin
 
-Він дістає дані із запиту, викликає **один** метод і повертає результат. Без `try/catch`, циклів і бізнес-умов. Залежить від інтерфейсу з Core, а не від конкретного класу.
+It takes data from the request, calls **one** method and returns the result. No `try/catch`, loops or business conditions. It depends on an interface from Core, not on a concrete class.
 
-Що саме викликати, залежить від того, чи треба тут щось вирішувати:
+What to call depends on whether something has to be decided:
 
-| Ситуація | Що викликає ендпоінт |
+| Situation | What the endpoint calls |
 |---|---|
-| Просто прочитати або зберегти, без умов | Репозиторій |
-| Дані лише самого користувача (фільтр за `userId`) | Репозиторій |
-| Перевірка доступу до конкретного курсу чи роботи | Сервіс |
-| Є правило: оцінка, статус, дедлайн, ліміт | Сервіс |
-| Дія зачіпає кілька репозиторіїв | Сервіс |
+| Just read or save, no conditions | Repository |
+| Only the user's own data (filtered by `userId`) | Repository |
+| Access check for a particular course or submission | Service |
+| There is a rule: grade, status, deadline, limit | Service |
+| The action involves several repositories | Service |
 
-Перевірка самої лише ролі сервісу не потребує, її робить маршрут (`RequireRole`). Якщо в простому ендпоінті згодом з'являється правило, він переходить на сервіс. У репозиторій правило не додаємо.
+A role check alone does not need a service, the route does it (`RequireRole`). If a simple endpoint later gains a rule, it moves to a service. The rule does not go into the repository.
 
-### 3. Бізнес-правила живуть у сервісах Core
+### 3. Business rules live in Core services
 
-Сюди входять:
+These include:
 
-- перевірка доступу до курсу;
-- оцінювання і прогрес;
-- статуси, дедлайни, ліміти;
-- створення нотифікацій як наслідку дії.
+- course access checks;
+- grading and progress;
+- statuses, deadlines, limits;
+- creating notifications as a consequence of an action.
 
-Кожне правило має одну реалізацію.
+Each rule has one implementation.
 
-### 4. Репозиторій лише читає і пише
+### 4. A repository only reads and writes
 
-- Не перевіряє права і не вирішує, чи дозволена дія.
-- Не викликає інші репозиторії. Кілька репозиторіїв поєднує сервіс.
-- **Може** повертати DTO з проєкцією `Select`. Для читання це нормально й ефективніше, ніж тягнути сутності.
-- **Може** фільтрувати за `userId`, якщо сервіс передав його параметром.
+- It does not check permissions or decide whether an action is allowed.
+- It does not call other repositories. A service combines several repositories.
+- It **may** return DTOs projected with `Select`. For reads this is fine and more efficient than loading entities.
+- It **may** filter by `userId` when the service passes it as a parameter.
 
-### 5. Помилки: доменні винятки
+### 5. Errors: domain exceptions
 
-Сервіс кидає нащадка `DomainException`, а глобальний обробник в API перетворює його на `ProblemDetails`.
+A service throws a descendant of `DomainException`, and the global handler in the API turns it into `ProblemDetails`.
 
-| Виняток | HTTP |
+| Exception | HTTP |
 |---|---|
 | `BadRequestException` | 400 |
 | `ForbiddenException` | 403 |
 | `NotFoundException`, `NotEnrolledException` | 404 |
-| Будь-який інший | 500, без деталей для клієнта, з повним записом у лог |
+| Any other | 500, without details for the client, with a full log entry |
 
-401 віддає middleware автентифікації через `RequireAuthorization()`. `ArgumentNullException` і `NotSupportedException` лишаються для помилок програміста, а не користувача.
+401 is returned by the authentication middleware through `RequireAuthorization()`. `ArgumentNullException` and `NotSupportedException` remain for programmer errors, not user errors.
 
-### 6. Користувач передається як `userId`
+### 6. The user is passed as `userId`
 
-`ClaimsPrincipal` не виходить за межі API. Роль перевіряє група маршрутів (`RequireRole`), а доступ до конкретного курсу перевіряє сервіс.
+`ClaimsPrincipal` does not leave the API. The route group checks the role (`RequireRole`), and the service checks access to a particular course.
 
-### 7. Назовні йдуть лише DTO
+### 7. Only DTOs go outside
 
-Сервіси повертають DTO або прості значення. Сутності EF не потрапляють у відповідь API.
+Services return DTOs or simple values. EF entities do not reach API responses.
 
-### 8. Зовнішні системи за інтерфейсом
+### 8. External systems sit behind an interface
 
-Інтерфейс лежить у Core, реалізація в Infrastructure. Це стосується Cloudinary, пошти, брокера, Identity і файлової системи.
+The interface is in Core, the implementation in Infrastructure. This applies to Cloudinary, mail, the broker, Identity and the file system.
 
-### 9. Розташування та назви
+### 9. Location and names
 
-- Інтерфейси: `Core/Interfaces/{Service,Repository,Factories}`.
-- Реалізації сервісів: `Core/Services`. Якщо сервісу потрібна зовнішня технологія, то `Infrastructure/Services`.
-- Асинхронні методи закінчуються на `Async` і приймають `CancellationToken` останнім параметром.
+- Interfaces: `Core/Interfaces/{Service,Repository,Factories}`.
+- Service implementations: `Core/Services`. If a service needs an external technology, `Infrastructure/Services`.
+- Async methods end in `Async` and take a `CancellationToken` as the last parameter.
 
-## Приклад
+## Example
 
-Так має виглядати видалення завдання. Це ціль, у коді поки інакше (див. AD-05 і AD-13).
+This is how deleting an assignment should look. It is the target, the code does it differently for now (see AD-05 and AD-13).
 
 ```csharp
-// API: лише HTTP
+// API: HTTP only
 public async Task<IResult> DeleteAssignment(
     int id, IAssignmentService service, ClaimsPrincipal user, CancellationToken ct)
 {
@@ -129,7 +129,7 @@ public async Task<IResult> DeleteAssignment(
     return Results.NoContent();
 }
 
-// Core: правила
+// Core: the rules
 public async Task DeleteAsync(int assignmentId, string userId, CancellationToken ct)
 {
     var assignment = await _assignments.GetWithSectionAsync(assignmentId, ct)
@@ -143,17 +143,17 @@ public async Task DeleteAsync(int assignmentId, string userId, CancellationToken
 }
 ```
 
-## Ще не вирішено
+## Not decided yet
 
-**Транзакції.** Зараз кожен репозиторій сам викликає `SaveChangesAsync`, тому дія з кількох кроків не атомарна. Наприклад, оцінка може зберегтися, а прогрес курсу ні. Варіанти: `IUnitOfWork`, яким керує сервіс, або явна транзакція лише там, де вона потрібна. Вирішити треба до перенесення AD-09 і AD-10.
+**Transactions.** Every repository currently calls `SaveChangesAsync` itself, so an action of several steps is not atomic. For example, a grade may be saved while the course progress is not. Options: an `IUnitOfWork` controlled by the service, or an explicit transaction only where it is needed. This has to be decided before moving AD-09 and AD-10.
 
-## Як працювати з відхиленнями
+## Working with deviations
 
-- **Новий код** не додає відхилень. Якщо інакше не можна, спершу додай запис у реєстр, потім мітку в код.
-- **Правиш позначений метод?** Виправ відхилення, якщо це не роздуває зміну.
-- **Виправив?** Видали мітку і постав у реєстрі статус «Виправлено».
+- **New code** adds no deviations. If there is no other way, add an entry to the register first, then the marker in the code.
+- **Editing a marked method?** Fix the deviation if that does not bloat the change.
+- **Fixed it?** Remove the marker and set the status in the register to "Fixed".
 
-Знайти всі мітки:
+Find all markers:
 
 ```powershell
 git grep -n "ARCH-DEVIATION" -- "*.cs"

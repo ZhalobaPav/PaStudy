@@ -11,7 +11,6 @@ public abstract class Submission : BaseAuditableEntity
     public string? TeacherFeedback { get; set; }
     public DateTime? GradedAt { get; set; }
 
-    // Navigation properties
     public int AssignmentId { get; set; }
     public Assignment Assignment { get; set; } = null!;
 

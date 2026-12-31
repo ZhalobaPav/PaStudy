@@ -26,17 +26,16 @@ public static class MigrationExtensions
 
         try
         {
-            logger.LogInformation("Початок автоматичного застосування міграцій у Docker (через Infrastructure)...");
+            logger.LogInformation("Applying migrations at startup...");
 
             var context = services.GetRequiredService<PaStudyDbContext>();
 
-            // Отримуємо рядок підключення
             var connectionString = configuration.GetConnectionString("PaStudyConnection");
 
-            // Створюємо підключення до системної бази 'master', щоб перевірити чи живий САМ СЕРВЕР
+            // The app database may not exist yet, so the server is probed through master.
             var masterBuilder = new SqlConnectionStringBuilder(connectionString)
             {
-                InitialCatalog = "master" // Тимчасово стукаємо в гарантовано існуючу базу master
+                InitialCatalog = "master"
             };
 
             var serverReady = false;
@@ -46,31 +45,31 @@ public static class MigrationExtensions
                 try
                 {
                     using var conn = new SqlConnection(masterBuilder.ConnectionString);
-                    conn.Open(); // Намагаємося відкрити з'єднання з сервером
+                    conn.Open();
                     serverReady = true;
                     break;
                 }
                 catch (SqlException)
                 {
-                    logger.LogWarning("SQL Сервер ще не приймає підключення, чекаємо 5 секунд... (Спроба {Attempt}/6)", i + 1);
+                    logger.LogWarning("SQL Server does not accept connections yet, waiting 5 seconds... (attempt {Attempt}/6)", i + 1);
                     Thread.Sleep(5000);
                 }
             }
 
             if (serverReady)
             {
-                logger.LogInformation("SQL Сервер готовий! Запускаємо міграції та створення БД...");
-                context.Database.Migrate(); // Створить базу PaStudyDb та накотить міграції
-                logger.LogInformation("Міграції успішно застосовані!");
+                logger.LogInformation("SQL Server is ready, creating the database and applying migrations...");
+                context.Database.Migrate();
+                logger.LogInformation("Migrations applied.");
             }
             else
             {
-                logger.LogError("Не вдалося підключитися до SQL Сервера за 30 секунд. Міграція скасована.");
+                logger.LogError("Could not connect to SQL Server within 30 seconds. Migrations were not applied.");
             }
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Критична помилка під час виконання міграцій в шарі Infrastructure.");
+            logger.LogError(ex, "Applying migrations failed.");
         }
     }
-}
+}

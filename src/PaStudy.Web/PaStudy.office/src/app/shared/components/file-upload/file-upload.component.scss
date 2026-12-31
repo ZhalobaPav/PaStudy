@@ -93,7 +93,7 @@
     flex-direction: column;
     text-align: left;
     flex-grow: 1;
-    min-width: 0; // Дозволяє тексту коректно обрізатися, якщо назва файлу гігантська
+    min-width: 0;
 
     .file-name {
       font-size: 1rem;
@@ -101,7 +101,7 @@
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis; // Наша улюблена трикрапка для довгих назв
+      text-overflow: ellipsis;
     }
 
     .file-size {

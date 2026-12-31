@@ -52,7 +52,6 @@
 }
 
 @layer components {
-  /* Кнопки. Одна .primary на екран чи діалог. */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -107,7 +106,6 @@
     }
   }
 
-  /* Поля: .field > label + .input + .error */
   .field {
     display: grid;
     align-content: start;
@@ -147,7 +145,6 @@
     font-size: var(--t-sm);
   }
 
-  /* Діалог: шапка й кнопки на місці, прокручується лише .modal-body */
   .modal-card {
     display: flex;
     flex-direction: column;
@@ -208,7 +205,6 @@
   }
 }
 
-/* Сторонні бібліотеки */
 .cdk-overlay-backdrop.modal-backdrop-blur {
   background: var(--scrim);
 }

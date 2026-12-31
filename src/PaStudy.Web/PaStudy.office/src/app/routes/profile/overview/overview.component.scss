@@ -99,9 +99,9 @@
     color: var(--muted);
     font-size: 0.95rem;
     line-height: 1.5;
-    flex-grow: 1; /* Притискає футер до низу */
+    flex-grow: 1;
     display: -webkit-box;
-    -webkit-line-clamp: 3; /* Обрізає текст на 3 рядках */
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }

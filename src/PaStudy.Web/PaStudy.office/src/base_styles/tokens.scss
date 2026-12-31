@@ -1,35 +1,34 @@
-/* Єдине місце, де задаються кольори, розміри й шрифти. Зразок: docs/design/design.css. */
 :root {
   color-scheme: light;
 
-  --ink: #151d33; /* основний текст */
-  --muted: #56607a; /* другорядний текст */
-  --line: #d8deea; /* лінії та рамки */
-  --field: #a9b2c6; /* рамка поля вводу */
+  --ink: #151d33;
+  --muted: #56607a;
+  --line: #d8deea;
+  --field: #a9b2c6;
   --paper: #ffffff;
-  --tint: #f4f6fb; /* спокійна підкладка */
-  --off: #e6e9f0; /* неактивна кнопка */
+  --tint: #f4f6fb;
+  --off: #e6e9f0;
   --off-ink: #636c82;
-  --scrim: rgb(21 29 51 / 0.55); /* фон під діалогом */
+  --scrim: rgb(21 29 51 / 0.55);
 
-  --primary: #2342c4; /* дії, посилання, активне */
+  --primary: #2342c4;
   --primary-dark: #1a3199;
   --primary-tint: #e8edfd;
-  --good: #17713f; /* готово */
+  --good: #17713f;
   --good-tint: #e3f4ea;
-  --bad: #bd2835; /* помилки, видалення, оцінка */
+  --bad: #bd2835;
   --bad-tint: #fdebed;
-  --wait: #8a5200; /* очікує */
+  --wait: #8a5200;
   --wait-tint: #fff1d1;
 
   --r: 8px;
   --r-lg: 12px;
-  --shadow: 0 12px 32px rgb(21 29 51 / 0.18); /* лише для діалогів і меню */
+  --shadow: 0 12px 32px rgb(21 29 51 / 0.18);
 
   --text: "Golos Text", system-ui, sans-serif;
-  --head: Podkova, Georgia, serif; /* h1, h2, логотип, назви курсів, оцінка, таймер */
+  --head: Podkova, Georgia, serif;
   --head-w: 700;
-  --head-k: 1.12; /* Podkova дрібніша на вигляд, тому трохи більша */
+  --head-k: 1.12; /* Podkova looks smaller than its size, so it is scaled up a little */
 
   --t-sm: 14px;
   --t: 16px;

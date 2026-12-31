@@ -192,7 +192,7 @@ export class CreateQuizBuilderComponent
           this.close(response.data);
         },
         error: (err) => {
-          console.error('Помилка створення тесту:', err);
+          console.error('Failed to create the quiz:', err);
         },
       });
   }

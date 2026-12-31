@@ -1,22 +1,21 @@
 .item-element {
   display: flex;
   align-items: center;
-  justify-content: space-between; /* Розносить текст та галочку по краях */
+  justify-content: space-between;
   gap: 16px;
-  padding: 14px 20px; /* Даємо простір всередині картки */
+  padding: 14px 20px;
   margin-bottom: 12px;
-  border-radius: 12px; /* Більш м'яке та сучасне закруглення кутів */
+  border-radius: 12px;
   border: 1px solid var(--line);
   text-decoration: none;
-  transition: all 0.25s ease-in-out; /* Плавна анімація для ховеру */
+  transition: all 0.25s ease-in-out;
   background-color: var(--paper);
-  // Ефекти при наведенні мишкою
   &:hover {
-    transform: translateY(-2px); /* Картка ніби піднімається */
+    transform: translateY(-2px);
     border-color: var(--line);
 
     h2 {
-      color: var(--primary); /* Текст назви підсвічується твоїм фірмовим синім */
+      color: var(--primary);
     }
   }
 
@@ -36,19 +35,18 @@
       font-family: var(--text);
       font-size: var(--t);
       font-weight: 500;
-      color: var(--ink); /* Глибокий темний колір замість чисто чорного */
+      color: var(--ink);
       margin: 0;
       transition: color 0.2s ease;
     }
   }
 
-  // Зелений бейдж виконання (Галочка) у правому кутку
   .completed-badge {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--good-tint); /* Світло-зелений пастельний фон */
-    color: var(--good); /* Яскраво-зелена галочка */
+    background-color: var(--good-tint);
+    color: var(--good);
     border-radius: 50%;
     width: 26px;
     height: 26px;
@@ -58,7 +56,6 @@
   }
 }
 
-// Анімація появи галочки
 @keyframes popIn {
   0% {
     transform: scale(0);

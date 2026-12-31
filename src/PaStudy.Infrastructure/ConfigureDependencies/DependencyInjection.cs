@@ -13,7 +13,6 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddDependencyInjection(this IServiceCollection services)
     {
-        //Repositories
         services.AddScoped<ICourseRepository, CourseRepository>();
         services.AddScoped<IStudentRepository, StudentRepository>();
         services.AddScoped<ITeacherRepository, TeacherRepository>();
@@ -26,7 +25,6 @@ public static class DependencyInjection
         services.AddScoped<IQuizRepository, QuizRepository>();
         services.AddScoped<INotificationRepository, NotificationRepository>();
 
-        //Services
         services.AddScoped<IUserService, UserService>();
         services.AddScoped<ICourseAccessService, CourseAccessService>();
         services.AddScoped<ICourseService, CourseService>();
@@ -43,7 +41,6 @@ public static class DependencyInjection
         services.AddScoped<IImageService, CloudinaryService>();
         services.AddScoped<IOverviewService, OverviewService>();
 
-        //Factories
         services.AddScoped<IAttachmentFactory, AttachmentFactory>();
         services.AddScoped<IAssignmentElementFactory, AssignmentFactory>();
         services.AddScoped<IQuestionFactory, QuestionFactory>();

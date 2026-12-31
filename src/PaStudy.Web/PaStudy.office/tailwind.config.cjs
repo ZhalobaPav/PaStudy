@@ -1,4 +1,4 @@
-/** Значення живуть у src/base_styles/tokens.scss. Стандартної палітри Tailwind немає навмисно. */
+/** Values live in src/base_styles/tokens.scss. The standard Tailwind palette is missing on purpose. */
 const colors = {
   transparent: 'transparent',
   current: 'currentColor',

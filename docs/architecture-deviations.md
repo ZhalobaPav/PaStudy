@@ -1,144 +1,144 @@
-# Реєстр відхилень від архітектури
+# Architecture deviation register
 
-Відхилення від правил з [architecture.md](architecture.md) станом на 2026-12-22. Усі записи мають статус **Відкрито**, доки не вказано інше.
+Deviations from the rules in [architecture.md](architecture.md) as of 2026-12-22. Every entry is **Open** unless stated otherwise.
 
-Тут лише невідповідності патерну, а не всі баги проєкту. Де відхилення вже спричиняє помилку, це вказано окремо.
+This lists only departures from the pattern, not all bugs of the project. Where a deviation already causes an error, it is stated separately.
 
-**Пріоритет:** **P1** означає, що відхилення вже створює дірки в доступі чи помилки або блокує інші виправлення. **P2** заважає розвитку й тестуванню. **P3** стосується порядку в коді.
+**Priority:** **P1** means the deviation already creates access holes or errors, or blocks other fixes. **P2** gets in the way of development and testing. **P3** is about tidiness.
 
-Де саме в коді: `git grep -n "AD-05"`.
+Where in the code: `git grep -n "AD-05"`.
 
-## Огляд
+## Overview
 
-| ID | Відхилення | Правило | Пріоритет |
+| ID | Deviation | Rule | Priority |
 |---|---|---|---|
-| [AD-01](#залежності) | Cloudinary у Core | 1, 8 | P2 |
-| [AD-02](#залежності) | `IFormFile` у Core | 1 | P3 |
-| [AD-03](#залежності) | `ClaimsPrincipal` у Core і репозиторіях | 6 | P2 |
-| [AD-04](#залежності) | `EndpointGroupBase` в Infrastructure | 1 | P3 |
-| [AD-05](#ендпоінти) | Ендпоінти оминають сервіс там, де є правила чи перевірка доступу | 2 | **P1** |
-| [AD-06](#ендпоінти) | `IdentityService` без інтерфейсу | 2, 8 | P2 |
-| [AD-07](#ендпоінти) | Бізнес-логіка в ендпоінтах | 2, 3 | P2 |
-| [AD-08](#ендпоінти) | Сутності EF у відповідях API | 7 | P2 |
-| [AD-09](#логіка-в-репозиторіях) | Спроби й оцінювання квізів у `QuizRepository` | 3, 4 | **P1** |
-| [AD-10](#логіка-в-репозиторіях) | Оцінки й прогрес у `SubmissionRepository` | 3, 4 | **P1** |
-| [AD-11](#логіка-в-репозиторіях) | Правила курсів у `CourseRepository` | 3, 4 | Виправлено |
-| [AD-12](#логіка-в-репозиторіях) | Правила запису на курс в `EnrollmentRepository` | 3, 4 | Виправлено |
-| [AD-13](#логіка-в-репозиторіях) | Доступ і файли в `AssignmentRepository` | 3, 4, 8 | P2 |
-| [AD-14](#логіка-в-репозиторіях) | Правила в репозиторіях студентів, викладачів, нотифікацій | 3, 4 | P3 |
-| [AD-15](#логіка-в-репозиторіях) | Репозиторії викликають інші репозиторії | 4 | P2 |
-| [AD-16](#помилки) | Немає глобального обробника помилок | 5 | Виправлено |
-| [AD-17](#помилки) | `BaseResponse` замість винятків | 5 | P2 |
-| [AD-18](#помилки) | Стандартні винятки .NET для помилок користувача | 5 | P2 |
-| [AD-19](#помилки) | HTTP-коди в доменних винятках | 1, 5 | Виправлено |
-| [AD-20](#розташування-та-дублювання) | Реалізація в папці інтерфейсів | 9 | P3 |
-| [AD-21](#розташування-та-дублювання) | Сервіси не у своєму шарі | 4, 9 | P3 |
-| [AD-22](#розташування-та-дублювання) | Дві реалізації оцінювання квізів | 3 | **P1** |
-| [AD-23](#розташування-та-дублювання) | `NotificationService` залежить від репозиторіїв Core | 1 | P2 |
+| [AD-01](#dependencies) | Cloudinary in Core | 1, 8 | P2 |
+| [AD-02](#dependencies) | `IFormFile` in Core | 1 | P3 |
+| [AD-03](#dependencies) | `ClaimsPrincipal` in Core and repositories | 6 | P2 |
+| [AD-04](#dependencies) | `EndpointGroupBase` in Infrastructure | 1 | P3 |
+| [AD-05](#endpoints) | Endpoints bypass the service where there are rules or an access check | 2 | **P1** |
+| [AD-06](#endpoints) | `IdentityService` without an interface | 2, 8 | P2 |
+| [AD-07](#endpoints) | Business logic in endpoints | 2, 3 | P2 |
+| [AD-08](#endpoints) | EF entities in API responses | 7 | P2 |
+| [AD-09](#logic-in-repositories) | Quiz attempts and scoring in `QuizRepository` | 3, 4 | **P1** |
+| [AD-10](#logic-in-repositories) | Grades and progress in `SubmissionRepository` | 3, 4 | **P1** |
+| [AD-11](#logic-in-repositories) | Course rules in `CourseRepository` | 3, 4 | Fixed |
+| [AD-12](#logic-in-repositories) | Enrolment rules in `EnrollmentRepository` | 3, 4 | Fixed |
+| [AD-13](#logic-in-repositories) | Access and files in `AssignmentRepository` | 3, 4, 8 | P2 |
+| [AD-14](#logic-in-repositories) | Rules in the student, teacher and notification repositories | 3, 4 | P3 |
+| [AD-15](#logic-in-repositories) | Repositories call other repositories | 4 | P2 |
+| [AD-16](#errors) | No global error handler | 5 | Fixed |
+| [AD-17](#errors) | `BaseResponse` instead of exceptions | 5 | P2 |
+| [AD-18](#errors) | Standard .NET exceptions for user errors | 5 | P2 |
+| [AD-19](#errors) | HTTP codes in domain exceptions | 1, 5 | Fixed |
+| [AD-20](#location-and-duplication) | Implementation in the interfaces folder | 9 | P3 |
+| [AD-21](#location-and-duplication) | Services outside their layer | 4, 9 | P3 |
+| [AD-22](#location-and-duplication) | Two implementations of quiz scoring | 3 | **P1** |
+| [AD-23](#location-and-duplication) | `NotificationService` depends on Core repositories | 1 | P2 |
 
-## Залежності
+## Dependencies
 
-**AD-01. Cloudinary у Core.** `CloudinaryService` і пакет `CloudinaryDotNet` лежать у Core, а `IImageService` оголошено в тому ж файлі.
-*Як має бути:* `IImageService` у `Core/Interfaces/Service`, клас і пакет в Infrastructure.
+**AD-01. Cloudinary in Core.** `CloudinaryService` and the `CloudinaryDotNet` package are in Core, and `IImageService` is declared in the same file.
+*Target:* `IImageService` in `Core/Interfaces/Service`, the class and the package in Infrastructure.
 
-**AD-02. `IFormFile` у Core.** Тип ASP.NET використовують `IFileService`, `FileService`, `IUploadFactory`, `UploadFactory`, `CreateAttachmentRequest` та `IAssignmentRepository.SaveFileAsync`.
-*Як має бути:* ендпоінт передає `Stream`, назву файлу і тип вмісту. `CreateAttachmentRequest` ніде не використовується, його можна видалити.
+**AD-02. `IFormFile` in Core.** The ASP.NET type is used by `IFileService`, `FileService`, `IUploadFactory`, `UploadFactory`, `CreateAttachmentRequest` and `IAssignmentRepository.SaveFileAsync`.
+*Target:* the endpoint passes a `Stream`, the file name and the content type. `CreateAttachmentRequest` is not used anywhere and can be deleted.
 
-**AD-03. `ClaimsPrincipal` у Core і репозиторіях.** Його приймають чотири інтерфейси репозиторіїв (`Assignment`, `Course`, `Submission`, `Teacher`), `IOverviewService` та `SubmissionMapping`.
-*Як має бути:* параметр `string userId`.
-*Помилка вже зараз:* `SubmissionMapping.MapToTaskDto` бере email з токена поточного користувача. Тому відповідь після оцінювання містить у полі студента email **викладача**.
+**AD-03. `ClaimsPrincipal` in Core and repositories.** It is accepted by four repository interfaces (`Assignment`, `Course`, `Submission`, `Teacher`), `IOverviewService` and `SubmissionMapping`.
+*Target:* a `string userId` parameter.
+*Already an error:* `SubmissionMapping.MapToTaskDto` takes the email from the token of the current user. So the response after grading has the **teacher's** email in the student field.
 
-**AD-04. `EndpointGroupBase` в Infrastructure.** Через цей базовий клас кожен файл ендпоінтів імпортує Infrastructure.
-*Як має бути:* клас в API.
+**AD-04. `EndpointGroupBase` in Infrastructure.** Because of this base class every endpoint file imports Infrastructure.
+*Target:* the class is in the API.
 
-## Ендпоінти
+## Endpoints
 
-**AD-05. Ендпоінти оминають сервіс там, де він потрібен.** Лишилося 5 ендпоінтів, де є правило або перевірка доступу, а виклик іде напряму в репозиторій. Доступ у них перевіряється, але не там, де треба:
+**AD-05. Endpoints bypass the service where it is needed.** 5 endpoints remain that have a rule or an access check but call the repository directly. They do check access, just not in the right place:
 
-| Група | Методи |
+| Group | Methods |
 |---|---|
 | `Assignment` | `GetAssignments`, `SaveAnswer`, `SubmitAnswers`, `DeleteAssignment` |
 | `Submission` | `GradeSubmissionTask` |
 
-Ще 11 методів уже переведено на `CourseService`, `EnrollmentService`, `SubmissionService`, `AssignmentService` і `QuizAttemptService`. Доступ до курсу вони перевіряють через `ICourseAccessService`.
+Another 11 methods have already moved to `CourseService`, `EnrollmentService`, `SubmissionService`, `AssignmentService` and `QuizAttemptService`. They check course access through `ICourseAccessService`.
 
-Відхиленням **не є** прямі виклики репозиторію в `GetAllCategories`, `CreateCategory`, `GetGroups`, `GetNotifciationsAsync`, `GetCourses`, `GetCourseById`, `GetCategories`, `GetNotes`.
+Direct repository calls in `GetAllCategories`, `CreateCategory`, `GetGroups`, `GetNotifciationsAsync`, `GetCourses`, `GetCourseById`, `GetCategories`, `GetNotes` are **not** a deviation.
 
-*Як має бути:* виклик через сервіс.
+*Target:* a call through a service.
 
-**AD-06. `IdentityService` без інтерфейсу.** `Auth` залежить від конкретного класу з Infrastructure. Сам клас поєднує три справи: Identity і JWT, створення профілю студента чи викладача, керування транзакцією.
-*Як має бути:* `IIdentityService` у Core. Створення профілю робить сервіс Core.
+**AD-06. `IdentityService` without an interface.** `Auth` depends on a concrete class from Infrastructure. The class itself combines three jobs: Identity and JWT, creating a student or teacher profile, managing a transaction.
+*Target:* `IIdentityService` in Core. A Core service creates the profile.
 
-**AD-07. Бізнес-логіка в ендпоінтах.**
+**AD-07. Business logic in endpoints.**
 
-- `Auth.Register`: правило «публічна реєстрація створює лише студента». Додано разом з виправленням безпеки, місце цьому правилу в сервісі.
-- `Auth.BulkRegister`: цикл і підрахунок результатів.
-- `Notification.SendCourseInviteAsync` і `RespondToInviteAsync`: текст запрошення і сценарій «прийняти, потім зарахувати». Обидва методи не підключені до маршрутів.
+- `Auth.Register`: the rule "public registration creates only a student". It was added together with a security fix; its place is in a service.
+- `Auth.BulkRegister`: the loop and the counting of results.
+- `Notification.SendCourseInviteAsync` and `RespondToInviteAsync`: the invitation text and the "accept, then enrol" scenario. Neither method is connected to a route.
 
-**AD-08. Сутності EF у відповідях API.** `IAssignmentService` повертає `Assignment` і `Section`, `ICategoryRepository` повертає `Category`, і вони йдуть клієнту як є.
-*Як має бути:* DTO. Інакше зміна таблиці змінює API, а навігаційні властивості можуть дати цикл у JSON.
+**AD-08. EF entities in API responses.** `IAssignmentService` returns `Assignment` and `Section`, `ICategoryRepository` returns `Category`, and they go to the client as they are.
+*Target:* DTOs. Otherwise a table change alters the API, and navigation properties may cause a cycle in JSON.
 
-## Логіка в репозиторіях
+## Logic in repositories
 
-**AD-09. `QuizRepository`.** Старт спроби, перевірка часу, оцінювання відповідей і зміна статусу.
-*Як має бути:* `QuizAttemptService` у Core. Сервіс уже є, але поки лише перевіряє доступ. Оцінювання робить `IScoringService` (див. AD-22).
+**AD-09. `QuizRepository`.** Starting an attempt, checking time, scoring answers and changing the status.
+*Target:* `QuizAttemptService` in Core. The service already exists but only checks access for now. `IScoringService` does the scoring (see AD-22).
 
-**AD-10. `SubmissionRepository`.** `GradeSubmissionAsync` перевіряє права і межі оцінки та створює нотифікацію. `UpdateCourseProgress` рахує прогрес і завершує курс.
-*Як має бути:* `SubmissionService` і окремий сервіс прогресу.
+**AD-10. `SubmissionRepository`.** `GradeSubmissionAsync` checks permissions and grade limits and creates a notification. `UpdateCourseProgress` calculates progress and completes the course.
+*Target:* `SubmissionService` and a separate progress service.
 
-**AD-11. `CourseRepository`. Виправлено.** Правила створення й редагування перенесено в `CourseService`, роль для `GetNotes` перевіряє маршрут.
+**AD-11. `CourseRepository`. Fixed.** The rules for creating and editing moved to `CourseService`, the route checks the role for `GetNotes`.
 
-**AD-12. `EnrollmentRepository`. Виправлено.** Правила зарахування перенесено в `EnrollmentService`.
+**AD-12. `EnrollmentRepository`. Fixed.** The enrolment rules moved to `EnrollmentService`.
 
-**AD-13. `AssignmentRepository`.** `GetSectionsAsync` і `DeleteAssignmentAsync` перевіряють доступ, `AddAttachmentsToAssignment` створює вкладення через фабрику, `SaveFileAsync` пише файл на диск.
-*Як має бути:* доступ перевіряє `AssignmentService`. `SaveFileAsync`, `AddAttachmentsToAssignment`, `GetQuizForPassingAsync` і `GetAssignmentsAsync` ніхто не викликає, їх можна видалити.
+**AD-13. `AssignmentRepository`.** `GetSectionsAsync` and `DeleteAssignmentAsync` check access, `AddAttachmentsToAssignment` creates attachments through a factory, `SaveFileAsync` writes a file to disk.
+*Target:* `AssignmentService` checks access. Nobody calls `SaveFileAsync`, `AddAttachmentsToAssignment`, `GetQuizForPassingAsync` and `GetAssignmentsAsync`, they can be deleted.
 
-**AD-14. Репозиторії студентів, викладачів, нотифікацій.** `CreateStudentAsync` і `CreateTeacherAsync` перевіряють унікальність профілю, `CanUserManageCourse` та `IsTeacher` перевіряють роль, `RespondToInvitationAsync` вирішує, чи можна відповісти на запрошення.
-*Як має бути:* перевірки в сервісах. `IsTeacher` ніхто не викликає.
+**AD-14. Student, teacher and notification repositories.** `CreateStudentAsync` and `CreateTeacherAsync` check that the profile is unique, `CanUserManageCourse` and `IsTeacher` check the role, `RespondToInvitationAsync` decides whether an invitation can be answered.
+*Target:* the checks are in services. Nobody calls `IsTeacher`.
 
-**AD-15. Репозиторії викликають інші репозиторії.**
+**AD-15. Repositories call other repositories.**
 
-| Репозиторій | Залежить від |
+| Repository | Depends on |
 |---|---|
-| `AssignmentRepository` | `ITeacherRepository`, `IStudentRepository` (не використовується) |
+| `AssignmentRepository` | `ITeacherRepository`, `IStudentRepository` (unused) |
 | `QuizRepository` | `ISubmissionRepository`, `IStudentRepository` |
 | `SubmissionRepository` | `ITeacherRepository`, `INotificationRepository` |
 
-*Як має бути:* їх поєднує сервіс. Зникне разом з AD-09 – AD-13.
+*Target:* a service combines them. This disappears together with AD-09 – AD-13.
 
-## Помилки
+## Errors
 
-**AD-16. Глобальний обробник помилок. Виправлено.** `GlobalExceptionHandler` в API, `try/catch` з ендпоінтів прибрано.
+**AD-16. Global error handler. Fixed.** `GlobalExceptionHandler` in the API, `try/catch` removed from the endpoints.
 
-**AD-17. `BaseResponse` замість винятків.** `AssignmentService` повертає `Failure`, і клієнт отримує HTTP 200 з `succeeded: false`. Так само поводиться `Auth.Login` з `AuthResultDto`: неправильний пароль дає 200.
-*Як має бути:* доменні винятки.
-*Увага:* `login.component.ts` у фронтенді читає `succeeded`, тож міняти треба разом.
+**AD-17. `BaseResponse` instead of exceptions.** `AssignmentService` returns `Failure`, and the client gets HTTP 200 with `succeeded: false`. `Auth.Login` with `AuthResultDto` behaves the same way: a wrong password gives 200.
+*Target:* domain exceptions.
+*Note:* `login.component.ts` in the frontend reads `succeeded`, so both have to change together.
 
-**AD-18. Стандартні винятки .NET.** `ArgumentException`, `KeyNotFoundException`, `InvalidOperationException`, `UnauthorizedAccessException` і просто `Exception` замість доменних. Обробник перетворює їх на 500. `ArgumentNullException` і `NotSupportedException` для помилок програміста доречні.
-Міток у коді **немає**, бо їх було б забагато. Знайти:
+**AD-18. Standard .NET exceptions.** `ArgumentException`, `KeyNotFoundException`, `InvalidOperationException`, `UnauthorizedAccessException` and plain `Exception` instead of domain ones. The handler turns them into 500. `ArgumentNullException` and `NotSupportedException` are fine for programmer errors.
+There are **no** markers in the code, because there would be too many. To find them:
 
 ```powershell
 git grep -nE "throw new (Exception|UnauthorizedAccess|KeyNotFound|InvalidOperation|Argument|NotSupported)" -- "*.cs"
 ```
 
-**AD-19. HTTP-коди в доменних винятках. Виправлено.** `StatusCode` прибрано, код визначає `GlobalExceptionHandler`.
+**AD-19. HTTP codes in domain exceptions. Fixed.** `StatusCode` is removed, `GlobalExceptionHandler` determines the code.
 
-## Розташування та дублювання
+## Location and duplication
 
-**AD-20. Реалізація в папці інтерфейсів.** `QuizSubmissionService` лежить у `Core/Interfaces/Service`.
-*Як має бути:* `Core/Services`.
+**AD-20. Implementation in the interfaces folder.** `QuizSubmissionService` is in `Core/Interfaces/Service`.
+*Target:* `Core/Services`.
 
-**AD-21. Сервіси не у своєму шарі.** `OverviewService` лише поєднує репозиторії, тож його місце в Core. `AttachmentService` працює з `DbContext` напряму. Його метод ніхто не викликає, хоча сам сервіс інжектується в `AssignmentService`, тому його можна видалити.
+**AD-21. Services outside their layer.** `OverviewService` only combines repositories, so its place is in Core. `AttachmentService` works with `DbContext` directly. Nobody calls its method, although the service itself is injected into `AssignmentService`, so it can be deleted.
 
-**AD-22. Дві реалізації оцінювання квізів.** `ScoringService` і `QuizRepository.SubmitAttemptAsync` рахують бали по-різному. Для питання з кількома відповідями перший дивиться на один варіант, другий порівнює весь набір.
-*Як має бути:* одна реалізація в `ScoringService` за правилами з `QuizRepository`, бо саме ними користуються спроби квізів.
+**AD-22. Two implementations of quiz scoring.** `ScoringService` and `QuizRepository.SubmitAttemptAsync` count points differently. For a question with several answers the first looks at one option, the second compares the whole set.
+*Target:* one implementation in `ScoringService` by the rules from `QuizRepository`, because those are the ones quiz attempts use.
 
-**AD-23. `NotificationService` залежить від репозиторіїв Core.** `NotificationHub` і `SubmissionGradedConsumer` інжектують репозиторії, але проєкт не посилається на Infrastructure, тож реалізацій у нього немає.
-*Як має бути:* отримує все потрібне в повідомленні з Contracts.
-*Помилка вже зараз:* проєкт не компілюється.
+**AD-23. `NotificationService` depends on Core repositories.** `NotificationHub` and `SubmissionGradedConsumer` inject repositories, but the project does not reference Infrastructure, so it has no implementations.
+*Target:* it gets everything it needs in a message from Contracts.
+*Already an error:* the project does not compile.
 
-## Порядок виправлення
+## Order of fixing
 
-1. **Рішення про транзакції**, далі **AD-09, AD-10 і AD-22** разом з рештою AD-05.
-2. **AD-17 і AD-08** разом з правками фронтенду.
-3. Решта, коли правимо відповідний файл.
+1. **The decision about transactions**, then **AD-09, AD-10 and AD-22** together with the rest of AD-05.
+2. **AD-17 and AD-08** together with the frontend changes.
+3. The rest, when the relevant file is being edited.

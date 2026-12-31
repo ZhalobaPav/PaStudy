@@ -1,16 +1,16 @@
 # Core
 
-## Де шукати
+## Where to look
 
-- DTO: `Helpers/DTOs/<фіча>`. В одному файлі часто кілька типів, тому шукай за іменем типу, а не файлу.
-- Винятки: `Helpers/Exceptions`. Мапери: `Helpers/Extensions/MapperHelpers`. Ролі й константи: `Helpers/StaticData/BaseConsts.cs`.
+- DTOs: `Helpers/DTOs/<feature>`. One file often holds several types, so search by type name, not by file.
+- Exceptions: `Helpers/Exceptions`. Mappers: `Helpers/Extensions/MapperHelpers`. Roles and constants: `Helpers/StaticData/BaseConsts.cs`.
 
-## Завдання і квізи
+## Tasks and quizzes
 
-- Здача завдання це `TaskSubmission`, прив'язана до `StudentId`. Проходження квізу це `QuizAttempt`, прив'язане до `UserId`.
-- `QuizSubmission`, `QuestionAnswer` і `ScoringService` це старий шлях квізів, фронтенд ним не користується. Чинний: `QuizAttemptService` і `QuizRepository`.
-- У списку робіт `SubmissionListItemDto.Id` для квізу це id спроби, а не здачі.
-- `SingleChoice` насправді дозволяє кілька відповідей: оцінюється `SelectedOptionIds`, а не `SelectedOptionId`.
-- Id правої частини відповідності для клієнта це не id пари (інакше видно відповідь). У базі лежать id пар, перетворює `MatchingOptions`. `CorrectMatches` та `IsCorrect` віддавай лише викладачу (`withAnswerKey`).
-- `Reading` і `Laboratory` є в enum, але не працюють: `ReadAssignment` немає в моделі EF, для `Laboratory` немає гілки у фабриці.
-- Новий тип завдання чи питання потребує змін у фабриці, конфігурації EF (дискримінатор), мапері й фронтенді.
+- Submitting a task is a `TaskSubmission`, tied to `StudentId`. Taking a quiz is a `QuizAttempt`, tied to `UserId`.
+- `QuizSubmission`, `QuestionAnswer` and `ScoringService` are the old quiz path, the frontend does not use it. The current one: `QuizAttemptService` and `QuizRepository`.
+- In the submission list, `SubmissionListItemDto.Id` for a quiz is the attempt id, not a submission id.
+- `SingleChoice` actually allows several answers: `SelectedOptionIds` is scored, not `SelectedOptionId`.
+- The id of the right side of a match sent to the client is not the pair id (otherwise the answer would be visible). The database holds pair ids, `MatchingOptions` converts them. Return `CorrectMatches` and `IsCorrect` only to a teacher (`withAnswerKey`).
+- `Reading` and `Laboratory` are in the enum but do not work: `ReadAssignment` is not in the EF model, `Laboratory` has no branch in the factory.
+- A new assignment or question type needs changes in the factory, the EF configuration (discriminator), the mapper and the frontend.

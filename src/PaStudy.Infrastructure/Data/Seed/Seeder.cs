@@ -27,7 +27,6 @@ namespace PaStudy.Infrastructure.Services
 
         public async Task SeedAsync()
         {
-            // Порядок: Users -> Groups (без кураторів) -> Teachers -> назначення кураторів -> Courses -> Students -> Enrollments -> TeacherCourses
             await SeedGroupsAsync();
             await SeedTeachersAsync();
             await SeedCoursesAsync();
@@ -36,9 +35,6 @@ namespace PaStudy.Infrastructure.Services
             await SeedTeacherCoursesAsync();
         }
 
-        // -------------------------
-        // GROUPS (без кураторів спочатку)
-        // -------------------------
         private async Task SeedGroupsAsync()
         {
             var groupsSet = _context.Set<Group>();
@@ -108,16 +104,13 @@ namespace PaStudy.Infrastructure.Services
                     FirstName = t.FirstName,
                     LastName = t.LastName,
                     MiddleName = t.MiddleName,
-                    GroupId = groups[idx % groups.Count].Id  // циклічно призначаємо групу
+                    GroupId = groups[idx % groups.Count].Id
                 });
             }
 
             await _context.SaveChangesAsync();
         }
 
-        // -------------------------
-        // COURSES
-        // -------------------------
         private async Task SeedCoursesAsync()
         {
             var coursesSet = _context.Set<Course>();
@@ -158,7 +151,6 @@ namespace PaStudy.Infrastructure.Services
                 var g = groups[rnd.Next(groups.Count)];
                 var userId = $"student_{i}";
 
-                // просто створюємо студентів з існуючими UserId
                 students.Add(new Student
                 {
                     UserId = userId,
@@ -174,9 +166,6 @@ namespace PaStudy.Infrastructure.Services
             await _context.SaveChangesAsync();
         }
 
-        // -------------------------
-        // ENROLLMENTS
-        // -------------------------
         private async Task SeedEnrollmentsAsync()
         {
             var enrollmentsSet = _context.Set<Enrollment>();
@@ -211,9 +200,6 @@ namespace PaStudy.Infrastructure.Services
             await _context.SaveChangesAsync();
         }
 
-        // -------------------------
-        // TEACHER–COURSE LINKS
-        // -------------------------
         private async Task SeedTeacherCoursesAsync()
         {
             var set = _context.Set<TeacherCourses>();
@@ -225,7 +211,6 @@ namespace PaStudy.Infrastructure.Services
 
             if (teachers.Count < 4 || courses.Count < 8)
             {
-                // якщо даних недостатньо — просто звʼяжемо наявні записи без падіння
                 var linksSimple = new List<TeacherCourses>();
                 for (int i = 0; i < teachers.Count; i++)
                 {

@@ -15,7 +15,6 @@ public static class MatchingOptions
         return SortedTexts(pairs).Select((text, index) => new StudentAnswerOption(index + 1, text)).ToList();
     }
 
-    /// <summary>Left pair id -> right option id. The answer key: only for teachers.</summary>
     public static Dictionary<int, int> ToCorrectMatches(this ICollection<MatchingPair> pairs)
     {
         var texts = SortedTexts(pairs);

@@ -1,14 +1,14 @@
 ---
-name: Помилка
-about: Щось працює неправильно
+name: Bug
+about: Something works incorrectly
 labels: bug
 ---
 
-<!-- Репозиторій публічний: проблеми безпеки сюди не пиши, повідом власника особисто. -->
+<!-- This repository is public: do not report security problems here, tell the owner privately. -->
 
-## Що сталося
+## What happened
 
-## Як має бути
+## What should happen
 
-## Як повторити
+## How to reproduce
 1. 

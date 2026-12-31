@@ -58,7 +58,7 @@ public class Submission : EndpointGroupBase
 
     public static async Task<IResult> SubmitAssignmentDev(
         [FromBody] CreateSubmissionDto dto,
-        [FromRoute] string userId, // Dev only: POST /api/Submission/dev-submit/{userId}
+        [FromRoute] string userId,
         ISubmissionService submissionService)
     {
         await submissionService.CreateSubmission(dto, userId);
