@@ -33,14 +33,14 @@ A course consists of sections, a section of assignments. Two types work:
 | Quiz (`Quiz`) | The system, right after completion |
 
 - The due date only informs: the server does not forbid submitting later.
-- A grade can be changed. The student gets a notification after every grading.
+- A grade can be changed. The student gets a notification after every grading. Only the recipient sees it, and opening it marks it as read.
 - A deleted assignment stays in the database marked `IsDeleted`.
 
 Code: `SubmissionService`, `SubmissionRepository.GradeSubmissionAsync`, `AssignmentFactory`.
 
 ## Quiz
 
-- Time runs from the moment of the start. An unfinished attempt continues rather than starting over.
+- Time runs from the moment of the start. An unfinished attempt continues rather than starting over. A student has at most one unfinished attempt per quiz.
 - Answers are saved on the server one by one. New ones are not accepted after time runs out.
 - The frontend itself finishes the quiz when time is up or the student leaves the tab for the third time.
 - The number of attempts is unlimited.

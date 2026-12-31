@@ -17,6 +17,9 @@ export class UserService {
       params = params.set('searchTerm', options.searchTerm);
     if (options.sortOrder) params = params.set('sortOrder', options.sortOrder);
     if (options.courseId) params = params.set('courseId', options.courseId);
+    if (options.pageNumber)
+      params = params.set('pageNumber', options.pageNumber);
+    if (options.pageSize) params = params.set('pageSize', options.pageSize);
 
     return this.httpAuth.get<User[]>('users', params);
   }

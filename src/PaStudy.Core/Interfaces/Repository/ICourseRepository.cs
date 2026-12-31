@@ -15,7 +15,7 @@ public interface ICourseRepository
     Task<CourseDto> GetCourseByIdAsync(int id, CancellationToken cancellationToken, ClaimsPrincipal user);
     Task<ImmutableArray<NoteDto>> GetNotesAsync(int courseId, CancellationToken cancellationToken, ClaimsPrincipal user, BaseFilterRequest filter);
     Task<bool> ExistsAsync(int courseId, CancellationToken ct = default);
-    Task<CourseResponseDto> CreateAsync(CreateCourseDto dto, int teacherId, CancellationToken ct = default);
+    Task<IReadOnlyList<CourseResponseDto>> CreateAsync(IReadOnlyList<(CreateCourseDto Course, int TeacherId)> items, CancellationToken ct = default);
     Task<ImmutableArray<CategoryBriefDto>> GetCategoryBriefInfo(CancellationToken ct);
     Task<List<int>> GetUserCourseIdsAsync(string userId);
     Task UpdateAsync(UpdateCourseDto dto, CancellationToken ct = default);

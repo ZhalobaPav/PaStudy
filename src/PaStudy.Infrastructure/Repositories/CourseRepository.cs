@@ -9,6 +9,7 @@ using PaStudy.Core.Helpers.DTOs.Course;
 using PaStudy.Core.Helpers.DTOs.Course.Note;
 using PaStudy.Core.Helpers.DTOs.Teacher;
 using PaStudy.Core.Helpers.Enums;
+using PaStudy.Core.Helpers.Exceptions;
 using PaStudy.Core.Helpers.Extensions.MapperHelpers;
 using PaStudy.Core.Helpers.FilterObjects;
 using PaStudy.Core.Helpers.FilterObjects.CourseFilters;
@@ -94,7 +95,7 @@ public class CourseRepository : ICourseRepository
             })
             .FirstOrDefaultAsync(cancellationToken);
 
-        return course;
+        return course ?? throw new NotFoundException("Курс не знайдено.");
     }
     public async Task<ImmutableArray<CategoryBriefDto>> GetCategoryBriefInfo(CancellationToken ct)
     {
@@ -167,26 +168,24 @@ public class CourseRepository : ICourseRepository
         return await _context.Set<Course>().AnyAsync(c => c.Id == courseId, ct);
     }
 
-    public async Task<CourseResponseDto> CreateAsync(CreateCourseDto dto, int teacherId, CancellationToken ct = default)
+    public async Task<IReadOnlyList<CourseResponseDto>> CreateAsync(IReadOnlyList<(CreateCourseDto Course, int TeacherId)> items, CancellationToken ct = default)
     {
-        var course = new Course
-        {
-            Title = dto.Title,
-            Description = dto.Description,
-            CategoryId = dto.CategoryId,
-            TeacherCourses = new List<TeacherCourses> { new() { TeacherId = teacherId } }
-        };
+        var courses = items
+            .Select(item => new Course
+            {
+                Title = item.Course.Title,
+                Description = item.Course.Description,
+                CategoryId = item.Course.CategoryId,
+                TeacherCourses = new List<TeacherCourses> { new() { TeacherId = item.TeacherId } }
+            })
+            .ToList();
 
-        _context.Set<Course>().Add(course);
+        _context.Set<Course>().AddRange(courses);
         await _context.SaveChangesAsync(ct);
 
-        return new CourseResponseDto(
-            course.Id,
-            course.Title,
-            course.Description,
-            course.CategoryId,
-            course.Created
-        );
+        return courses
+            .Select(course => new CourseResponseDto(course.Id, course.Title, course.Description, course.CategoryId, course.Created))
+            .ToList();
     }
 
     public async Task<List<int>> GetUserCourseIdsAsync(string userId)

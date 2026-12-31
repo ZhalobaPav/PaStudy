@@ -24,22 +24,23 @@ public class TeacherRepository : ITeacherRepository
         _dbContext = dbContext;
         _userManager = userManager;
     }
-    public async Task<ImmutableArray<TeacherDto>> GetTeachers(CancellationToken cancellationToken, UserFilter userFilter)
+    public async Task<ImmutableArray<TeacherDto>> GetTeachersAsync(UserFilter userFilter, int skip, int take, CancellationToken cancellationToken)
     {
-        var query = _dbContext.Set<Teacher>().AsQueryable();
-        if (!string.IsNullOrWhiteSpace(userFilter.SearchTerm))
-        {
-            var term = userFilter.SearchTerm.ToLower();
-            query = query.Where(t => t.FirstName.ToLower().Contains(term) ||
-                                     t.LastName.ToLower().Contains(term) ||
-                                     t.MiddleName.ToLower().Contains(term));
-        }
+        var query = _dbContext.Set<Teacher>().AsNoTracking();
         if (userFilter.CourseId.HasValue)
         {
             query = query.Where(t => t.TeacherCourses.Any(c => c.CourseId == userFilter.CourseId.Value));
         }
+        foreach (var word in userFilter.SearchWords())
+        {
+            query = query.Where(t => t.FirstName.Contains(word) || t.LastName.Contains(word) || t.MiddleName.Contains(word));
+        }
         var teachers = await query
-            .Include(t => t.GroupOfCurator)
+            .OrderBy(t => t.LastName)
+            .ThenBy(t => t.FirstName)
+            .ThenBy(t => t.Id)
+            .Skip(skip)
+            .Take(take)
             .Join(
                 _userManager.Users,
                 teacher => teacher.UserId,
@@ -97,11 +98,6 @@ public class TeacherRepository : ITeacherRepository
             .FirstOrDefaultAsync(t => t.UserId == userId, ct);
     }
 
-    public async Task<Teacher?> GetByIdAsync(int teacherId, CancellationToken ct = default)
-    {
-        return await _dbContext.Set<Teacher>()
-            .FirstOrDefaultAsync(t => t.Id == teacherId, ct);
-    }
 
     // ARCH-DEVIATION AD-14: business checks belong in a Core service.
     public bool IsTeacher(ClaimsPrincipal user)
@@ -115,6 +111,13 @@ public class TeacherRepository : ITeacherRepository
         return isTeacher;
     }
 
+    public async Task<List<int>> GetExistingIdsAsync(IReadOnlyCollection<int> teacherIds, CancellationToken ct = default)
+    {
+        return await _dbContext.Set<Teacher>()
+            .Where(t => teacherIds.Contains(t.Id))
+            .Select(t => t.Id)
+            .ToListAsync(ct);
+    }
     public async Task<bool> TeachesCourseAsync(string userId, int courseId, CancellationToken ct = default)
     {
         return await _dbContext.Set<TeacherCourses>()

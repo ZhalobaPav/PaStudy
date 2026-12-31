@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { Assignment } from '../models/assignment-item';
+import { SectionAssignment } from '../models/section';
 import { AssignmentType } from '../../../../shared/enums/assignment-type';
 
 @Component({
@@ -9,6 +9,6 @@ import { AssignmentType } from '../../../../shared/enums/assignment-type';
   standalone: false,
 })
 export class AssignmentItemComponent {
-  public assignment = input.required<Assignment | null>();
+  public assignment = input.required<SectionAssignment | null>();
   public readonly AssignmentType = AssignmentType;
 }

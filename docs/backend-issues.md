@@ -23,46 +23,53 @@ A temporary database with 5,000 students, 2,000 courses, 50,000 quiz attempts, 1
 | User list | 2 | 312 | 96 ms, response 1.6 MB |
 | Bulk registration of 50 users | 650 | 3,079 | 83 ms, request 2.8 s |
 
-The effect of the two indexes from BE-01 and BE-02 on the same data:
+After the first group of fixes, on the same data:
 
-| Request | Reads before | Reads after | SQL time before | SQL time after |
-|---|---|---|---|---|
-| Grade a submission | 159,783 | 125 | 280 ms | 3 ms |
-| Grades of a student | 1,475 | 252 | 123 ms | 1 ms |
-| Open a quiz | 1,250 | 27 | 99 ms | 1 ms |
-| Notifications | 1,827 | 0 | 98 ms | 0 ms |
+| Request | Queries | Reads | Time in SQL |
+|---|---|---|---|
+| Grade a submission | 9 | 124 | 3 ms |
+| Finish a quiz of 40 questions | 12 | 840 | 8 ms |
+| Course page (sections) | 1 | 1,258 | 4 ms, response 11 kB instead of 352 kB |
+| Grades of a student (notes) | 1 | 214 | 1 ms |
+| Notifications in the header | 1 | 6 | 0 ms |
+| Open a quiz | 5 | 29 | 1 ms |
+| User list | 2 | 266 | 106 ms, response 6 kB instead of 1.6 MB |
+| Bulk creation of 50 courses | 5 instead of 150 | 741 | 6 ms |
+| Bulk creation of 50 sections | 5 instead of 102 | 309 | 2 ms |
+
+The descriptions below keep the original state, so that the reason for each fix stays clear.
 
 ## Overview
 
 | ID | Problem | Priority | Checked |
 |---|---|---|---|
-| BE-01 | Quiz attempts are searched without an index | **P1** | measured |
-| BE-02 | Notifications are searched without an index | P2 | measured |
-| BE-03 | Finishing a quiz multiplies rows: 8,000 instead of 280 | **P1** | measured |
-| BE-04 | N+1: a query per item in bulk operations | P2 | measured |
-| BE-05 | The user list returns everybody | **P1** | measured |
-| BE-06 | The course page loads everything at once | P2 | measured |
+| BE-01 | Quiz attempts are searched without an index | Fixed | measured |
+| BE-02 | Notifications are searched without an index | Fixed | measured |
+| BE-03 | Finishing a quiz multiplies rows: 8,000 instead of 280 | Fixed | measured |
+| BE-04 | N+1: a query per item in bulk registration (courses and sections are fixed) | P2 | measured |
+| BE-05 | The gradebook returns everybody (the user list is fixed) | P2 | measured |
+| BE-06 | The course page loads everything at once | Fixed | measured |
 | BE-07 | Progress is recalculated from scratch, 9 queries per grade | P2 | measured |
-| BE-08 | Saving one answer loads all answers | P3 | measured |
-| BE-09 | Entities are loaded with tracking only to be read | P2 | code |
-| BE-10 | Page size has no limits, page 0 gives 500 | P2 | app |
-| BE-11 | Search cannot use an index | P3 | code |
+| BE-08 | Saving one answer loads all answers | Fixed | measured |
+| BE-09 | Entities are loaded with tracking only to be read (starting a quiz is fixed) | P2 | code |
+| BE-10 | Page size has no limits, page 0 gives 500 | Fixed | app |
+| BE-11 | Search cannot use an index | Fixed | code |
 | BE-12 | Reference data is read from the database every time | P3 | code |
-| BE-13 | Responses are not compressed | P2 | app |
-| BE-14 | Two simultaneous starts create two quiz attempts | **P1** | app |
-| BE-15 | Simultaneous saves create two answers to one question | **P1** | app |
+| BE-13 | Responses are not compressed | Fixed | app |
+| BE-14 | Two simultaneous starts create two quiz attempts | Fixed | app |
+| BE-15 | Simultaneous saves create two answers to one question | Fixed | app |
 | BE-16 | Answers are lost when time runs out | **P1** | app |
 | BE-17 | Submitting a task again gives 500 | **P1** | app |
 | BE-18 | Simultaneous enrolment gives 500 | P2 | app |
 | BE-19 | Sections get the same order number | P2 | app |
 | BE-20 | One action is saved in several steps without a transaction | P2 | code |
-| BE-21 | A student never sees personal notifications | **P1** | app |
-| BE-22 | A finished quiz looks not started on the course page | **P1** | app |
-| BE-23 | Search by full name finds nobody | P2 | app |
-| BE-24 | A missing course gives 200 and `null` | P2 | app |
+| BE-21 | A student never sees personal notifications | Fixed | app |
+| BE-22 | A finished quiz looks not started on the course page | Fixed | app |
+| BE-23 | Search by full name finds nobody | Fixed | app |
+| BE-24 | A missing course gives 200 and `null` | Fixed | app |
 | BE-25 | Uniqueness of a profile is checked only in code | P2 | code |
 | BE-26 | Requests do not stop when the user leaves | P2 | code |
-| BE-27 | Every SQL query is written to the log | P2 | app |
+| BE-27 | Every SQL query is written to the log | Fixed | app |
 | BE-28 | No retry when the database connection breaks | P2 | code |
 | BE-29 | The allowed frontend address is fixed in the code | P2 | code |
 | BE-30 | EF Core model warnings at startup | P3 | app |
@@ -90,7 +97,7 @@ The effect of the two indexes from BE-01 and BE-02 on the same data:
 *Solution:* read what is shared once, add everything with `AddRange` and save once. For registration, check roles and groups once before the loop; users themselves are still created one at a time through `UserManager`, and password hashing also takes a noticeable part of the time. Bulk enrolment already works properly and can serve as a model.
 
 **BE-05. The user list returns everybody.** `GetStudents` and `GetTeachers` have neither paging nor sorting: 5,000 users make a 1.6 MB response. `UserFilter` has `Take` and `Skip`, but nobody uses them.
-*Solution:* paging with `OrderBy` on the server and in the frontend table. The gradebook has the same problem, 226 kB for 1,000 students.
+*Solution:* paging with `OrderBy` on the server and in the frontend table. The gradebook has the same problem, 226 kB for 1,000 students: it is still open, because the frontend searches in the loaded rows.
 
 **BE-06. The course page loads everything at once.** `GetSectionsAsync` returns full descriptions of all assignments with attachments, 352 kB for 150 assignments, although the list shows only titles. The submission status is found by the same subquery written three times.
 *Solution:* a short DTO for the list without the description and attachments, one subquery for the status. Do it together with BE-22.
@@ -178,9 +185,8 @@ The effect of the two indexes from BE-01 and BE-02 on the same data:
 
 ## Order of fixing
 
-1. **Quick and with the greatest effect:** BE-01, BE-03, BE-13, BE-27.
-2. **What users notice:** BE-21 with BE-02, BE-22 with BE-06, BE-10, BE-23, BE-24.
-3. **Quizzes and submissions, with tests:** BE-14, BE-15, BE-08, then BE-16 and BE-17 after a decision.
-4. **Lists and bulk operations:** BE-05, BE-04.
-5. **Together with moving logic to services (AD-09, AD-10):** BE-07, BE-20, BE-09, BE-26.
-6. **Before the move to the new hosting:** BE-28, BE-29, BE-31. The rest when the file is being edited.
+1. **After a decision:** BE-16, BE-17, with tests.
+2. **Together with moving logic to services (AD-09, AD-10):** BE-07, BE-20, BE-09, BE-26.
+3. **Before the move to the new hosting:** BE-28, BE-29, BE-31.
+4. **Lists and bulk operations:** the gradebook in BE-05, registration in BE-04.
+5. The rest when the file is being edited: BE-12, BE-18, BE-19, BE-25, BE-30.

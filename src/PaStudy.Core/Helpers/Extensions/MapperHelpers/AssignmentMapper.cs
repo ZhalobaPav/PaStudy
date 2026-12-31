@@ -35,19 +35,6 @@ public static class AssignmentMapper
         };
     }
 
-    public static SectionDto ToSectionDto(this Section section)
-    {
-        return new SectionDto
-        {
-            Id = section.Id,
-            Title = section.Title,
-            Description = section.Description,
-            Order = section.Order,
-            CourseId = section.CourseId,
-            Assignments = section.Assignments != null ? section.Assignments.Select(a => a.ToAssignmentDto()).ToImmutableArray() : ImmutableArray<AssignmentDto>.Empty
-        };
-    }
-
     public static Section ToSectionEntity(this CreateSectionDto section)
     {
         return new Section

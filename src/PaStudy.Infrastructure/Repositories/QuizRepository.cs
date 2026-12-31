@@ -28,45 +28,14 @@ public class QuizRepository : IQuizRepository
     }
     public async Task<AttemptStartResponseDto> StartAttemptAsync(int quizId, string userId)
     {
-        var activeAttempt = await _dbContext.Set<QuizAttempt>()
-            .AsSplitQuery()
-            .Include(a => a.Answers)
-            .Include(a => a.Quiz)
-                .ThenInclude(q => q.Questions)
-                    .ThenInclude(q => (q as ChoiceQuestion)!.Options)
-            .Include(a => a.Quiz)
-                .ThenInclude(q => q.Questions)
-                    .ThenInclude(q => (q as MatchingQuestion)!.Pairs)
-            .Include(a => a.Quiz)
-                .ThenInclude(q => q.Attachments)
-            .FirstOrDefaultAsync(a => a.QuizId == quizId
-                                      && a.UserId == userId
-                                      && a.Status == QuizAttemptStatus.InProgress);
+        var activeAttempt = await GetActiveAttemptAsync(quizId, userId);
         if (activeAttempt != null)
         {
-            var studentQuestions = activeAttempt.Quiz.Questions
-                .Select(q => q.ToStudentQuestionDto())
-                .ToImmutableArray();
-
-            var attachments = activeAttempt.Quiz.Attachments
-                .Select(a => new AttachmentDto
-                {
-                    FileName = a.FileName,
-                    FileUrl = a.FileUrl
-                })
-                .ToImmutableArray();
-            var savedAnswers = activeAttempt.Answers
-                .Select(ans => ans.ToSavedAnswerDto(activeAttempt.Quiz.Questions))
-                .ToImmutableArray();
-
-            return activeAttempt.ToAttemptResponseDto(
-                activeAttempt.Quiz,
-                studentQuestions,
-                attachments,
-                savedAnswers
-            );
+            return ToActiveAttemptResponse(activeAttempt);
         }
         var quiz = await _dbContext.Set<QuizAssignment>()
+            .AsNoTracking()
+            .AsSplitQuery()
             .Include(q => q.Questions)
                 .ThenInclude(q => (q as ChoiceQuestion)!.Options)
             .Include(q => q.Questions)
@@ -88,7 +57,18 @@ public class QuizRepository : IQuizRepository
         };
 
         _dbContext.Set<QuizAttempt>().Add(newAttempt);
-        await _dbContext.SaveChangesAsync();
+        try
+        {
+            await _dbContext.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            // A parallel start won the race for the unique index.
+            _dbContext.ChangeTracker.Clear();
+            var startedInParallel = await GetActiveAttemptAsync(quizId, userId);
+            if (startedInParallel == null) throw;
+            return ToActiveAttemptResponse(startedInParallel);
+        }
 
         var newStudentQuestions = quiz.Questions
         .Select(q => q.ToStudentQuestionDto())
@@ -110,10 +90,52 @@ public class QuizRepository : IQuizRepository
         );
 
     }
+
+    private async Task<QuizAttempt?> GetActiveAttemptAsync(int quizId, string userId)
+    {
+        return await _dbContext.Set<QuizAttempt>()
+            .AsNoTracking()
+            .AsSplitQuery()
+            .Include(a => a.Answers)
+            .Include(a => a.Quiz)
+                .ThenInclude(q => q.Questions)
+                    .ThenInclude(q => (q as ChoiceQuestion)!.Options)
+            .Include(a => a.Quiz)
+                .ThenInclude(q => q.Questions)
+                    .ThenInclude(q => (q as MatchingQuestion)!.Pairs)
+            .Include(a => a.Quiz)
+                .ThenInclude(q => q.Attachments)
+            .OrderBy(a => a.Id)
+            .FirstOrDefaultAsync(a => a.QuizId == quizId
+                                      && a.UserId == userId
+                                      && a.Status == QuizAttemptStatus.InProgress);
+    }
+
+    private static AttemptStartResponseDto ToActiveAttemptResponse(QuizAttempt attempt)
+    {
+        var questions = attempt.Quiz.Questions
+            .Select(q => q.ToStudentQuestionDto())
+            .ToImmutableArray();
+
+        var attachments = attempt.Quiz.Attachments
+            .Select(a => new AttachmentDto
+            {
+                FileName = a.FileName,
+                FileUrl = a.FileUrl
+            })
+            .ToImmutableArray();
+
+        var savedAnswers = attempt.Answers
+            .Select(answer => answer.ToSavedAnswerDto(attempt.Quiz.Questions))
+            .ToImmutableArray();
+
+        return attempt.ToAttemptResponseDto(attempt.Quiz, questions, attachments, savedAnswers);
+    }
     // ARCH-DEVIATION AD-22: quiz scoring is implemented twice (ScoringService and QuizRepository).
     public async Task<AttemptResultDto> SubmitAttemptAsync(int attemptId, string userId)
     {
         var attempt = await _dbContext.Set<QuizAttempt>()
+            .AsSplitQuery()
             .Include(a => a.Answers)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Questions)
@@ -264,7 +286,6 @@ public class QuizRepository : IQuizRepository
     {
         var attempt = await _dbContext.Set<QuizAttempt>()
             .Include(a => a.Quiz)
-            .Include(a => a.Answers)
             .FirstOrDefaultAsync(a => a.Id == attemptId && a.UserId == userId);
 
         if (attempt == null)
@@ -298,28 +319,33 @@ public class QuizRepository : IQuizRepository
             matchingAnswers = question.Pairs.ToStoredAnswers(matchingAnswers);
         }
 
-        var existingAnswer = attempt.Answers.FirstOrDefault(a => a.QuestionId == dto.QuestionId);
+        try
+        {
+            await StoreAnswerAsync(attemptId, dto, matchingAnswers);
+        }
+        catch (DbUpdateException)
+        {
+            // A parallel save created the row first, so the second pass updates it.
+            _dbContext.ChangeTracker.Clear();
+            await StoreAnswerAsync(attemptId, dto, matchingAnswers);
+        }
+    }
 
-        if (existingAnswer == null)
+    private async Task StoreAnswerAsync(int attemptId, AttemptAnswerPatchDto dto, Dictionary<string, string>? matchingAnswers)
+    {
+        var answer = await _dbContext.Set<QuizAttemptAnswer>()
+            .FirstOrDefaultAsync(a => a.QuizAttemptId == attemptId && a.QuestionId == dto.QuestionId);
+
+        if (answer == null)
         {
-            existingAnswer = new QuizAttemptAnswer
-            {
-                QuizAttemptId = attemptId,
-                QuestionId = dto.QuestionId,
-                SelectedOptionId = dto.SelectedOptionId,
-                SelectedOptionIds = dto.SelectedOptionIds,
-                MatchingAnswers = matchingAnswers,
-                TextResponse = dto.TextResponse
-            };
-            _dbContext.Set<QuizAttemptAnswer>().Add(existingAnswer);
+            answer = new QuizAttemptAnswer { QuizAttemptId = attemptId, QuestionId = dto.QuestionId };
+            _dbContext.Set<QuizAttemptAnswer>().Add(answer);
         }
-        else
-        {
-            existingAnswer.SelectedOptionId = dto.SelectedOptionId;
-            existingAnswer.SelectedOptionIds = dto.SelectedOptionIds;
-            existingAnswer.MatchingAnswers = matchingAnswers;
-            existingAnswer.TextResponse = dto.TextResponse;
-        }
+
+        answer.SelectedOptionId = dto.SelectedOptionId;
+        answer.SelectedOptionIds = dto.SelectedOptionIds;
+        answer.MatchingAnswers = matchingAnswers;
+        answer.TextResponse = dto.TextResponse;
 
         await _dbContext.SaveChangesAsync();
     }

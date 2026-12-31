@@ -10,9 +10,9 @@ namespace PaStudy.Core.Interfaces.Repository;
 public interface ITeacherRepository
 {
     Task<Teacher> CreateTeacherAsync(CreateTeacherDto teacherDto);
-    Task<ImmutableArray<TeacherDto>> GetTeachers(CancellationToken cancellationToken, UserFilter userFilter);
+    Task<ImmutableArray<TeacherDto>> GetTeachersAsync(UserFilter userFilter, int skip, int take, CancellationToken cancellationToken);
     Task<Teacher?> GetByUserIdAsync(string userId, CancellationToken ct = default);
-    Task<Teacher?> GetByIdAsync(int teacherId, CancellationToken ct = default);
+    Task<List<int>> GetExistingIdsAsync(IReadOnlyCollection<int> teacherIds, CancellationToken ct = default);
     Task<bool> TeachesCourseAsync(string userId, int courseId, CancellationToken ct = default);
     Task<bool> CanTeacherManageCourse(int teacherId, int courseId);
     Task<bool> CanUserManageCourse(ClaimsPrincipal user, int courseId);

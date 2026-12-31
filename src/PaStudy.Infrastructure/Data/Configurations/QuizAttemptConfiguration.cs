@@ -18,7 +18,15 @@ public class QuizAttemptConfiguration : IEntityTypeConfiguration<QuizAttempt>
             .OnDelete(DeleteBehavior.NoAction);
 
         builder.Property(qa => qa.UserId)
+            .HasMaxLength(450)
             .IsRequired();
+
+        builder.HasIndex(qa => new { qa.UserId, qa.QuizId }, "IX_QuizAttempt_UserId_QuizId")
+            .IncludeProperties(qa => new { qa.Status, qa.TotalScore, qa.SubmittedAt });
+
+        builder.HasIndex(qa => new { qa.UserId, qa.QuizId }, "IX_QuizAttempt_InProgress")
+            .IsUnique()
+            .HasFilter("[Status] = 'InProgress'");
 
         builder.HasMany(qa => qa.Answers)
             .WithOne(a => a.Attempt)
@@ -56,6 +64,9 @@ public class QuizAttemptAnswerConfiguration : IEntityTypeConfiguration<QuizAttem
 
         builder.Property(qaa => qaa.PointsEarned)
             .HasPrecision(18, 2);
+
+        builder.HasIndex(qaa => new { qaa.QuizAttemptId, qaa.QuestionId })
+            .IsUnique();
 
         builder.HasOne(qaa => qaa.Question)
             .WithMany()
