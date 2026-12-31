@@ -1,4 +1,3 @@
-@import "./../../../../base_styles/variables.scss";
 :host  {
   ng-scrollbar {
     &::before {
@@ -8,21 +7,21 @@
       top: 0;
       height: 10px;
       width: calc(100% - 14px);
-      background: linear-gradient(#f3f4f7, transparent);
+      background: linear-gradient(var(--tint), transparent);
     }
 
     .pa-scrollbar-thumb {
-      background-color: $color-border-grey;
+      background-color: var(--line);
       transition: bacground-color 0.2s ease-in-out;
       &:hover,
       &:active {
-        background-color: $color-disabled-dark-grey;
+        background-color: var(--ink);
       }
       width: 6px;
     }
     .scrollbar-track {
       width: 6px !important;
-      background-color: white;
+      background-color: var(--paper);
     }
 
     .scrollbar-viewport-wrapper {

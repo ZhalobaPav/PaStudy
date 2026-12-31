@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Завантаження, порожньо, помилка · PaStudy</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Podkova:wght@700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@1.23.0/font/lucide.css">
 <link rel="stylesheet" href="design.css">
 </head>
 <body>
@@ -17,17 +17,17 @@
     <a href="users.html">Користувачі</a>
   </nav>
   <div class="top-end">
-    <button class="btn icon" type="button" aria-label="Сповіщення, 2 нових"><span class="material-icons" aria-hidden="true">notifications</span><span class="count">2</span></button>
+    <button class="btn icon" type="button" aria-label="Сповіщення, 2 нових"><i class="icon-bell" aria-hidden="true"></i><span class="count">2</span></button>
     <span class="avatar" aria-hidden="true">КО</span><span class="top-name sm">Коваленко Олена</span>
-    <a class="btn icon" href="login.html" aria-label="Вийти з акаунту" title="Вийти з акаунту"><span class="material-icons" aria-hidden="true">logout</span></a>
+    <a class="btn icon" href="login.html" aria-label="Вийти з акаунту" title="Вийти з акаунту"><i class="icon-log-out" aria-hidden="true"></i></a>
   </div>
 </div></header>
 <main class="page narrow">
 <h1>Стани списку</h1>
 <section class="stack-y"><h2>Завантаження</h2><div class="stack-y" aria-busy="true"><div class="skeleton" style="width:70%"></div><div class="skeleton" style="width:55%"></div><div class="skeleton" style="width:62%"></div></div></section>
-<section class="stack-y"><h2>Порожньо</h2><div class="panel empty"><span class="material-icons" aria-hidden="true">menu_book</span><h3>Ще немає курсів</h3><p class="muted">Створіть перший курс, а потім додайте до нього розділи й завдання.</p><a class="btn primary" href="dialog-course.html"><span class="material-icons" aria-hidden="true">add</span>Створити курс</a></div></section>
-<section class="stack-y"><h2>Нічого не знайдено</h2><div class="panel empty"><span class="material-icons" aria-hidden="true">search_off</span><h3>За запитом «фізика» курсів немає</h3><button class="btn" type="button">Очистити пошук</button></div></section>
-<section class="stack-y"><h2>Помилка</h2><div class="panel empty"><span class="material-icons" aria-hidden="true">cloud_off</span><h3>Не вдалося завантажити курси</h3><p class="muted">Перевірте з'єднання та спробуйте ще раз.</p><button class="btn" type="button">Спробувати ще раз</button></div></section>
+<section class="stack-y"><h2>Порожньо</h2><div class="panel empty"><i class="icon-book-open" aria-hidden="true"></i><h3>Ще немає курсів</h3><p class="muted">Створіть перший курс, а потім додайте до нього розділи й завдання.</p><a class="btn primary" href="dialog-course.html"><i class="icon-plus" aria-hidden="true"></i>Створити курс</a></div></section>
+<section class="stack-y"><h2>Нічого не знайдено</h2><div class="panel empty"><i class="icon-search-x" aria-hidden="true"></i><h3>За запитом «фізика» курсів немає</h3><button class="btn" type="button">Очистити пошук</button></div></section>
+<section class="stack-y"><h2>Помилка</h2><div class="panel empty"><i class="icon-cloud-off" aria-hidden="true"></i><h3>Не вдалося завантажити курси</h3><p class="muted">Перевірте з'єднання та спробуйте ще раз.</p><button class="btn" type="button">Спробувати ще раз</button></div></section>
 </main>
 </body>
 </html>

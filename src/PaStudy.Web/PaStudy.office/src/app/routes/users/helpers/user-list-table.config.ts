@@ -45,7 +45,6 @@ const tableConfig: TableConfig = {
 
 const contactColumns = ['dateOfBirth', 'email'];
 
-/** The API returns contacts to teachers only. */
 export function getUserTableConfig(showContacts: boolean): TableConfig {
   return showContacts
     ? tableConfig

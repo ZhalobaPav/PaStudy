@@ -1,16 +1,14 @@
-<div>
+<label class="field">
   @if (label) {
-    <label class="form-label">{{ label }}</label>
+    <span class="label">{{ label }}</span>
   }
-
   <input
-    class="pa-input"
+    class="input"
     [type]="type"
     [value]="value"
     [disabled]="isDisabled"
     [placeholder]="placeholder"
     (input)="handleInput($event)"
     (blur)="handleBlur()"
-    [class.is-invalid]="false"
   />
-</div>
+</label>

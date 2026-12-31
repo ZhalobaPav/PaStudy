@@ -2,8 +2,8 @@
 
 public enum AssignmentType: byte
 {
-    Quiz = 1,      // Тестування
-    Task = 2,      // Звичайне завдання (завантаження файлу/текст)
-    Reading = 3,   // Матеріал для ознайомлення (без оцінки)
-    Laboratory = 4 // Лабораторна робота
+    Quiz = 1,
+    Task = 2,
+    Reading = 3,
+    Laboratory = 4
 }

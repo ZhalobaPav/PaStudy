@@ -1,4 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { LucideX } from '@lucide/angular';
 import { BaseModalComponent } from '../base-modal';
 import {
   FormBuilder,
@@ -14,7 +15,7 @@ import { finalize, take } from 'rxjs';
 @Component({
   selector: 'app-create-section-modal',
   standalone: true,
-  imports: [PaInputComponent, ReactiveFormsModule],
+  imports: [PaInputComponent, ReactiveFormsModule, LucideX],
   templateUrl: './create-section-modal.component.html',
   styleUrl: './create-section-modal.component.scss',
 })
@@ -40,7 +41,7 @@ export class CreateSectionModalComponent
           Validators.maxLength(200),
         ],
       ],
-      description: ['', [Validators.required]],
+      description: [''],
       courseId: [this.data.courseId, [Validators.required]],
     });
   }

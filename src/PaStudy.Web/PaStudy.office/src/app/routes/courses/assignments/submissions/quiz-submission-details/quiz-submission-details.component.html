@@ -56,14 +56,14 @@
                         option.isCorrect
                       ) {
                         <span class="badge badge-success"
-                          >✓ Ваша відповідь</span
+                          ><svg lucideCheck size="14"></svg>Ваша відповідь</span
                         >
                       } @else if (
                         isOptionSelected(question.id, option.id) &&
                         !option.isCorrect
                       ) {
                         <span class="badge badge-danger"
-                          >✗ Ваша відповідь (невірно)</span
+                          ><svg lucideX size="14"></svg>Ваша відповідь (невірно)</span
                         >
                       } @else if (option.isCorrect) {
                         <span class="badge badge-info"
@@ -104,12 +104,12 @@
                         isOptionSelected(question.id, option.id) &&
                         option.isCorrect
                       ) {
-                        <span class="badge badge-success">✓ Обрано</span>
+                        <span class="badge badge-success"><svg lucideCheck size="14"></svg>Обрано</span>
                       } @else if (
                         isOptionSelected(question.id, option.id) &&
                         !option.isCorrect
                       ) {
-                        <span class="badge badge-danger">✗ Обрано невірно</span>
+                        <span class="badge badge-danger"><svg lucideX size="14"></svg>Обрано невірно</span>
                       } @else if (option.isCorrect) {
                         <span class="badge badge-info">Мало бути обрано</span>
                       }
@@ -152,10 +152,11 @@
                           </td>
                           <td>
                             @if (isMatchCorrect(question, leftItem.id)) {
-                              <span class="text-success">✓ Вірно</span>
+                              <span class="text-success"><svg lucideCheck size="16"></svg>Вірно</span>
                             } @else {
                               <span class="text-danger">
-                                ✗ Невірно (Правильно:
+                                <svg lucideX class="flex-none" size="16"></svg>
+                                Невірно (Правильно:
                                 {{
                                   getCorrectRightSideText(
                                     question,

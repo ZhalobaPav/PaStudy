@@ -1,13 +1,13 @@
-# 002. Помилки передаємо винятками
+# 002. Errors are passed as exceptions
 
-**Дата:** 2026-12-22
+**Date:** 2026-12-22
 
-**Питання.** Винятки чи об'єкт результату (`BaseResponse`, Result)?
+**Question.** Exceptions or a result object (`BaseResponse`, Result)?
 
-**Рішення.** Сервіс кидає нащадка `DomainException`, глобальний обробник перетворює його на HTTP-код.
+**Decision.** A service throws a descendant of `DomainException`, the global handler turns it into an HTTP code.
 
-**Чому.** Виняток не можна випадково пропустити. З `BaseResponse.Failure` таке вже ставалося: без `return` код ішов далі. До того ж невдача поверталася з кодом 200.
+**Why.** An exception cannot be missed by accident. With `BaseResponse.Failure` that had already happened: without a `return` the code carried on. Besides, a failure came back with code 200.
 
-**Що відкинули.** Result-патерн. Він доречний, коли невдача є звичайним результатом, а не помилкою. Такий випадок лишили один: масова операція повертає підсумок, що вдалося і що ні.
+**Rejected.** The Result pattern. It fits when a failure is an ordinary outcome rather than an error. One such case was kept: a bulk operation returns a summary of what succeeded and what did not.
 
-Старий код із `BaseResponse` позначено міткою `AD-17`.
+Old code with `BaseResponse` is marked `AD-17`.

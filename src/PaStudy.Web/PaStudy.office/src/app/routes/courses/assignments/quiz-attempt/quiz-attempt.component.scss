@@ -2,10 +2,9 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: white;
+  background: var(--paper);
   padding: 16px 24px;
-  border-bottom: 1px solid #e0e0e0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid var(--line);
   margin-bottom: 24px;
   border-radius: 0 0 12px 12px;
 }
@@ -23,23 +22,23 @@
 }
 
 .timer-badge {
-  background: #f0f4f8;
+  background: var(--primary-tint);
   padding: 8px 16px;
   border-radius: 8px;
   font-size: 1.1rem;
   transition: all 0.3s;
 
   &.danger {
-    background: #fee2e2;
-    color: #dc2626;
+    background: var(--bad-tint);
+    color: var(--bad);
     animation: pulse 1s infinite;
   }
 }
 
 .warning-bar {
   margin-top: 12px;
-  background: #fffbeb;
-  color: #d97706;
+  background: var(--wait-tint);
+  color: var(--wait);
   padding: 8px 12px;
   border-radius: 6px;
   font-size: 0.9rem;

@@ -10,7 +10,6 @@ public class UserProfileResponseDto
     public string FirstName { get; set; }
     public string LastName { get; set; }
     public string MiddleName { get; set; }
-    // DateOfBirth, Email and PhoneNumber are null when the caller may not see contacts.
     public DateTime? DateOfBirth { get; set; }
     public string? Email { get; set; }
     public string? PhoneNumber { get; set; }

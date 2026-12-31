@@ -73,7 +73,7 @@ export class CourseInfoComponent implements OnInit {
         }),
 
         catchError((err) => {
-          console.error('Помилка при збереженні інформації про курс:', err);
+          console.error('Failed to save the course:', err);
           return of(null);
         }),
         finalize(() => {

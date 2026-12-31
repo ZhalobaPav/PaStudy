@@ -78,12 +78,10 @@ public class AssignmentService: IAssignmentService
     }
     public async Task<BaseResponse<List<Section>>> BulkCreateSectionsAsync(BulkCreateSectionDto dto, string userId)
     {
-        // 1. Отримуємо викладача та обов'язково робимо return у разі помилки
         var teacher = await _teacherRepository.GetByUserIdAsync(userId);
         if (teacher == null)
             return BaseResponse<List<Section>>.Failure("Teacher not found");
 
-        // 2. Перевіряємо доступ до курсу (один раз на весь масив)
         var hasAccess = await _teacherRepository.CanTeacherManageCourse(teacher.Id, dto.CourseId);
         if (!hasAccess)
             return BaseResponse<List<Section>>.Failure("Teacher has no access to this course");

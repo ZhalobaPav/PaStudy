@@ -138,7 +138,7 @@ public class SubmissionRepository: ISubmissionRepository
         await UpdateCourseProgress(submission.StudentId, courseId);
         await _notificationRepository.AddNotificationAsync(new CreateNotificationDto
         {
-            Title = "Роботу оцінено! 📝",
+            Title = "Роботу оцінено",
             Message = $"Вашу роботу з завдання \"{submission.Assignment.Title}\" було оцінено.",
             Type = NotificationType.GradeReceived,
             RecipientUserId = submission.Student.UserId,

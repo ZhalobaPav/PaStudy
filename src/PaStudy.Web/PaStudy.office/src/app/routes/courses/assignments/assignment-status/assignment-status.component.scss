@@ -1,21 +1,21 @@
 .status-table-container {
   margin: 1.5rem 0;
-  border: 1px solid #dee2e6;
+  border: 1px solid var(--line);
   border-radius: 4px;
   overflow: hidden;
   .status-table {
     width: 100%;
     border-collapse: collapse;
-    background-color: #fff;
+    background-color: var(--paper);
     font-size: 14px;
 
     tr {
-      border-bottom: 1px solid #dee2e6;
+      border-bottom: 1px solid var(--line);
       &:last-child {
         border-bottom: none;
       }
       &:nth-child(odd) {
-        background-color: #f8f9fa;
+        background-color: var(--tint);
       }
     }
 
@@ -24,18 +24,18 @@
       text-align: left;
       padding: 12px 15px;
       font-weight: 700;
-      color: #212529;
-      border-right: 1px solid #dee2e6;
+      color: var(--ink);
+      border-right: 1px solid var(--line);
     }
     td {
       padding: 12px 15px;
-      color: #495057;
+      color: var(--muted);
       .student-note-wrapper {
         max-height: 6rem;
         padding: 5px;
-        background-color: #f1f3f5;
+        background-color: var(--tint);
         border-radius: 4px;
-        border: 1px solid #e9ecef;
+        border: 1px solid var(--line);
         transition: max-height 0.3s ease-out;
         position: relative;
 

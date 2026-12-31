@@ -1,11 +1,11 @@
-# 004. Один стиль для всіх сторінок
+# 004. One style for all pages
 
-**Дата:** 2026-12-31
+**Date:** 2026-12-31
 
-**Питання.** Який вигляд має бути в застосунку, де кожна сторінка оформлена інакше?
+**Question.** What should an app look like when every page is styled differently?
 
-**Рішення.** Спільні змінні й компоненти за макетами з [docs/design](../design/README.md). Синій для дій, червоний для помилок і оцінок, курси у вигляді зошитів. Шрифти: Podkova для заголовків, Golos Text для решти.
+**Decision.** Shared variables and components following the mockups in [docs/design](../design/README.md). Blue for actions, red for errors and grades, courses shown as notebooks. Fonts: Podkova for headings, Golos Text for the rest.
 
-**Чому.** У стилях було понад 70 кольорів і щонайменше 6 різних синіх. Тема зошита й червоної ручки зрозуміла без пояснень і відрізняє застосунок від шаблонного. Podkova схожа на шрифт підручника і має всі українські літери.
+**Why.** The styles had over 70 colours and at least 6 different blues. The theme of a notebook and a red pen is clear without explanation and sets the app apart from a template. Podkova resembles a textbook typeface and has all Ukrainian letters.
 
-**Що відкинули.** Один шрифт на все (прісно), Unbounded + Onest (широкі літери, довгі назви), Literata (мало помітна), Shantell Sans (надто дитяча).
+**Rejected.** One font for everything (bland), Unbounded + Onest (wide letters, long titles), Literata (barely noticeable), Shantell Sans (too childish).

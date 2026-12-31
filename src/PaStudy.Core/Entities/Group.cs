@@ -10,7 +10,6 @@ public class Group: BaseAuditableEntity
     public string Faculty { get; set; } 
     public string Speciality { get; set; }
 
-    // Navigation properties
     public ICollection<Student> Students { get; set; }
     public Teacher CuratorOfGroup { get; set; }
     public int CuratorOfGroupId { get; set; }

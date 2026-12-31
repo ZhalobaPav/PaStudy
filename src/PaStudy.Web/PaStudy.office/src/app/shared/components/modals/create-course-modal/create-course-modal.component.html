@@ -1,19 +1,27 @@
 <div class="modal-card">
   <div class="modal-header">
     <h2>Новий курс</h2>
-    <button class="close-icon" (click)="close()">×</button>
+    <button
+      type="button"
+      class="btn icon"
+      aria-label="Закрити"
+      (click)="close()"
+    >
+      <svg lucideX></svg>
+    </button>
   </div>
 
   <form [formGroup]="courseForm" (ngSubmit)="onSubmit()">
     <div class="modal-body">
-      <div class="form-group">
+      <div class="field">
         <label for="title">Назва курсу</label>
         <input
+          class="input"
           id="title"
           type="text"
           formControlName="title"
           placeholder="Назва курсу..."
-          [class.error]="
+          [attr.aria-invalid]="
             courseForm.get('title')?.invalid && courseForm.get('title')?.touched
           "
         />
@@ -21,13 +29,14 @@
           courseForm.get("title")?.errors?.["required"] &&
           courseForm.get("title")?.touched
         ) {
-          <small class="error-text">Назва є обов'язковою</small>
+          <small class="error">Назва є обов'язковою</small>
         }
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="description">Опис (необов'язково)</label>
         <textarea
+          class="input"
           id="description"
           formControlName="description"
           rows="3"
@@ -35,12 +44,12 @@
         ></textarea>
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="categoryId">Категорія</label>
         <select
+          class="input"
           id="categoryId"
           formControlName="categoryId"
-          class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
         >
           <option [value]="-1" disabled>Оберіть категорію...</option>
           @for (category of categories(); track category.id) {
@@ -48,8 +57,9 @@
           }
         </select>
         <button
-          (click)="openCreateCategoryModal()"
-          class="text-xs text-brand hover:underline font-semibold focus:outline-none"
+            type="button"
+            class="btn link justify-self-start"
+            (click)="openCreateCategoryModal()"
         >
           Створити категорію
         </button>
@@ -57,12 +67,12 @@
     </div>
 
     <div class="modal-footer">
-      <button type="button" class="btn-secondary" (click)="close()">
+      <button type="button" class="btn" (click)="close()">
         Скасувати
       </button>
       <button
         type="submit"
-        class="btn-primary"
+        class="btn primary"
         [disabled]="courseForm.invalid || isLoading()"
       >
         Створити

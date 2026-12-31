@@ -149,15 +149,6 @@ public class QuizRepository: IQuizRepository
 
             if (question is ChoiceQuestion cq)
             {
-                //if (question.Type == QuestionType.SingleChoice)
-                //{
-                //    var correctOption = cq.Options.FirstOrDefault(o => o.IsCorrect);
-                //    if (correctOption != null && studentAnswer.SelectedOptionId == correctOption.Id)
-                //    {
-                //        pointsEarned = question.Points;
-                //        isCorrect = true;
-                //    }
-                //}
                 if (question.Type == QuestionType.MultipleChoice || question.Type == QuestionType.SingleChoice)
                 {
                     var correctOptionIds = cq.Options.Where(o => o.IsCorrect).Select(o => o.Id).ToList();

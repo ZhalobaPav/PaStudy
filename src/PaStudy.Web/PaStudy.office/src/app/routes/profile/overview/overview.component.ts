@@ -7,6 +7,7 @@ import {
   signal,
   CUSTOM_ELEMENTS_SCHEMA,
 } from '@angular/core';
+import { LucideMail } from '@lucide/angular';
 import { OverviewService } from './overview.service';
 import { ProfileInfo } from '../models/profile.model';
 import { finalize, switchMap, take, tap } from 'rxjs';
@@ -24,7 +25,7 @@ register();
 @Component({
   selector: 'app-overview',
   standalone: true,
-  imports: [CourseRoutingModule, RouterLink],
+  imports: [CourseRoutingModule, RouterLink, LucideMail],
   templateUrl: './overview.component.html',
   styleUrl: './overview.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

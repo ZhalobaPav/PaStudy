@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light;
+
+  --ink: #151d33;
+  --muted: #56607a;
+  --line: #d8deea;
+  --field: #a9b2c6;
+  --paper: #ffffff;
+  --tint: #f4f6fb;
+  --off: #e6e9f0;
+  --off-ink: #636c82;
+  --scrim: rgb(21 29 51 / 0.55);
+
+  --primary: #2342c4;
+  --primary-dark: #1a3199;
+  --primary-tint: #e8edfd;
+  --good: #17713f;
+  --good-tint: #e3f4ea;
+  --bad: #bd2835;
+  --bad-tint: #fdebed;
+  --wait: #8a5200;
+  --wait-tint: #fff1d1;
+
+  --r: 8px;
+  --r-lg: 12px;
+  --shadow: 0 12px 32px rgb(21 29 51 / 0.18);
+
+  --text: "Golos Text", system-ui, sans-serif;
+  --head: Podkova, Georgia, serif;
+  --head-w: 700;
+  --head-k: 1.12; /* Podkova looks smaller than its size, so it is scaled up a little */
+
+  --t-sm: 14px;
+  --t: 16px;
+  --t-md: 18px;
+  --t-lg: 22px;
+  --t-xl: 32px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --t-xl: 26px;
+    --t-lg: 20px;
+  }
+}

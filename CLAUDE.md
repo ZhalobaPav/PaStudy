@@ -1,38 +1,39 @@
 # PaStudy
 
-Навчальна платформа: Angular 17 + ASP.NET Core (.NET 10) + MSSQL.
+Learning platform: Angular 17 + ASP.NET Core (.NET 10) + MSSQL.
 
-## Де що лежить
+## Where things are
 
-- `src/PavStudy.API`, `src/PaStudy.Core`, `src/PaStudy.Infrastructure`, `src/PaStudy.Contracts`, `src/PaStudy.NotificationService`: бекенд. Правила в `.claude/rules/backend.md`.
-- `src/PaStudy.Web/PaStudy.office`: фронтенд. Правила в `CLAUDE.md` у цій папці.
-- `docs/architecture.md`: затверджена архітектура бекенду.
-- `docs/architecture-deviations.md`: де код поки від неї відходить.
-- `docs/domain.md`: ролі, доступ, тести, бали й прогрес. Прочитай перед зміною цих правил і онови разом із кодом.
-- `docs/decisions/`: чому вибрано саме так. Перед пропозицією змінити підхід глянь перелік у `README.md` там.
-- `docs/design/`: макети сторінок, правила в `README.md` там.
-- Робота ведеться в GitHub Issues (`gh issue list`). Номер тікета вказуй у коміті.
+- `src/PavStudy.API`, `src/PaStudy.Core`, `src/PaStudy.Infrastructure`, `src/PaStudy.Contracts`, `src/PaStudy.NotificationService`: backend. Rules in `.claude/rules/backend.md`.
+- `src/PaStudy.Web/PaStudy.office`: frontend. Rules in the `CLAUDE.md` of that folder.
+- `tests/PaStudy.UnitTests`: backend tests. What to test and how: `docs/testing.md`.
+- `docs/architecture.md`: the approved backend architecture.
+- `docs/architecture-deviations.md`: where the code still departs from it.
+- `docs/domain.md`: roles, access, quizzes, points and progress. Read it before changing these rules and update it together with the code.
+- `docs/decisions/`: why things are the way they are. Check the list in its `README.md` before proposing a different approach.
+- `docs/design/`: page mockups, rules in its `README.md`.
+- Work is tracked in GitHub Issues (`gh issue list`). Put the issue number in the commit.
 
-## Правила важливіші за наявний код
+## Rules outrank existing code
 
-Частина коду написана до появи цих правил і їм суперечить. Новий код пиши за правилами, навіть якщо сусідній файл зроблено інакше. Не копіюй старий підхід «для однаковості».
+Part of the code predates these rules and contradicts them. Write new code by the rules even when the file next to it does otherwise. Do not copy the old approach "for consistency".
 
-Старий код підтягуй поступово: виправляй те, що й так змінюєш, якщо це не роздуває зміну. Великий рефакторинг спершу запропонуй.
+Bring old code in line gradually: fix what you are changing anyway, as long as it does not bloat the change. Propose a large refactoring first.
 
-## Спільне
+## Common
 
-- Доступ і бізнес-правила перевіряє бекенд. Перевірка на фронтенді лише для зручності користувача.
-- Зміна DTO або маршруту зачіпає обидві сторони: онови й модель у фронтенді.
-- Тексти для користувача українською, назви в коді англійською.
-- Секрети не потрапляють у репозиторій: ні в `appsettings*.json`, ні в `environment.*.ts`.
-- Нові залежності (NuGet, npm) спершу погоджуй.
+- The backend enforces access and business rules. A frontend check is only a convenience for the user.
+- A changed DTO or route affects both sides: update the frontend model too.
+- Everything is in English: code, documentation, log messages, commits. Only text shown to users is in Ukrainian.
+- No comments. Write one only for something very non-obvious that names and structure cannot express, and say why, not what. Delete needless comments in code you touch. `ARCH-DEVIATION` markers stay.
+- Secrets never enter the repository: neither `appsettings*.json` nor `environment.*.ts`.
+- Get new dependencies (NuGet, npm) approved first.
 
-## Економія токенів
+## Saving tokens
 
-- Не читай: `package-lock.json`, `Migrations/*.Designer.cs`, `PaStudyDbContextModelSnapshot.cs`. Схему бази видно з `Data/Configurations` і сутностей.
-- `docs/architecture-deviations.md` великий: шукай потрібне через `git grep "AD-XX"`.
-- Папка API зветься `PavStudy.API` (з «v»), решта `PaStudy.*`.
-- У назвах є одруки, шукай саме так: `Awnser`, `Reponses`, `contsants`, `intereceptor`, `Extenstions`, `Feadback`.
-- Збирай лише проєкт API, а не рішення: `NotificationService` не компілюється.
-- Тестів бекенду немає. Перевірка: збірка і запит до запущеного API.
-- Пуш у `main` одразу розгортає застосунок на сервер.
+- Do not read `package-lock.json`, `Migrations/*.Designer.cs`, `PaStudyDbContextModelSnapshot.cs`. The database schema is visible in `Data/Configurations` and the entities.
+- `docs/architecture-deviations.md` is large: find what you need with `git grep "AD-XX"`.
+- The API folder is `PavStudy.API` (with a "v"), the rest are `PaStudy.*`.
+- Names contain typos, search for them as they are: `Awnser`, `Reponses`, `contsants`, `intereceptor`, `Extenstions`, `Feadback`.
+- Build the API project or the test project, not the solution: `NotificationService` does not compile.
+- Deployment to Google is disabled in GitHub Actions (workflow `Deploy`), the site is moving to another host. Do not enable it unless asked.

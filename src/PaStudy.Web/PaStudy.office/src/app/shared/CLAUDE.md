@@ -1,7 +1,7 @@
 # shared
 
-- **Таблиця** `app-table`: колонки задає `TableConfig`, рядок задає `rowTemplate`. Кількість і порядок клітинок у шаблоні мають збігатися з `headers`, інакше рядок зсунеться. `name` заголовка з фільтром це ім'я параметра запиту.
-- Таблиця сама робить перший запит і надсилає `pageNumber`/`pageSize`. Кнопка «Показати ще» з'являється лише з `[paged]="true"`. Вмикай його тільки там, де бекенд підтримує сторінки: `/Users` і журнал оцінок віддають усе одразу.
-- **Модальне вікно**: наслідуй `BaseModalComponent`, відкривай через `ModalService.open`, результат приходить у `.closed`.
-- **Редактор** `app-text-editor` вставляє картинку з тимчасовим `blob:` URL. Перед збереженням завантаж файли й заміни URL. Зразок: `onSubmit` у `create-assignment-modal`.
-- `QuestionType` лежить у `components/table/models/table.models.ts`.
+- **Table** `app-table`: `TableConfig` defines the columns, `rowTemplate` defines the row. The number and order of cells in the template must match `headers`, otherwise the row shifts. The `name` of a header with a filter is the query parameter name.
+- The table makes the first request itself and sends `pageNumber`/`pageSize`. The «Показати ще» ("show more") button appears only with `[paged]="true"`. Enable it only where the backend supports pages: `/Users` and the gradebook return everything at once.
+- **Modal**: extend `BaseModalComponent`, open it through `ModalService.open`, the result arrives in `.closed`.
+- **Editor** `app-text-editor` inserts an image with a temporary `blob:` URL. Upload the files and replace the URLs before saving. Example: `onSubmit` in `create-assignment-modal`.
+- `QuestionType` is in `components/table/models/table.models.ts`.

@@ -5,53 +5,55 @@ paths:
   - "src/PaStudy.Infrastructure/**"
   - "src/PaStudy.Contracts/**"
   - "src/PaStudy.NotificationService/**"
+  - "tests/**"
 ---
 
-# Бекенд
+# Backend
 
-Повні правила з поясненнями: `docs/architecture.md`. Прочитай його перед новим сервісом, репозиторієм або групою ендпоінтів.
+Full rules with explanations: `docs/architecture.md`. Read it before adding a service, a repository or an endpoint group.
 
-## Команди (з кореня репозиторію)
+## Commands (from the repository root)
 
 ```powershell
 dotnet build src/PavStudy.API/PavStudy.API.csproj
+dotnet test --project tests/PaStudy.UnitTests
 dotnet run --project src/PavStudy.API --launch-profile https
 dotnet ef migrations add <Name> --project src/PaStudy.Infrastructure --startup-project src/PavStudy.API
 ```
 
-## Шари
+## Layers
 
-- Core не залежить від EF Core, ASP.NET, Cloudinary. Лише від Contracts.
-- API звертається до Infrastructure тільки в `Program.cs`.
-- Інтерфейси в `Core/Interfaces`, сервіси в `Core/Services`, репозиторії та зовнішні системи в Infrastructure.
+- Core does not depend on EF Core, ASP.NET or Cloudinary. Only on Contracts.
+- API touches Infrastructure only in `Program.cs`.
+- Interfaces in `Core/Interfaces`, services in `Core/Services`, repositories and external systems in Infrastructure.
 
-## Ендпоінт
+## Endpoint
 
-- Minimal API, клас-нащадок `EndpointGroupBase`. Викликає один метод і повертає результат, без `try/catch` і бізнес-умов.
-- Група за замовчуванням має `RequireAuthorization()`. Анонімний доступ дозволяй явно й лише де треба. Роль перевіряй через `RequireRole` на маршруті.
-- **Сервіс** потрібен, якщо є перевірка доступу до конкретного курсу чи роботи, бізнес-правило або кілька репозиторіїв. Просте читання чи запис може йти **напряму в репозиторій**.
-- Далі API передавай `string userId`, а не `ClaimsPrincipal`.
+- Minimal API, a class derived from `EndpointGroupBase`. It calls one method and returns the result, without `try/catch` or business conditions.
+- A group has `RequireAuthorization()` by default. Allow anonymous access explicitly and only where needed. Check the role with `RequireRole` on the route.
+- A **service** is needed when there is an access check for a particular course or submission, a business rule, or several repositories. A plain read or write may go **straight to the repository**.
+- Beyond the API pass `string userId`, not `ClaimsPrincipal`.
 
-## Сервіс і репозиторій
+## Service and repository
 
-- Бізнес-правила і перевірки доступу лише в сервісах. Кожне правило має одну реалізацію. Доступ до курсу перевіряє `ICourseAccessService`.
-- Репозиторій лише читає і пише: не перевіряє права, не викликає інші репозиторії.
-- Для читання проєктуй у DTO через `Select` і додавай `AsNoTracking()`. Пагінація завжди з `OrderBy`.
-- Не запускай паралельні запити на одному `DbContext`.
-- Назовні повертай DTO, не сутності.
-- Асинхронні методи: суфікс `Async`, `CancellationToken` останнім параметром, і передавай його далі.
+- Business rules and access checks live only in services. Each rule has one implementation. Course access is checked by `ICourseAccessService`.
+- A repository only reads and writes: it does not check permissions or call other repositories.
+- For reads, project into a DTO with `Select` and add `AsNoTracking()`. Paging always has an `OrderBy`.
+- Do not run parallel queries on one `DbContext`.
+- Return DTOs to the outside, not entities.
+- Async methods: `Async` suffix, `CancellationToken` as the last parameter, and pass it on.
 
-## Помилки
+## Errors
 
-- Кидай нащадків `DomainException`: `NotFoundException`, `ForbiddenException`, `BadRequestException`. Не `BaseResponse.Failure` і не `Exception`.
-- На HTTP-код їх перетворює `GlobalExceptionHandler` в API. Стандартні винятки .NET він віддає як 500.
-- Клієнту не віддавай stack trace і об'єкт винятку.
-- Масова операція не падає на першій помилці, а повертає підсумок: що вдалося і що ні, з причиною.
+- Throw descendants of `DomainException`: `NotFoundException`, `ForbiddenException`, `BadRequestException`. Not `BaseResponse.Failure` and not `Exception`.
+- `GlobalExceptionHandler` in the API turns them into an HTTP code. Standard .NET exceptions become 500.
+- Never return a stack trace or an exception object to the client.
+- A bulk operation does not fail on the first error but returns a summary: what succeeded and what did not, with the reason.
 
-## Міграції
+## Migrations
 
-Застосовану міграцію не редагуй, створюй нову. Перевір згенерований код на втрату даних.
+Do not edit an applied migration, create a new one. Check the generated code for data loss.
 
-## Відхилення
+## Deviations
 
-Коментар `// ARCH-DEVIATION AD-XX` позначає код, який порушує архітектуру. Не бери його за зразок. Виправив: видали мітку й онови статус у `docs/architecture-deviations.md`.
+A `// ARCH-DEVIATION AD-XX` comment marks code that breaks the architecture. Do not use it as a model. Once fixed, remove the marker and update the status in `docs/architecture-deviations.md`.

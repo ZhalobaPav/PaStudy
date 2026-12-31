@@ -1,12 +1,12 @@
 ---
-name: Завдання
-about: Нова можливість або зміна
+name: Task
+about: A new feature or a change
 labels: enhancement
 ---
 
-## Навіщо
+## Why
 
-## Що зробити
+## What to do
 - [ ] 
 
-## Як перевірити
+## How to check

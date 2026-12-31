@@ -1,6 +1,6 @@
-# Фронтенд (Angular 17)
+# Frontend (Angular 17)
 
-## Команди (з цієї папки)
+## Commands (from this folder)
 
 ```powershell
 npm ci
@@ -9,62 +9,65 @@ npm run build
 npm test -- --watch=false --browsers=ChromeHeadless
 ```
 
-У розробці API очікується на `https://localhost:5000/api`.
+In development the API is expected at `https://localhost:5000/api`.
 
-## Структура
+## Structure
 
-- `core/`: те, що існує в одному екземплярі на застосунок: інтерсептори, базовий HTTP, меню.
-- `shared/`: перевикористовувані компоненти, пайпи, директиви, моделі. Не імпортує нічого з `routes/`.
-- `routes/<фіча>/`: сторінки, сервіси й моделі фічі. Фічі не імпортують одна одну, спільне виносимо в `shared/`.
+- `core/`: things that exist once per app: interceptors, base HTTP, the menu.
+- `shared/`: reusable components, pipes, directives, models. Imports nothing from `routes/`.
+- `routes/<feature>/`: pages, services and models of a feature. Features do not import each other, shared parts go to `shared/`.
 
-## Компоненти
+## Components
 
-- Нові компоненти standalone, з `ChangeDetectionStrategy.OnPush`. Нових `NgModule` не створюй.
-- Залежності через `inject()`, а не конструктор.
-- Стан на сигналах: `signal`, `computed`. `effect` лише для побічних дій, а не щоб обчислити інший стан.
-- Входи через `input()` / `input.required()`, виходи через `output()`.
-- У шаблонах `@if`, `@for` з `track` за id, `@switch`. Не викликай у шаблоні методи з обчисленнями, бери `computed`.
-- Сторінка завантажує дані, вкладені компоненти отримують їх через входи.
-- Роути фічі ліниві: `loadComponent` або `loadChildren` з файлом `*.routes.ts`.
+- New components are standalone, with `ChangeDetectionStrategy.OnPush`. Do not create new `NgModule`s.
+- Dependencies through `inject()`, not the constructor.
+- State in signals: `signal`, `computed`. `effect` only for side effects, not for computing other state.
+- Inputs through `input()` / `input.required()`, outputs through `output()`.
+- In templates `@if`, `@for` with `track` by id, `@switch`. Do not call computing methods in a template, use `computed`.
+- The page loads the data, nested components get it through inputs.
+- Feature routes are lazy: `loadComponent` or `loadChildren` with a `*.routes.ts` file.
 
-## Дані та RxJS
+## Data and RxJS
 
-- HTTP-запити лише в сервісах, не в компонентах. URL відносний, базову адресу додає інтерсептор.
-- RxJS для запитів і подій, сигнали для стану. З'єднуй через `toSignal`.
-- Кожен ручний `subscribe` має `takeUntilDestroyed`. Вкладених `subscribe` не роби, бери `switchMap` та подібні.
-- Токен читає і пише лише `AuthService` та інтерсептор.
+- HTTP requests only in services, not in components. The URL is relative, an interceptor adds the base address.
+- RxJS for requests and events, signals for state. Connect them with `toSignal`.
+- Every manual `subscribe` has `takeUntilDestroyed`. No nested `subscribe`, use `switchMap` and the like.
+- Only `AuthService` and the interceptor read and write the token.
 
-## Типи
+## Types
 
-- Без `any`. Якщо тип невідомий, `unknown` зі звуженням.
-- Моделі відповідають DTO бекенду, разом з `null`.
+- No `any`. If the type is unknown, `unknown` with narrowing.
+- Models match the backend DTOs, including `null`.
 
-## Форми
+## Forms
 
-Лише реактивні та типізовані. Валідатори, потрібні кільком формам, у `shared/`. Кнопка надсилання неактивна, поки запит виконується.
+Only reactive and typed. Validators needed by several forms go to `shared/`. The submit button is disabled while the request is running.
 
-## Помилки та стани
+## Errors and states
 
-- Спільні помилки (401, 403, 500, немає мережі) обробляє інтерсептор. Компонент обробляє лише те, що стосується його форми.
-- Кожен екран із даними має стани завантаження, помилки й порожнього списку.
-- Не показуй користувачу технічний текст помилки.
+- The interceptor handles common errors (401, 403, 500, no network). A component handles only what concerns its form.
+- Every screen with data has loading, error and empty list states.
+- Do not show the user the technical text of an error.
 
-## Стилі та доступність
+## Styles and accessibility
 
-- Вигляд бери з макета сторінки в `docs/design/` (у корені репозиторію), а не з наявних стилів. `preview.html` не читай, він великий.
-- Розмітка й відступи на Tailwind. Складні елементи (діалог, таблиця, дата) з Angular Material. SCSS лише для того, чого не зробити утилітами.
-- Клікабельне це `button` або `a`, а не `div`. Поля мають `label`, кнопки-іконки мають `aria-label`.
-- HTML із редактора показуй лише через `[innerHTML]`, без `bypassSecurityTrustHtml`.
+- Take the look from the page mockup in `docs/design/` (at the repository root), not from the existing styles. Do not read `preview.html`, it is large.
+- Colours, sizes and fonts only from `src/base_styles/tokens.scss`. Tailwind has the same names (`text-muted`, `bg-tint`); the standard palette such as `gray-500` does not exist.
+- Ready-made classes in `base.styles.scss`: `.btn` (`primary`, `danger`, `link`, `icon`), `.field`, `.input`, `.error`, `.modal-card` (`lg`). `aria-invalid` marks a field error.
+- Markup and spacing with Tailwind. Complex elements (dialog, table, date) from Angular Material. SCSS only for what utilities cannot do.
+- Icons from `@lucide/angular`: import the component and write `<svg lucideBell></svg>`. The default size is 20. The version is pinned to 1.23.0: later ones need Angular 18.
+- Clickable things are `button` or `a`, not `div`. Fields have a `label`, icon buttons have an `aria-label`.
+- Show HTML from the editor only through `[innerHTML]`, without `bypassSecurityTrustHtml`.
 
-## Назви
+## Names
 
-Файли в `kebab-case` з типом у назві: `course-list.component.ts`, `course.service.ts`. Observable закінчується на `$`, сигнал без суфікса.
+Files in `kebab-case` with the type in the name: `course-list.component.ts`, `course.service.ts`. An observable ends in `$`, a signal has no suffix.
 
-## Особливості цього коду
+## Quirks of this code
 
-- `HttpAuth` ковтає помилки: повертає `EMPTY`, тож `error` і `catchError` у компоненті не спрацюють, а потік просто завершиться. Стан помилки з ним не показати, спершу треба змінити `HttpAuth`.
-- Адресу API додає `core/interceptors/auth.intercept.ts`, токен додає `token.intereceptor.ts`.
-- Сторінка входу відкривається і як `/login`, і як `/auth/login`: `AuthModule` підключено ще й у `AppModule`.
-- Чинний запуск через `AppModule`. `app.config.ts` не використовується, глобальні провайдери додавай у модуль.
-- Порожні заготовки: `routes/groups/groups.component`, `routes/students`.
-- Єдиний тест `app.component.spec.ts` це застарілий шаблон CLI. Перевірка змін: `npm run build`. Попередження про бюджети й `quill-delta` є давно.
+- `HttpAuth` swallows errors: it returns `EMPTY`, so `error` and `catchError` in a component never fire and the stream just completes. An error state cannot be shown with it, `HttpAuth` has to be changed first.
+- `core/interceptors/auth.intercept.ts` adds the API address, `token.intereceptor.ts` adds the token.
+- The sign-in page opens both as `/login` and as `/auth/login`: `AuthModule` is also imported in `AppModule`.
+- The app starts through `AppModule`. `app.config.ts` is not used, add global providers to the module.
+- Empty stubs: `routes/groups/groups.component`, `routes/students`.
+- Budget and `quill-delta` build warnings are old.

@@ -54,8 +54,6 @@ public class NotificationRepository: INotificationRepository
         return notification;
     }
 
-    // PaStudy.Infrastructure.Repositories.NotificationRepository.cs
-
     // ARCH-DEVIATION AD-14: business checks belong in a Core service.
     public async Task<(bool Success, int? CourseId)> RespondToInvitationAsync(
         int notificationId,
@@ -66,7 +64,6 @@ public class NotificationRepository: INotificationRepository
         var notification = await _context.Set<Notification>()
             .FirstOrDefaultAsync(n => n.Id == notificationId && n.RecipientUserId == userId, ct);
 
-        // Перевіряємо, чи існує нотифікація і чи це дійсно запрошення зі статусом Pending
         if (notification == null ||
             notification.Type != NotificationType.CourseInvitation ||
             notification.InvitationStatus != InvitationStatus.Pending)
@@ -74,9 +71,8 @@ public class NotificationRepository: INotificationRepository
             return (false, null);
         }
 
-        // Змінюємо статус
         notification.InvitationStatus = accept ? InvitationStatus.Accepted : InvitationStatus.Declined;
-        notification.IsRead = true; // Відразу позначаємо як прочитане
+        notification.IsRead = true;
 
         await _context.SaveChangesAsync(ct);
 

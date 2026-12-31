@@ -53,7 +53,6 @@ public class Notification : EndpointGroupBase
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
         if (string.IsNullOrEmpty(userId)) return Results.Unauthorized();
 
-        // 3.1. Оновлюємо статус нотифікації
         var (success, courseId) = await notificationRepo.RespondToInvitationAsync(id, userId, dto.Accept, ct);
 
         if (!success || courseId == null)
@@ -61,15 +60,12 @@ public class Notification : EndpointGroupBase
             return Results.BadRequest(new { message = "Запрошення не знайдено, або воно вже оброблене." });
         }
 
-        // 3.2. Якщо студент натиснув "Прийняти" (Accept == true)
         if (dto.Accept)
         {
-            // Викликаємо твій готовий метод зарахування
             await enrollmentService.EnrollAsync(courseId.Value, userId, ct);
             return Results.Ok(new { message = "Ви успішно приєдналися до курсу!" });
         }
 
-        // Якщо відхилив
         return Results.Ok(new { message = "Ви відхилили запрошення." });
     }
 }

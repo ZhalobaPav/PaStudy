@@ -1,20 +1,27 @@
-<div class="modal-card scrollable">
+<div class="modal-card lg">
   <div class="modal-header">
     <h2>Створення тесту</h2>
-    <button class="close-icon" (click)="close()">×</button>
+    <button
+      type="button"
+      class="btn icon"
+      aria-label="Закрити"
+      (click)="close()"
+    >
+      <svg lucideX></svg>
+    </button>
   </div>
   <form [formGroup]="quizForm">
     <div class="modal-body">
-      <div class="form-group">
+      <div class="field">
         <label for="title">Назва тесту</label>
         <pa-input
           formControlName="title"
           type="text"
-          placeholder="Введіть ім'я"
+          placeholder="Наприклад: Основи HTML"
         />
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="title">Введіть кількість балів</label>
         <pa-input
           type="number"
@@ -23,7 +30,7 @@
         />
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="title">Введіть обмеження в часі</label>
         <pa-input
           type="number"
@@ -31,9 +38,10 @@
           formControlName="timeLimitMinutes"
         />
       </div>
-      <div class="form-group">
+      <div class="field">
         <label for="dueDate">Дата</label>
         <input
+          class="input"
           id="dueDate"
           formControlName="dueDate"
           rows="3"
@@ -51,12 +59,12 @@
       </div>
       <div class="button-wrapper">
         <div class="split-button-container">
-          <button class="main-button" (click)="addQuestion()">
+          <button type="button" class="btn" (click)="addQuestion()">
             {{ buttonLabel() }}
           </button>
 
-          <button class="arrow-button" [matMenuTriggerFor]="menu">
-            <span class="arrow-down"></span>
+          <button type="button" class="btn icon" aria-label="Вибрати тип питання" [matMenuTriggerFor]="menu">
+            <svg lucideChevronDown></svg>
           </button>
 
           <mat-menu #menu="matMenu">
@@ -72,13 +80,14 @@
           </mat-menu>
         </div>
       </div>
+    </div>
       <div class="modal-footer">
-        <button type="button" class="btn-secondary" (click)="close()">
+        <button type="button" class="btn" (click)="close()">
           Скасувати
         </button>
         <button
           type="submit"
-          class="btn-primary"
+          class="btn primary"
           (click)="onSubmit()"
           [disabled]="quizForm.invalid || isLoading()"
         >
@@ -89,6 +98,5 @@
           }
         </button>
       </div>
-    </div>
   </form>
 </div>

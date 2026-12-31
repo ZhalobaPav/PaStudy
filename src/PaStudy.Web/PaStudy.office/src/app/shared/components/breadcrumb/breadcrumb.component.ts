@@ -1,13 +1,13 @@
 import { Component, inject, Input, OnInit } from '@angular/core';
+import { LucideChevronRight } from '@lucide/angular';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, startWith } from 'rxjs';
 import { MenuService } from '../../../core/bootstrap/menu.service';
-import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-breadcrumb',
   standalone: true,
-  imports: [MatIconModule],
+  imports: [LucideChevronRight],
   templateUrl: './breadcrumb.component.html',
   styleUrl: './breadcrumb.component.scss',
 })

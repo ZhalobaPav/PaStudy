@@ -1,8 +1,8 @@
 # API
 
-- Маршрут групи це ім'я класу: `/api/{ClassName}`. Перейменування класу ламає фронтенд. Групи реєструються самі, у `Program.cs` нічого не додавай.
-- Порядок аргументів свій: `MapGet(handler, "шаблон")`. Ім'я методу-обробника стає іменем маршруту, тому має бути унікальним у **всіх** групах.
-- `Endpoints/Group.cs` містить клас `Groups`. `Endpoints/Students.cs` порожній, студенти в `Users`.
-- Локально: `https://localhost:5000`, Swagger на `/swagger`. Міграції при старті застосовуються лише з `RUN_MIGRATIONS=true`.
-- Локальні секрети клади в `dotnet user-secrets`, на сервері це змінні з `src/docker-compose.yml`.
-- Журнал `Logs/pastudy-log-*.txt` містить лише помилки.
+- The route of a group is its class name: `/api/{ClassName}`. Renaming the class breaks the frontend. Groups register themselves, add nothing to `Program.cs`.
+- The argument order is our own: `MapGet(handler, "pattern")`. The handler method name becomes the route name, so it must be unique across **all** groups.
+- `Endpoints/Group.cs` contains the class `Groups`. `Endpoints/Students.cs` is empty, students are in `Users`.
+- Locally: `https://localhost:5000`, Swagger at `/swagger`. Migrations are applied at startup only with `RUN_MIGRATIONS=true`.
+- Put local secrets in `dotnet user-secrets`; on the server they are the variables from `src/docker-compose.yml`.
+- The log `Logs/pastudy-log-*.txt` contains only errors.

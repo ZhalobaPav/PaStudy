@@ -5,12 +5,11 @@
     <app-assignment-item [assignment]="assignment"></app-assignment-item>
   }
   @if (isEditMode()) {
-    <button class="submit-btn" (click)="openAssignmentModal()">
+    <button type="button" class="btn mt-3 mr-3" (click)="openAssignmentModal()">
       Створити завдання
     </button>
 
-    <button class="submit-btn" (click)="openQuizModal()">
-      <i class="bi bi-plus-circle"></i>
+    <button type="button" class="btn mt-3 mr-3" (click)="openQuizModal()">
       <span>Створити тест</span>
     </button>
   }

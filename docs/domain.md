@@ -1,76 +1,76 @@
-# Правила навчання
+# Learning rules
 
-Як платформа працює зараз, очима користувача. Де правило лежить у коді, вказано в кінці розділу. Як побудовано код, дивись в [architecture.md](architecture.md).
+How the platform works now, as its users see it. Where a rule lives in the code is stated at the end of each section. How the code is built is described in [architecture.md](architecture.md).
 
-## Ролі
+## Roles
 
-- **Студент** з'являється після відкритої реєстрації. Обрати іншу роль при реєстрації не можна.
-- **Викладач** створюється лише іншим викладачем через `POST /api/Auth/bulk-register`.
-- Адміністратора немає.
-- Студент завжди належить до групи. Групи додають лише напряму в базу, екрана для них немає.
-- Викладач може бути куратором групи, а може й не бути.
-- Пошту, телефон і дату народження в списку користувачів бачать лише викладачі.
+- A **student** appears after open registration. It is not possible to choose another role when registering.
+- A **teacher** is created only by another teacher through `POST /api/Auth/bulk-register`.
+- There is no administrator.
+- A student always belongs to a group. Groups are added only directly in the database, there is no screen for them.
+- A teacher may or may not be the curator of a group.
+- Email, phone and date of birth in the user list are visible only to teachers.
 
-Код: `Endpoints/Auth.cs`, `UserService`.
+Code: `Endpoints/Auth.cs`, `UserService`.
 
-## Курс
+## Course
 
-- Курс створює викладач. У курсу є категорія і може бути кілька викладачів.
-- Керувати курсом може лише той, хто його викладає. Ролі «Викладач» для цього замало.
-- Студент записується сам, без підтвердження. Викладач курсу може записати студентів списком за поштою.
-- Завдання бачать лише учасники: записані студенти й викладачі курсу.
-- Запрошення на курс написане, але не підключене: маршрутів для нього немає.
+- A teacher creates a course. A course has a category and may have several teachers.
+- Only someone who teaches the course can manage it. The "Teacher" role alone is not enough.
+- A student enrols themselves, without confirmation. A teacher of the course can enrol students in bulk by email.
+- Only members see the assignments: enrolled students and teachers of the course.
+- Course invitations are written but not connected: they have no routes.
 
-Код: `CourseAccessService` (єдине місце перевірки доступу), `CourseService`, `EnrollmentService`.
+Code: `CourseAccessService` (the only place that checks access), `CourseService`, `EnrollmentService`.
 
-## Завдання
+## Assignment
 
-Курс складається з розділів, розділ із завдань. Робочих типів два:
+A course consists of sections, a section of assignments. Two types work:
 
-| Тип | Хто оцінює |
+| Type | Who grades |
 |---|---|
-| Завдання (`Task`) | Викладач вручну, від 0 до максимального бала |
-| Тест (`Quiz`) | Система, одразу після завершення |
+| Task (`Task`) | The teacher by hand, from 0 to the maximum points |
+| Quiz (`Quiz`) | The system, right after completion |
 
-- Строк здачі лише інформує: сервер не забороняє здати пізніше.
-- Оцінку можна змінити. Після кожного оцінювання студент отримує сповіщення.
-- Видалене завдання лишається в базі з позначкою `IsDeleted`.
+- The due date only informs: the server does not forbid submitting later.
+- A grade can be changed. The student gets a notification after every grading.
+- A deleted assignment stays in the database marked `IsDeleted`.
 
-Код: `SubmissionService`, `SubmissionRepository.GradeSubmissionAsync`, `AssignmentFactory`.
+Code: `SubmissionService`, `SubmissionRepository.GradeSubmissionAsync`, `AssignmentFactory`.
 
-## Тест
+## Quiz
 
-- Час іде з моменту початку. Незавершена спроба продовжується, а не починається заново.
-- Відповіді зберігаються на сервері по одній. Після закінчення часу нові не приймаються.
-- Фронтенд сам завершує тест, коли час вийшов або студент утретє залишив вкладку.
-- Кількість спроб не обмежена.
+- Time runs from the moment of the start. An unfinished attempt continues rather than starting over.
+- Answers are saved on the server one by one. New ones are not accepted after time runs out.
+- The frontend itself finishes the quiz when time is up or the student leaves the tab for the third time.
+- The number of attempts is unlimited.
 
-Бали за питання:
+Points per question:
 
-| Питання | Правило |
+| Question | Rule |
 |---|---|
-| З варіантами | Усі бали лише за точний збіг: обрано всі правильні й жодного зайвого |
-| На відповідність | Частка балів за кожну правильну пару: 1 з 3 дає третину |
+| With options | Full points only for an exact match: all correct options chosen and no extra one |
+| Matching | A share of the points for each correct pair: 1 of 3 gives a third |
 
-Бал за тест це сума балів за питання. Максимальний бал тесту викладач вводить окремо, і система не звіряє його із сумою.
+The quiz score is the sum of the points for the questions. The teacher enters the maximum points of the quiz separately, and the system does not check them against the sum.
 
-Код: `QuizRepository.SubmitAttemptAsync`, `quiz-attempt.component.ts`. `ScoringService` це старий шлях, на оцінку не впливає.
+Code: `QuizRepository.SubmitAttemptAsync`, `quiz-attempt.component.ts`. `ScoringService` is the old path and does not affect the grade.
 
-## Прогрес і підсумок
+## Progress and final grade
 
-- **Прогрес** = (оцінені завдання + завершені тести) / усі завдання курсу.
-- **Підсумкова оцінка** = сума балів за завдання + найкраща спроба кожного тесту. Це сума, а не відсоток.
-- За прогресу 100% запис на курс стає завершеним.
-- Обидва числа зберігаються в записі на курс. Вони перераховуються після оцінювання роботи й завершення тесту, а не після додавання чи видалення завдання.
+- **Progress** = (graded tasks + completed quizzes) / all assignments of the course.
+- **Final grade** = sum of the points for tasks + the best attempt of each quiz. It is a sum, not a percentage.
+- At 100% progress the enrolment becomes completed.
+- Both numbers are stored in the enrolment. They are recalculated after a submission is graded and after a quiz is completed, not after an assignment is added or deleted.
 
-Код: `SubmissionRepository.UpdateCourseProgress`.
+Code: `SubmissionRepository.UpdateCourseProgress`.
 
-## Ще не вирішено
+## Not decided yet
 
-Поведінка в цих випадках склалася сама, її ніхто не затверджував. Не вважай її правилом, спершу запитай.
+Behaviour in these cases came about by itself, nobody approved it. Do not treat it as a rule, ask first.
 
-- Чи можна здати одне завдання кілька разів і яка робота тоді враховується.
-- Скільки спроб має бути в тесті.
-- Що робити зі спробою, коли час вийшов, а студент її не завершив.
-- Чи приймати роботу після строку.
-- Чи має максимальний бал тесту дорівнювати сумі балів за питання.
+- Whether one task can be submitted several times, and which submission counts then.
+- How many attempts a quiz should have.
+- What to do with an attempt when time is up and the student has not finished it.
+- Whether to accept work after the due date.
+- Whether the maximum points of a quiz must equal the sum of the points for its questions.

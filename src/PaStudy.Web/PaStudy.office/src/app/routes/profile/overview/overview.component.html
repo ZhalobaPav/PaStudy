@@ -9,7 +9,9 @@
         </div>
         <div class="user-info">
           <h1>{{ user.fullName }}</h1>
-          <p class="email">📧 {{ user.email }}</p>
+          <p class="email flex items-center gap-2">
+            <svg lucideMail size="18"></svg>{{ user.email }}
+          </p>
           <span
             class="role-badge"
             [class.teacher]="user.userRole === UserRole.Teacher"
@@ -22,7 +24,7 @@
       <section class="courses-section">
         @if (isTeacher()) {
           <div>
-            <button class="submit-btn" (click)="openCreateCourseModal()">
+            <button class="btn primary my-4" (click)="openCreateCourseModal()">
               Створити курс
             </button>
           </div>
@@ -57,7 +59,7 @@
                         <a
                           [routerLink]="['/courses/course-details/', course.id]"
                         >
-                          <button class="btn-go">Перейти</button>
+                          <button class="btn">Перейти</button>
                         </a>
                       </div>
                     </div>
@@ -75,7 +77,7 @@
 
                   <div class="course-footer">
                     <a [routerLink]="['/courses/course-details/', course.id]">
-                      <button class="btn-go">Перейти</button>
+                      <button class="btn">Перейти</button>
                     </a>
                   </div>
                 </div>

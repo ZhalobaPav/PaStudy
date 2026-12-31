@@ -19,7 +19,7 @@ public class QuestionFactory: IQuestionFactory
         {
             QuestionType.SingleChoice or QuestionType.MultipleChoice => CreateChoiceQuestion(dto),
             QuestionType.Matching => CreateMatchingQuestion(dto),
-            _ => throw new ArgumentException($"Тип питання {dto.Type} не підтримується")
+            _ => throw new ArgumentException($"Question type {dto.Type} is not supported")
         };
         question.Text = dto.Text;
         question.Feedback = dto.Feedback;
@@ -50,7 +50,7 @@ public class QuestionFactory: IQuestionFactory
     private MatchingQuestion CreateMatchingQuestion(CreateQuestionDto dto)
     {
         if (dto.MatchingInfo == null)
-            throw new ArgumentException("MatchingInfo обов'язковий для цього типу питання");
+            throw new ArgumentException("MatchingInfo is required for this question type");
         return new MatchingQuestion()
         {
             Pairs = dto.MatchingInfo.Pairs.Select(opt => new MatchingPair

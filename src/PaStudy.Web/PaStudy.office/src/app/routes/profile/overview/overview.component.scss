@@ -2,28 +2,24 @@
   max-width: 1000px;
   margin: 0 auto;
   padding: 24px;
-  font-family:
-    system-ui,
-    -apple-system,
-    sans-serif;
 }
 
 .profile-header {
   display: flex;
   align-items: center;
   gap: 24px;
-  background: #ffffff;
+  background: var(--paper);
   padding: 32px;
   border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
   margin-bottom: 32px;
 
   .avatar-placeholder {
+    flex: none;
     width: 100px;
     height: 100px;
     border-radius: 50%;
-    background: #4f46e5;
-    color: white;
+    background: var(--primary);
+    color: var(--paper);
     font-size: 2.5rem;
     font-weight: bold;
     display: flex;
@@ -34,24 +30,24 @@
   .user-info {
     h1 {
       margin: 0 0 8px 0;
-      color: #1e293b;
+      color: var(--ink);
     }
     .email {
       margin: 0 0 12px 0;
-      color: #64748b;
+      color: var(--muted);
     }
     .role-badge {
       display: inline-block;
       padding: 6px 16px;
       border-radius: 20px;
-      background: #e0e7ff;
-      color: #4338ca;
+      background: var(--primary-tint);
+      color: var(--primary);
       font-weight: 600;
       font-size: 0.9rem;
 
       &.teacher {
-        background: #fce7f3;
-        color: #be185d;
+        background: var(--primary-tint);
+        color: var(--primary);
       }
     }
   }
@@ -59,7 +55,7 @@
 
 .courses-section {
   h2 {
-    color: #334155;
+    color: var(--ink);
     margin-bottom: 20px;
   }
 
@@ -71,43 +67,41 @@
 }
 
 .course-card {
-  background: white;
-  border: 1px solid #e2e8f0;
+  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 24px;
   display: flex;
   flex-direction: column;
   transition:
-    transform 0.2s,
-    box-shadow 0.2s;
+    transform 0.2s;
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   }
 
   .course-category {
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #0ea5e9;
+    color: var(--primary);
     font-weight: 700;
     margin-bottom: 8px;
   }
 
   h3 {
     margin: 0 0 12px 0;
-    color: #0f172a;
+    color: var(--ink);
     font-size: 1.2rem;
   }
 
   .course-desc {
-    color: #64748b;
+    color: var(--muted);
     font-size: 0.95rem;
     line-height: 1.5;
-    flex-grow: 1; /* Притискає футер до низу */
+    flex-grow: 1;
     display: -webkit-box;
-    -webkit-line-clamp: 3; /* Обрізає текст на 3 рядках */
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
@@ -115,37 +109,16 @@
   .course-footer {
     margin-top: 20px;
     padding-top: 16px;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
     align-items: center;
 
     .teachers-info {
       font-size: 0.85rem;
-      color: #475569;
+      color: var(--muted);
     }
 
-    .btn-go {
-      background: #4f46e5;
-      color: white;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.2s;
-
-      &:hover {
-        background: #4338ca;
-      }
-    }
-  }
-}
-
-.create-course-btn {
-  max-width: 20%;
-  &:hover {
-    cursor: pointer;
   }
 }
 
@@ -156,7 +129,7 @@
 }
 
 swiper-container {
-  --swiper-theme-color: #007bff;
+  --swiper-theme-color: var(--primary);
   --swiper-navigation-size: 24px;
   padding-bottom: 40px;
 }
@@ -170,9 +143,8 @@ swiper-slide {
 .course-card {
   width: 100%;
   max-width: 350px;
-  background: white;
+  background: var(--paper);
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   justify-content: space-between;

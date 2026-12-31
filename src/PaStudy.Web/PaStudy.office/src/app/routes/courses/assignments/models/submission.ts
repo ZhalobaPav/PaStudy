@@ -5,7 +5,6 @@ export interface CreateSubmissionDto {
   assignmentId: number;
   assignmentType: AssignmentType;
   taskSubmission?: CreateTaskSubmission;
-  //quizSubmission?: CreateQuizSubmission;
 }
 
 export interface CreateTaskSubmission {

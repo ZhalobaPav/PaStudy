@@ -50,7 +50,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # ВИПРАВЛЕНО: Надійний запис багаторядкового SSH-ключа
       - name: Install SSH key
         run: |
           mkdir -p ~/.ssh

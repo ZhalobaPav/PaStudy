@@ -1,30 +1,32 @@
-# Дизайн
+# Design
 
-Зразок вигляду для всіх сторінок. Усі макети разом: відкрий `preview.html` у браузері. Для роботи над сторінкою вистачить її файлу й `design.css`, а `preview.html` читати не треба: він великий і повторює решту.
+The reference look for all pages. All mockups together: open `preview.html` in a browser. To work on a page, its own file and `design.css` are enough; do not read `preview.html`, it is large and repeats the rest.
 
-## Правила
+The mockups are in Ukrainian because they show the text users see.
 
-- **Кольори, розміри й шрифти** беремо зі змінних на початку `design.css`.
-- **Синій** лише для дій, посилань та активного. **Червоний** для помилок, видалення й оцінки. **Зелений** означає, що готово, **жовтий**, що очікує.
-- **Одна головна кнопка** (`.btn.primary`) на екран чи діалог.
-- **Podkova** для `h1`, `h2`, логотипа, назв курсів на обкладинках, оцінки й таймера. Усе інше Golos Text.
-- **Тінь** лише в того, що лежить зверху: діалог, меню.
-- **Оцінка в червоному колі** єдина прикраса. Інших не додаємо.
-- **Іконки** з Material Icons, не емодзі.
-- **На телефоні** рядки таблиці стають картками, діалог відкривається знизу.
-- **Кожен список** має стани з `states.html`.
+## Rules
 
-## Де що
+- **Colours, sizes and fonts** come from the variables at the top of `design.css`.
+- **Blue** only for actions, links and the active item. **Red** for errors, deletion and the grade. **Green** means done, **yellow** means waiting.
+- **One primary button** (`.btn.primary`) per screen or dialog.
+- **Podkova** for `h1`, `h2`, the logo, course names on covers, the grade and the timer. Everything else is Golos Text.
+- **Shadow** only on what lies on top: a dialog, a menu.
+- **The grade in a red circle** is the only decoration. We add no others.
+- **Icons** from Lucide, one per meaning, never emoji or text symbols. The mockups load it as a font, the app uses SVG components.
+- **On a phone** table rows become cards and a dialog opens from the bottom.
+- **Every list** has the states from `states.html`.
 
-| Файли | Сторінки |
+## What is where
+
+| Files | Pages |
 |---|---|
-| `login`, `register` | Вхід і реєстрація |
-| `profile-teacher`, `profile-student` | Кабінет, список сповіщень |
-| `courses`, `users` | Списки з пошуком |
-| `course-*`, `gradebook`, `grades-student` | Курс, учасники, оцінки |
-| `task-*`, `submission*` | Завдання, здача, перевірка |
-| `quiz-*` | Тест: початок, проходження, результат |
-| `dialog-*` | Діалоги створення |
-| `states` | Завантаження, порожньо, помилка |
+| `login`, `register` | Sign-in and registration |
+| `profile-teacher`, `profile-student` | Profile, notification list |
+| `courses`, `users` | Lists with search |
+| `course-*`, `gradebook`, `grades-student` | Course, members, grades |
+| `task-*`, `submission*` | Task, submitting, grading |
+| `quiz-*` | Quiz: start, attempt, result |
+| `dialog-*` | Creation dialogs |
+| `states` | Loading, empty, error |
 
-Макети показують вигляд, а не код для копіювання: у застосунку розмітка на Tailwind, складні елементи з Angular Material.
+The mockups show the look, not code to copy: the app's markup uses Tailwind, complex elements come from Angular Material.

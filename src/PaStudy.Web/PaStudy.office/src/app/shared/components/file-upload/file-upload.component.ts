@@ -1,10 +1,15 @@
 import { Component, EventEmitter, Output } from '@angular/core';
+import {
+  LucideCloudUpload,
+  LucideFileText,
+  LucideX,
+} from '@lucide/angular';
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-file-upload',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, LucideCloudUpload, LucideFileText, LucideX],
   templateUrl: './file-upload.component.html',
   styleUrls: ['./file-upload.component.scss'],
 })
@@ -15,13 +20,12 @@ export class FileUploadComponent {
   errorMessage: string | null = null;
   isDragOver = false;
 
-  // Дозволені формати: PDF та Word (.doc, .docx)
   readonly allowedTypes = [
     'application/pdf',
     'application/msword',
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   ];
-  readonly maxFileSize = 10 * 1024 * 1024; // 10 MB
+  readonly maxFileSize = 10 * 1024 * 1024;
 
   onFileChange(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -30,7 +34,6 @@ export class FileUploadComponent {
     }
   }
 
-  // Логіка Drag & Drop
   onDragOver(event: DragEvent): void {
     event.preventDefault();
     event.stopPropagation();
@@ -56,14 +59,12 @@ export class FileUploadComponent {
   private validateAndSelectFile(file: File): void {
     this.errorMessage = null;
 
-    // 1. Валідація типу файлу
     if (!this.allowedTypes.includes(file.type)) {
       this.errorMessage =
         'Дозволено завантажувати лише файли формату PDF або Word (.doc, .docx)';
       return;
     }
 
-    // 2. Валідація розміру
     if (file.size > this.maxFileSize) {
       this.errorMessage = 'Розмір файлу не повинен перевищувати 10 МБ';
       return;
@@ -74,13 +75,8 @@ export class FileUploadComponent {
   }
 
   removeFile(event: Event): void {
-    event.stopPropagation(); // щоб не спрацьовував клік по контейнеру
+    event.stopPropagation();
     this.selectedFile = null;
     this.errorMessage = null;
-  }
-
-  getFileIcon(): string {
-    if (!this.selectedFile) return '';
-    return this.selectedFile.type === 'application/pdf' ? '📄 PDF' : '📝 WORD';
   }
 }

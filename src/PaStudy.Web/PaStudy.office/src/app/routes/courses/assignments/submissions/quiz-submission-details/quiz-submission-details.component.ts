@@ -1,4 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { LucideCheck, LucideX } from '@lucide/angular';
 import { ActivatedRoute } from '@angular/router';
 import { AssignmentService } from '../../assignment.service';
 import { finalize, take, tap } from 'rxjs';
@@ -13,7 +14,7 @@ import { QuestionType } from '../../../../../shared/components/table/models/tabl
 @Component({
   selector: 'app-quiz-submission-details',
   standalone: true,
-  imports: [NgClass],
+  imports: [NgClass, LucideCheck, LucideX],
   templateUrl: './quiz-submission-details.component.html',
   styleUrl: './quiz-submission-details.component.scss',
 })
@@ -80,8 +81,6 @@ export class QuizSubmissionDetailsComponent implements OnInit {
     return rightItem?.text ?? null;
   }
 
-  // Правильна права частина для лівого елемента
-  // leftItem.id === правильний rightItem.id (бо пари мають однаковий id)
   public isMatchCorrect(
     question: StudentQuestionDto,
     leftItemId: number,
@@ -103,7 +102,6 @@ export class QuizSubmissionDetailsComponent implements OnInit {
     );
   }
 
-  // Повертає текст відкритої відповіді
   public getTextResponse(questionId: number): string | null {
     const savedAnswers = this.quizInfo()?.savedAnswers ?? [];
     const answer = savedAnswers.find((a) => a.questionId === questionId);

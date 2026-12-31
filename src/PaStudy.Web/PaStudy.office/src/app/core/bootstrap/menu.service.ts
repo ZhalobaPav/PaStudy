@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, share } from 'rxjs';
 
 export interface MenuTag {
-  color: string; // background color
+  color: string;
   value: string;
 }
 
@@ -36,35 +36,29 @@ export interface Menu {
 export class MenuService {
   private readonly menu$ = new BehaviorSubject<Menu[]>([]);
 
-  /** Get all the menu data. */
   getAll() {
     return this.menu$.asObservable();
   }
 
-  /** Observe the change of menu data. */
   change() {
     return this.menu$.pipe(share());
   }
 
-  /** Initialize the menu data. */
   setMenu(menu: Menu[]): Observable<Menu[]> {
     this.menu$.next(menu);
     return this.menu$.asObservable();
   }
 
-  /** Add one item to the menu data. */
   addMenuItem(item: Menu): void {
     const currentMenu = this.menu$.getValue();
     currentMenu.push(item);
     this.menu$.next(currentMenu);
   }
 
-  /** Reset the menu data. */
   reset() {
     this.menu$.next([]);
   }
 
-  /** Delete empty values and rebuild route. */
   buildRoute(routeArr: string[]) {
     let route = '';
     routeArr.forEach((item) => {
@@ -78,7 +72,6 @@ export class MenuService {
   getLevel(routeArr: string[]) {
     let tmpArray: any[] = [];
     this.menu$.value.forEach((item) => {
-      // Breadth-first traverse
       let unhandledLayer: Array<{
         item: any;
         parentNamePathList: string[];
@@ -117,7 +110,6 @@ export class MenuService {
     return tmpArray;
   }
 
-  /** Check if the menu item is a leaf node. */
   private isLeafitem(item: MenuChildrenItem): boolean {
     const noRoute = !item.route || !item.route.trim();
     const noChildren = !item.children || item.children.length === 0;

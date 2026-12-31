@@ -4,11 +4,11 @@
 }
 
 .drop-zone {
-  border: 2px dashed #cbd5e0;
+  border: 2px dashed var(--line);
   border-radius: 12px;
   padding: 2rem;
   text-align: center;
-  background-color: #f7fafc;
+  background-color: var(--tint);
   cursor: pointer;
   transition: all 0.2s ease-in-out;
   display: flex;
@@ -17,22 +17,21 @@
   min-height: 140px;
 
   &:hover {
-    border-color: #3182ce;
-    background-color: #ebf8ff;
+    border-color: var(--primary);
+    background-color: var(--primary-tint);
   }
 
   &.drag-over {
-    border-color: #3182ce;
-    background-color: #ebf8ff;
+    border-color: var(--primary);
+    background-color: var(--primary-tint);
     transform: scale(1.01);
   }
 
   &.has-file {
     border-style: solid;
-    border-color: #e2e8f0;
-    background-color: #ffffff;
+    border-color: var(--line);
+    background-color: var(--paper);
     cursor: default;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
   }
 }
 
@@ -45,24 +44,24 @@
   .upload-icon {
     width: 48px;
     height: 48px;
-    color: #a0aec0;
+    color: var(--muted);
     margin-bottom: 0.25rem;
   }
 
   .main-text {
     font-size: 1rem;
-    color: #4a5568;
+    color: var(--muted);
     margin: 0;
 
     span {
-      color: #3182ce;
+      color: var(--primary);
       font-weight: 600;
     }
   }
 
   .sub-text {
     font-size: 0.85rem;
-    color: #718096;
+    color: var(--muted);
     margin: 0;
   }
 }
@@ -75,17 +74,20 @@
   padding: 0.5rem;
 
   .file-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     padding: 0.5rem 1rem;
-    background-color: #e2e8f0;
-    color: #4a5568;
+    background-color: var(--line);
+    color: var(--muted);
     border-radius: 8px;
     font-weight: 700;
     font-size: 0.85rem;
     white-space: nowrap;
 
     &.pdf-badge {
-      background-color: #fed7d7;
-      color: #c53030;
+      background-color: var(--bad-tint);
+      color: var(--bad);
     }
   }
 
@@ -94,29 +96,27 @@
     flex-direction: column;
     text-align: left;
     flex-grow: 1;
-    min-width: 0; // Дозволяє тексту коректно обрізатися, якщо назва файлу гігантська
+    min-width: 0;
 
     .file-name {
       font-size: 1rem;
       font-weight: 500;
-      color: #2d3748;
+      color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis; // Наша улюблена трикрапка для довгих назв
+      text-overflow: ellipsis;
     }
 
     .file-size {
       font-size: 0.85rem;
-      color: #718096;
+      color: var(--muted);
     }
   }
 
   .btn-remove {
-    background: #edf2f7;
+    background: var(--tint);
     border: none;
-    color: #718096;
-    font-size: 1.5rem;
-    line-height: 1;
+    color: var(--muted);
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -127,14 +127,14 @@
     transition: all 0.2s;
 
     &:hover {
-      background-color: #fee2e2;
-      color: #ef4444;
+      background-color: var(--bad-tint);
+      color: var(--bad);
     }
   }
 }
 
 .error-message {
-  color: #e53e3e;
+  color: var(--bad);
   font-size: 0.875rem;
   margin-top: 0.5rem;
   padding-left: 0.5rem;

@@ -4,7 +4,6 @@ import { Attachment } from '../models/attachment';
 export interface StudentAnswerOption {
   id: number;
   text: string;
-  /** Only teachers receive it. */
   isCorrect?: boolean | null;
 }
 
@@ -15,7 +14,6 @@ export interface StudentChoiceInfo {
 export interface StudentMatchingInfo {
   leftSide: MatchingItemDto[];
   rightSide: MatchingItemDto[];
-  /** Left id -> right id. Only teachers receive it. */
   correctMatches?: Record<number, number> | null;
 }
 

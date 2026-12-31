@@ -10,13 +10,10 @@ builder.Services.AddAuthentication(options =>
 })
 .AddJwtBearer(options =>
 {
-    // Твої стандартні налаштування валідації токена (Key, Issuer тощо)...
-
     options.Events = new JwtBearerEvents
     {
         OnMessageReceived = context =>
         {
-            // Перехоплюємо токен з query-параметра, якщо запит йде до нашого SignalR хабу
             var accessToken = context.Request.Query["access_token"];
             var path = context.HttpContext.Request.Path;
 

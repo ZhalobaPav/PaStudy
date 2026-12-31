@@ -1,4 +1,5 @@
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { LucideX } from '@lucide/angular';
 import { BaseModalComponent } from '../base-modal';
 import {
   FormArray,
@@ -12,7 +13,6 @@ import { AssignmentService } from '../../../../routes/courses/assignments/assign
 import { AssignmentType } from '../../../enums/assignment-type';
 import { finalize, of, switchMap, take, tap } from 'rxjs';
 import { TextEditorComponent } from '../../text-editor/text-editor.component';
-import { ScrollViewComponent } from '../../scroll-view/scroll-view.component';
 import {
   PendingImage,
   UploadAttachment,
@@ -45,8 +45,8 @@ interface AttachmentFormGroup {
   imports: [
     ReactiveFormsModule,
     TextEditorComponent,
-    ScrollViewComponent,
     QuizQuestionComponent,
+    LucideX,
   ],
   templateUrl: './create-assignment-modal.component.html',
   styleUrl: './create-assignment-modal.component.scss',
@@ -72,7 +72,7 @@ export class CreateAssignmentModalComponent
   initForm() {
     this.assignmentForm = this.fb.nonNullable.group<AssignmentForm>({
       title: this.fb.nonNullable.control('', [Validators.required]),
-      description: this.fb.control('', [Validators.required]),
+      description: this.fb.control(''),
       dueDate: this.fb.control(null),
       maxPoints: this.fb.nonNullable.control(1),
       attachments: this.fb.array<FormGroup<AttachmentFormGroup>>([]),

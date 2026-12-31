@@ -60,9 +60,9 @@ export class TextEditorComponent implements ControlValueAccessor {
     if (this.minimalMode()) {
       return {
         toolbar: [
-          ['bold', 'italic', 'underline', 'strike'], // форматування тексту
-          [{ list: 'ordered' }, { list: 'bullet' }], // списки
-          ['clean'], // очистити стилі
+          ['bold', 'italic', 'underline', 'strike'],
+          [{ list: 'ordered' }, { list: 'bullet' }],
+          ['clean'],
         ],
       };
     }
@@ -105,16 +105,13 @@ export class TextEditorComponent implements ControlValueAccessor {
       const file = input.files?.[0];
       if (!file) return;
 
-      // Створюємо тимчасовий URL для відображення в редакторі
       const blobUrl = URL.createObjectURL(file);
 
       const range = this.quillInstance.getSelection(true);
 
-      // Вставляємо саме картинку (Quill створить <img src="blob:...">)
       this.quillInstance.insertEmbed(range.index, 'image', blobUrl, 'user');
       this.quillInstance.setSelection(range.index + 1);
 
-      // Повідомляємо батька, що у нас новий файл і його ключ - це blobUrl
       this.imageUploaded.emit({
         file: file,
         tempUrl: blobUrl,

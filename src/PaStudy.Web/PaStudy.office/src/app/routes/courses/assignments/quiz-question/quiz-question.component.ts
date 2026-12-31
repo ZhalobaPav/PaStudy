@@ -1,5 +1,10 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import {
+  LucideArrowLeftRight,
+  LucidePlus,
+  LucideX,
+} from '@lucide/angular';
+import {
   FormArray,
   FormBuilder,
   FormGroup,
@@ -7,12 +12,17 @@ import {
 } from '@angular/forms';
 import { PaInputComponent } from '../../../../shared/components/pa-input/pa-input.component';
 import { QuestionType } from '../../../../shared/components/table/models/table.models';
-import { ScrollViewComponent } from '../../../../shared/components/scroll-view/scroll-view.component';
 
 @Component({
   selector: 'app-quiz-question',
   standalone: true,
-  imports: [ReactiveFormsModule, PaInputComponent, ScrollViewComponent],
+  imports: [
+    ReactiveFormsModule,
+    PaInputComponent,
+    LucideArrowLeftRight,
+    LucidePlus,
+    LucideX,
+  ],
   templateUrl: './quiz-question.component.html',
   styleUrl: './quiz-question.component.scss',
 })

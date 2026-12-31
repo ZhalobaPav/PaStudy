@@ -16,6 +16,7 @@ import { AuthModule } from './routes/auth/auth.module';
 import { tokenInterceptor } from './core/interceptors/token.intereceptor';
 import { ToastrModule } from 'ngx-toastr';
 import { NgxSpinnerModule } from 'ngx-spinner';
+import { provideLucideConfig } from '@lucide/angular';
 import { LoaderService } from './shared/services/loader.service';
 
 @NgModule({
@@ -41,6 +42,7 @@ import { LoaderService } from './shared/services/loader.service';
       NgxSpinnerModule.forRoot({ type: 'ball-scale-multiple' }),
     ),
     LoaderService,
+    provideLucideConfig({ size: 20 }),
   ],
 })
 export class AppModule {}
