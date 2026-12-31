@@ -42,9 +42,8 @@ public class NotificationConfiguration : IEntityTypeConfiguration<Notification>
             .OnDelete(DeleteBehavior.Cascade)
             .IsRequired(false);
 
-        builder.HasIndex(n => new { n.RecipientUserId, n.IsRead })
-            .HasDatabaseName("IX_Notification_Recipient_IsRead")
-            .HasFilter("[RecipientUserId] IS NOT NULL");
+        builder.HasIndex(n => new { n.RecipientUserId, n.Id })
+            .HasDatabaseName("IX_Notification_Recipient_Id");
 
         builder.HasIndex(n => n.CourseId)
             .HasDatabaseName("IX_Notification_CourseId")

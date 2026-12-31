@@ -13,13 +13,21 @@ public class Notification : EndpointGroupBase
 {
     public override void Map(WebApplication app)
     {
-        app.MapGroup(this).RequireAuthorization().MapGet(GetNotifciationsAsync);
+        app.MapGroup(this).RequireAuthorization()
+            .MapGet(GetNotifciationsAsync)
+            .MapPut(MarkNotificationAsReadAsync, "{id}/read");
 
     }
 
-    public async Task<IResult> GetNotifciationsAsync(CancellationToken ct, INotificationRepository repository)
+    public async Task<IResult> GetNotifciationsAsync(INotificationRepository repository, ClaimsPrincipal user, CancellationToken ct)
     {
-        return Results.Ok(await repository.GetNotifications(ct));
+        return Results.Ok(await repository.GetNotificationsAsync(user.GetUserId(), ct));
+    }
+
+    public async Task<IResult> MarkNotificationAsReadAsync(int id, INotificationRepository repository, ClaimsPrincipal user, CancellationToken ct)
+    {
+        await repository.MarkAsReadAsync(id, user.GetUserId(), ct);
+        return Results.NoContent();
     }
     // ARCH-DEVIATION AD-07: business logic belongs in a Core service.
     public async Task<IResult> SendCourseInviteAsync(

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Immutable;
+using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using PaStudy.Core.Entities.Notification;
 using PaStudy.Core.Helpers.DTOs.Notification;
@@ -17,9 +18,15 @@ public class NotificationRepository : INotificationRepository
     {
         _context = context;
     }
-    public async Task<ImmutableArray<NotificationDto>> GetNotifications(CancellationToken ct)
+    public async Task<ImmutableArray<NotificationDto>> GetNotificationsAsync(string userId, CancellationToken ct)
     {
-        return await _context.Set<Notification>().Where(n => n.RecipientUserId == null).OrderByDescending(n => n.Id).Take(BaseConsts.TakeNotificationNumber)
+        // Two short lists, because one condition with OR cannot use the index.
+        var personal = Latest(n => n.RecipientUserId == userId);
+        var general = Latest(n => n.RecipientUserId == null);
+
+        return await personal.Concat(general)
+            .OrderByDescending(n => n.Id)
+            .Take(BaseConsts.TakeNotificationNumber)
             .Select(n => new NotificationDto
             {
                 Id = n.Id,
@@ -32,6 +39,22 @@ public class NotificationRepository : INotificationRepository
                 CourseId = n.CourseId,
                 IsRead = n.IsRead
             }).ToImmutableArrayAsync(ct);
+    }
+
+    private IQueryable<Notification> Latest(Expression<Func<Notification, bool>> condition)
+    {
+        return _context.Set<Notification>()
+            .AsNoTracking()
+            .Where(condition)
+            .OrderByDescending(n => n.Id)
+            .Take(BaseConsts.TakeNotificationNumber);
+    }
+
+    public async Task MarkAsReadAsync(int notificationId, string userId, CancellationToken ct)
+    {
+        await _context.Set<Notification>()
+            .Where(n => n.Id == notificationId && n.RecipientUserId == userId)
+            .ExecuteUpdateAsync(update => update.SetProperty(n => n.IsRead, true), ct);
     }
     public async Task<Notification> AddNotificationAsync(CreateNotificationDto dto)
     {

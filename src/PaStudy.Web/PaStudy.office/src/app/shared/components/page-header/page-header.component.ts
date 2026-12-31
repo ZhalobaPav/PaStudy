@@ -65,6 +65,16 @@ export class PageHeaderComponent implements OnInit {
   public readNotif(notif: Notification) {
     this.isDropdownOpen.set(false);
 
+    if (notif.recipientUserId && !notif.isRead) {
+      this.notificationsService
+        .markAsRead(notif.id)
+        .pipe(take(1))
+        .subscribe(() =>
+          this.notifications.update((list) =>
+            list.map((n) => (n.id === notif.id ? { ...n, isRead: true } : n)),
+          ),
+        );
+    }
     if (notif.clickActionUrl) {
       this.router.navigateByUrl(notif.clickActionUrl);
     }

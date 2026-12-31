@@ -24,7 +24,11 @@ export class CourseStudentsComponent {
 
   public isTeacher = computed(() => this.authService.isTeacher());
   public tableConfig = getUserTableConfig(this.isTeacher());
-  public fetchUsers({ searchTerm }: FetchOptions<UserFilter>) {
+  public fetchUsers({
+    searchTerm,
+    pageNumber,
+    pageSize,
+  }: FetchOptions<UserFilter>) {
     const courseId = this.route.snapshot.paramMap.get('id');
     if (!courseId) {
       throw new Error('No course id');
@@ -36,6 +40,8 @@ export class CourseStudentsComponent {
     };
     const options: FetchOptions<UserFilter> = {
       ...filters,
+      pageNumber,
+      pageSize,
       filters: undefined,
     };
     this.userService

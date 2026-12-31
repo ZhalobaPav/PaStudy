@@ -1,5 +1,4 @@
 ﻿using System.Collections.Immutable;
-using PaStudy.Core.Helpers.DTOs.Assignment;
 
 namespace PaStudy.Core.Helpers.DTOs.Section;
 
@@ -10,5 +9,5 @@ public class SectionDto
     public string Description { get; set; } = string.Empty;
     public int Order { get; set; }
     public int CourseId { get; set; }
-    public ImmutableArray<AssignmentDto> Assignments { get; set; } = ImmutableArray<AssignmentDto>.Empty;
+    public ImmutableArray<SectionAssignmentDto> Assignments { get; set; } = ImmutableArray<SectionAssignmentDto>.Empty;
 }

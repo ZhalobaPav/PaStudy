@@ -1,11 +1,11 @@
 export interface Notification {
-  id: string;
+  id: number;
   title: string;
   message: string;
   type: NotificationType;
   clickActionUrl?: string | null;
-  recipientUserId: string;
-  courseId?: string | null;
+  recipientUserId?: string | null;
+  courseId?: number | null;
   isRead: boolean;
 }
 

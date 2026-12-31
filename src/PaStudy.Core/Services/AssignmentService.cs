@@ -73,8 +73,9 @@ public class AssignmentService : IAssignmentService
             return BaseResponse<Section>.Failure("Teacher has no access to this course");
 
         var section = dto.ToSectionEntity();
-        var result = await _assignmentRepository.CreateSectionAsync(section);
-        return BaseResponse<Section>.Success(result);
+        await _assignmentRepository.CreateSectionsAsync(dto.CourseId, [section]);
+
+        return BaseResponse<Section>.Success(section);
     }
     public async Task<BaseResponse<List<Section>>> BulkCreateSectionsAsync(BulkCreateSectionDto dto, string userId)
     {
@@ -89,21 +90,11 @@ public class AssignmentService : IAssignmentService
         if (dto.Sections == null || !dto.Sections.Any())
             return BaseResponse<List<Section>>.Failure("Sections list cannot be empty");
 
-        var createdSections = new List<Section>();
+        var sections = dto.Sections
+            .Select(item => new Section { Title = item.Title, Description = item.Description })
+            .ToList();
+        await _assignmentRepository.CreateSectionsAsync(dto.CourseId, sections);
 
-        foreach (var item in dto.Sections)
-        {
-            var section = new Section
-            {
-                Title = item.Title,
-                Description = item.Description,
-                CourseId = dto.CourseId
-            };
-
-            var result = await _assignmentRepository.CreateSectionAsync(section);
-            createdSections.Add(result);
-        }
-
-        return BaseResponse<List<Section>>.Success(createdSections);
+        return BaseResponse<List<Section>>.Success(sections);
     }
 }

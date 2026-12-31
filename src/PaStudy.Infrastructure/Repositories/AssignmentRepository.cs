@@ -42,17 +42,20 @@ public class AssignmentRepository : IAssignmentRepository
         await _dbContext.SaveChangesAsync(ct);
         return assignment;
     }
-    public async Task<Section> CreateSectionAsync(Section section, CancellationToken ct = default)
+    public async Task CreateSectionsAsync(int courseId, IReadOnlyList<Section> sections, CancellationToken ct = default)
     {
-        var sections = _dbContext.Set<Section>();
-        int nextOrder = await sections
-            .Where(s => s.CourseId == section.CourseId)
-            .Select(s => (int?)s.Order)
-            .MaxAsync(ct) ?? 0;
-        section.Order = nextOrder + 1;
-        await sections.AddAsync(section, ct);
+        var lastOrder = await _dbContext.Set<Section>()
+            .Where(s => s.CourseId == courseId)
+            .MaxAsync(s => (int?)s.Order, ct) ?? 0;
+
+        foreach (var section in sections)
+        {
+            section.CourseId = courseId;
+            section.Order = ++lastOrder;
+        }
+
+        _dbContext.Set<Section>().AddRange(sections);
         await _dbContext.SaveChangesAsync(ct);
-        return section;
     }
     public async Task<int?> GetCourseIdAsync(int assignmentId, CancellationToken ct = default)
     {
@@ -93,57 +96,25 @@ public class AssignmentRepository : IAssignmentRepository
         var sectionsData = await accessQuery
             .SelectMany(c => c.Sections)
             .OrderBy(s => s.Order)
-            .Select(s => new SectionDto
+            .Select(s => new
             {
-                Id = s.Id,
-                Title = s.Title,
-                Description = s.Description,
-                Order = s.Order,
-                CourseId = s.CourseId,
-                Assignments = s.Assignments.Select(a => new AssignmentDto
+                s.Id,
+                s.Title,
+                s.Description,
+                s.Order,
+                s.CourseId,
+                Assignments = s.Assignments.Select(a => new
                 {
-                    Id = a.Id,
-                    Title = a.Title,
-                    Description = a.Description ?? string.Empty,
-                    DueDate = a.DueDate ?? DateTime.MinValue,
-                    StartDate = a.StartDate,
-                    MaxPoints = a.MaxPoints,
-                    AssignmentType = a.AssignmentType,
-                    Attachments = a.Attachments.Select(att => new AttachmentDto
-                    {
-                        FileName = att.FileName,
-                        FileUrl = att.FileUrl,
-                        ContentType = att.ContentType,
-                        ImageInfo = (att.ContentType == "image/jpeg" || att.ContentType == "image/png" || att.ContentType == "image/gif")
-                        ? new ImageAttachmentInfo(
-                            ((ImageAttachment)att).Width,
-                            ((ImageAttachment)att).Height
-                        )
-                        : null
-                    }).ToImmutableArray(),
-                    QuizInfo = a.AssignmentType == AssignmentType.Quiz
-                        ? new QuizInfoBrief(
-                           ((QuizAssignment)a).ShuffleQuestions,
-                           ((QuizAssignment)a).TimeLimitMinutes,
-                           ((QuizAssignment)a).Questions.Count
-                        )
-                    : null,
-                    Status = a.Submissions
-                        .Where(s => s.Student.UserId == userId)
-                        .Select(sub => (SubmissionStatus?)sub.Status)
-                        .FirstOrDefault() == null
-                            ? AssignmentStatus.NotStarted
-                            : a.Submissions
-                                .Where(s => s.Student.UserId == userId)
-                                .Select(sub => sub.Status)
-                                .FirstOrDefault() == SubmissionStatus.Draft ||
-                              a.Submissions
-                                .Where(s => s.Student.UserId == userId)
-                                .Select(sub => sub.Status)
-                                .FirstOrDefault() == SubmissionStatus.Rejected
-                                    ? AssignmentStatus.NotStarted
-                                    : AssignmentStatus.Submited
-                }).ToImmutableArray()
+                    a.Id,
+                    a.Title,
+                    a.AssignmentType,
+                    SubmissionStatus = a.Submissions
+                        .Where(submission => submission.Student.UserId == userId)
+                        .Select(submission => (SubmissionStatus?)submission.Status)
+                        .FirstOrDefault(),
+                    IsQuizCompleted = _dbContext.Set<QuizAttempt>()
+                        .Any(attempt => attempt.QuizId == a.Id && attempt.UserId == userId && attempt.Status == QuizAttemptStatus.Completed)
+                }).ToList()
             })
             .ToListAsync(cancellationToken);
 
@@ -156,8 +127,33 @@ public class AssignmentRepository : IAssignmentRepository
             }
         }
 
-        return sectionsData.ToImmutableArray();
+        return sectionsData
+            .Select(s => new SectionDto
+            {
+                Id = s.Id,
+                Title = s.Title,
+                Description = s.Description,
+                Order = s.Order,
+                CourseId = s.CourseId,
+                Assignments = s.Assignments
+                    .Select(a => new SectionAssignmentDto
+                    {
+                        Id = a.Id,
+                        Title = a.Title,
+                        AssignmentType = a.AssignmentType,
+                        Status = a.IsQuizCompleted ? AssignmentStatus.Graded : ToAssignmentStatus(a.SubmissionStatus)
+                    })
+                    .ToImmutableArray()
+            })
+            .ToImmutableArray();
     }
+
+    private static AssignmentStatus ToAssignmentStatus(SubmissionStatus? status) => status switch
+    {
+        null or SubmissionStatus.Draft or SubmissionStatus.Rejected => AssignmentStatus.NotStarted,
+        SubmissionStatus.Graded => AssignmentStatus.Graded,
+        _ => AssignmentStatus.Submited
+    };
     public async Task<ImmutableArray<AssignmentDto>> GetAssignmentsAsync(int courseId, CancellationToken cancellationToken)
     {
         return await _dbContext.Set<Assignment>().Where(a => a.Section.CourseId == courseId).Select(a => a.ToAssignmentDto())

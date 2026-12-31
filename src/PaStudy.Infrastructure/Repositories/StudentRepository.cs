@@ -69,21 +69,33 @@ public class StudentRepository : IStudentRepository
         }
         return student;
     }
-    public async Task<ImmutableArray<StudentDto>> GetStudents(CancellationToken cancellationToken, UserFilter userFilter)
+    private IQueryable<Student> FilterStudents(UserFilter userFilter)
     {
-        var query = _context.Set<Student>().AsQueryable();
+        var query = _context.Set<Student>().AsNoTracking();
         if (userFilter.CourseId.HasValue)
         {
-            int courseId = userFilter.CourseId.Value;
-            query = query.Where(s => s.Enrollments.Any(sc => sc.CourseId == courseId));
+            query = query.Where(s => s.Enrollments.Any(e => e.CourseId == userFilter.CourseId.Value));
         }
-        if (!string.IsNullOrWhiteSpace(userFilter.SearchTerm))
+        foreach (var word in userFilter.SearchWords())
         {
-            var term = userFilter.SearchTerm.ToLower();
-            query = query.Where(s => s.FirstName.ToLower().Contains(term) ||
-                                     s.LastName.ToLower().Contains(term));
+            query = query.Where(s => s.FirstName.Contains(word) || s.LastName.Contains(word) || s.MiddleName.Contains(word));
         }
-        var students = await query
+        return query;
+    }
+
+    public async Task<int> CountStudentsAsync(UserFilter userFilter, CancellationToken ct)
+    {
+        return await FilterStudents(userFilter).CountAsync(ct);
+    }
+
+    public async Task<ImmutableArray<StudentDto>> GetStudentsAsync(UserFilter userFilter, int skip, int take, CancellationToken cancellationToken)
+    {
+        var students = await FilterStudents(userFilter)
+            .OrderBy(s => s.LastName)
+            .ThenBy(s => s.FirstName)
+            .ThenBy(s => s.Id)
+            .Skip(skip)
+            .Take(take)
             .Join(_userManager.Users,
                 student => student.UserId,
                 user => user.Id,

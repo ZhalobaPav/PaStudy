@@ -17,7 +17,7 @@ namespace PaStudy.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.11")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -391,13 +391,22 @@ namespace PaStudy.Infrastructure.Migrations
 
                     b.Property<string>("UserId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("QuizId");
 
                     b.HasIndex("StudentId");
+
+                    b.HasIndex(new[] { "UserId", "QuizId" }, "IX_QuizAttempt_InProgress")
+                        .IsUnique()
+                        .HasFilter("[Status] = 'InProgress'");
+
+                    b.HasIndex(new[] { "UserId", "QuizId" }, "IX_QuizAttempt_UserId_QuizId");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "UserId", "QuizId" }, "IX_QuizAttempt_UserId_QuizId"), new[] { "Status", "TotalScore", "SubmittedAt" });
 
                     b.ToTable("QuizAttempt");
                 });
@@ -440,7 +449,8 @@ namespace PaStudy.Infrastructure.Migrations
 
                     b.HasIndex("QuestionId");
 
-                    b.HasIndex("QuizAttemptId");
+                    b.HasIndex("QuizAttemptId", "QuestionId")
+                        .IsUnique();
 
                     b.ToTable("QuizAttemptAnswer");
                 });
@@ -848,9 +858,8 @@ namespace PaStudy.Infrastructure.Migrations
                         .HasDatabaseName("IX_Notification_CourseId")
                         .HasFilter("[CourseId] IS NOT NULL");
 
-                    b.HasIndex("RecipientUserId", "IsRead")
-                        .HasDatabaseName("IX_Notification_Recipient_IsRead")
-                        .HasFilter("[RecipientUserId] IS NOT NULL");
+                    b.HasIndex("RecipientUserId", "Id")
+                        .HasDatabaseName("IX_Notification_Recipient_Id");
 
                     b.ToTable("Notification");
                 });

@@ -10,4 +10,8 @@ export class MessagingService {
   getNotifications(): Observable<Notification[]> {
     return this.httpAuth.get<Notification[]>('notification');
   }
+
+  markAsRead(id: number): Observable<void> {
+    return this.httpAuth.put<void>(`notification/${id}/read`, {});
+  }
 }
