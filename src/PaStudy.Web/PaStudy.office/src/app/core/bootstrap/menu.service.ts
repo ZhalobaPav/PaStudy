@@ -86,17 +86,17 @@ export class MenuService {
         for (const elem of unhandledLayer) {
           const eachItem = elem.item;
           const currentNamePathList = structuredClone(
-            elem.parentNamePathList
+            elem.parentNamePathList,
           ).concat(eachItem.name);
-          const currentRealRouteArr = structuredClone(
-            elem.realRouteArr
-          ).concat(eachItem.route);
-          if(this.isRouteEqual(routeArr, currentRealRouteArr)) {
+          const currentRealRouteArr = structuredClone(elem.realRouteArr).concat(
+            eachItem.route,
+          );
+          if (this.isRouteEqual(routeArr, currentRealRouteArr)) {
             tmpArray = currentNamePathList;
             break;
           }
-          if(!this.isLeafitem(eachItem)) {
-            const wrappedChildren = eachItem.children?.map((child : any) => ({
+          if (!this.isLeafitem(eachItem)) {
+            const wrappedChildren = eachItem.children?.map((child: any) => ({
               item: child,
               parentNamePathList: currentNamePathList,
               realRouteArr: currentRealRouteArr,
@@ -117,8 +117,8 @@ export class MenuService {
   }
 
   private isRouteEqual(routeArr: string[], realRouteArr: string[]) {
-    const filteredRoute = routeArr.filter(r => r !== '');
-    const filteredRealRoute = realRouteArr.filter(r => r !== '');
-    return JSON.stringify(filteredRoute) === JSON.stringify(filteredRealRoute)
+    const filteredRoute = routeArr.filter((r) => r !== '');
+    const filteredRealRoute = realRouteArr.filter((r) => r !== '');
+    return JSON.stringify(filteredRoute) === JSON.stringify(filteredRealRoute);
   }
 }

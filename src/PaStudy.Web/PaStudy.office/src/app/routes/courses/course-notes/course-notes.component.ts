@@ -11,17 +11,12 @@ import { TableComponent } from '../../../shared/components/table/table.component
 import { SubmissionFilter } from '../assignments/models/submission';
 import { LoaderService } from '../../../shared/services/loader.service';
 import { CourseService } from '../course.service';
-import { CoursesFilter } from '../models/courses-filter';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { tap, finalize, take } from 'rxjs';
 import { TableModule } from '../../../shared/components/table/table.module';
 import { tableConfig } from './note-table.config';
 import { BaseFilter } from '../../../shared/models/base/base-filter-model';
-import {
-  ActivatedRoute,
-  RouterLink,
-  RouterStateSnapshot,
-} from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-course-notes',

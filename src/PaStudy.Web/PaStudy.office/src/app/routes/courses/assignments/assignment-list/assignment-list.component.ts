@@ -1,13 +1,11 @@
 import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { Assignment } from '../models/assignment-item';
-import { ActivatedRoute } from '@angular/router';
 import { ICourse } from '../../../../shared/models/course';
 import { AssignmentService } from '../assignment.service';
 import { take, tap } from 'rxjs';
 import { Section } from '../models/section';
 import { ModalService } from '../../../../shared/components/modals/modal.service';
 import { CreateSectionModalComponent } from '../../../../shared/components/modals/create-section-modal/create-section-modal.component';
-import { CreateQuizBuilderComponent } from '../../../../shared/components/modals/create-quiz-builder/create-quiz-builder.component';
 
 @Component({
   selector: 'app-assignment-list',

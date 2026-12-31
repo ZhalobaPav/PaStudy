@@ -1,9 +1,5 @@
 import { Component, EventEmitter, Output } from '@angular/core';
-import {
-  LucideCloudUpload,
-  LucideFileText,
-  LucideX,
-} from '@lucide/angular';
+import { LucideCloudUpload, LucideFileText, LucideX } from '@lucide/angular';
 import { CommonModule } from '@angular/common';
 
 @Component({

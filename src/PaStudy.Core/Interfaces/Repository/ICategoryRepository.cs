@@ -1,6 +1,6 @@
-﻿using PaStudy.Core.Entities;
+﻿using System.Collections.Immutable;
+using PaStudy.Core.Entities;
 using PaStudy.Core.Helpers.DTOs.Category;
-using System.Collections.Immutable;
 
 namespace PaStudy.Core.Interfaces.Repository;
 

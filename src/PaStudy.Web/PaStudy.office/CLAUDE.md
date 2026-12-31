@@ -7,6 +7,8 @@ npm ci
 npm start
 npm run build
 npm test -- --watch=false --browsers=ChromeHeadless
+npm run format
+npm run lint
 ```
 
 In development the API is expected at `https://localhost:5000/api`.
@@ -70,4 +72,5 @@ Files in `kebab-case` with the type in the name: `course-list.component.ts`, `co
 - The sign-in page opens both as `/login` and as `/auth/login`: `AuthModule` is also imported in `AppModule`.
 - The app starts through `AppModule`. `app.config.ts` is not used, add global providers to the module.
 - Empty stubs: `routes/groups/groups.component`, `routes/students`.
+- ESLint 8 and `angular-eslint` 17 are pinned: later ones need a newer Angular. `npm run lint` has a warning limit: lower it in `package.json` when you remove warnings, never raise it.
 - Budget and `quill-delta` build warnings are old.

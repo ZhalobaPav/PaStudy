@@ -1,5 +1,5 @@
 ﻿namespace PaStudy.Core.Entities.Assignments;
 
-public class ReadAssignment: Assignment
+public class ReadAssignment : Assignment
 {
 }

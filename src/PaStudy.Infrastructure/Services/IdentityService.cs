@@ -1,19 +1,17 @@
-﻿using Google.Apis.Auth;
-using Microsoft.AspNetCore.Authentication;
+﻿using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+using Google.Apis.Auth;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using PaStudy.Core.Entities;
-using PaStudy.Core.Helpers.DTOs;
 using PaStudy.Core.Helpers.DTOs.Identity;
 using PaStudy.Core.Helpers.DTOs.Teacher;
 using PaStudy.Core.Helpers.DTOs.Users;
 using PaStudy.Core.Interfaces.Repository;
 using PaStudy.Infrastructure.Data;
 using PaStudy.Infrastructure.Models;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Text;
 
 namespace PaStudy.Infrastructure.Services;
 
@@ -33,7 +31,7 @@ public class IdentityService
         RoleManager<IdentityRole> roleManager,
         IStudentRepository studentRepository,
         ITeacherRepository teacherRepository,
-        PaStudyDbContext dbContext, 
+        PaStudyDbContext dbContext,
         IConfiguration configuration,
         SignInManager<ApplicationUser> signInManager)
     {

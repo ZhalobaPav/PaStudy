@@ -17,7 +17,7 @@ export class AuthInterceptor implements HttpInterceptor {
 
   intercept<T>(
     req: HttpRequest<T>,
-    next: HttpHandler
+    next: HttpHandler,
   ): Observable<HttpEvent<T>> {
     if (req.url.includes('assets/')) {
       return next.handle(req);
@@ -34,7 +34,7 @@ export class AuthInterceptor implements HttpInterceptor {
           this.handleUnauthorizedError();
         }
         return throwError(() => error);
-      })
+      }),
     );
   }
 

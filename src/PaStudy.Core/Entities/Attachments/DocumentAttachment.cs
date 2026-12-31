@@ -1,5 +1,5 @@
 ﻿namespace PaStudy.Core.Entities.Attachments;
 
-public class DocumentAttachment: Attachment
+public class DocumentAttachment : Attachment
 {
 }

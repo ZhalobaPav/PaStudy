@@ -2,7 +2,7 @@
 
 namespace PaStudy.Core.Entities.Assignments;
 
-public class QuizAssignment: Assignment
+public class QuizAssignment : Assignment
 {
     public bool ShuffleQuestions { get; set; } = false;
 

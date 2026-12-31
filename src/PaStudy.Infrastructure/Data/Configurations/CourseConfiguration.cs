@@ -2,7 +2,8 @@
 using PaStudy.Core.Entities;
 
 namespace PaStudy.Infrastructure.Data.Configurations;
-public class CourseConfiguration: IEntityTypeConfiguration<Course>
+
+public class CourseConfiguration : IEntityTypeConfiguration<Course>
 {
     public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<Course> builder)
     {

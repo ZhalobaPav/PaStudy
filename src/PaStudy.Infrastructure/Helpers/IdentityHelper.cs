@@ -1,5 +1,4 @@
 ﻿using PaStudy.Core.Helpers.DTOs.Identity;
-using System.Security.Claims;
 using PaStudy.Core.Helpers.StaticData;
 namespace PaStudy.Infrastructure.Helpers;
 

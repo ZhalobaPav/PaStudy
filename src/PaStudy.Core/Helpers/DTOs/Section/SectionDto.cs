@@ -1,5 +1,5 @@
-﻿using PaStudy.Core.Helpers.DTOs.Assignment;
-using System.Collections.Immutable;
+﻿using System.Collections.Immutable;
+using PaStudy.Core.Helpers.DTOs.Assignment;
 
 namespace PaStudy.Core.Helpers.DTOs.Section;
 

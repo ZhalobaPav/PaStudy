@@ -2,12 +2,11 @@
 using CloudinaryDotNet.Actions;
 using Microsoft.Extensions.Options;
 using PaStudy.Core.Helpers.ConfigurationModels;
-using System.Security.Principal;
 
 namespace PaStudy.Core.Services;
 
 // ARCH-DEVIATION AD-01: Cloudinary is an external system; the implementation belongs in Infrastructure.
-public class CloudinaryService: IImageService
+public class CloudinaryService : IImageService
 {
     private readonly Cloudinary _cloudinary;
 

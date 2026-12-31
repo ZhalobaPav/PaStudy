@@ -14,7 +14,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddAntiforgery();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
-builder.Services.AddDbDependencies(builder.Configuration).AddInfrastructureIdentity(builder.Configuration); 
+builder.Services.AddDbDependencies(builder.Configuration).AddInfrastructureIdentity(builder.Configuration);
 builder.Services.BindCloudinaryConfiguration(builder.Configuration);
 
 builder.Services.AddDependencyInjection();

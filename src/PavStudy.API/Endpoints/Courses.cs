@@ -1,7 +1,8 @@
-﻿using PaStudy.Core.Helpers.DTOs.Category;
+﻿using System.Collections.Immutable;
+using System.Security.Claims;
+using PaStudy.Core.Helpers.DTOs.Category;
 using PaStudy.Core.Helpers.DTOs.Course;
 using PaStudy.Core.Helpers.DTOs.Course.Note;
-using PaStudy.Core.Helpers.DTOs.Enrollment;
 using PaStudy.Core.Helpers.FilterObjects;
 using PaStudy.Core.Helpers.FilterObjects.CourseFilters;
 using PaStudy.Core.Helpers.StaticData;
@@ -9,8 +10,6 @@ using PaStudy.Core.Interfaces.Repository;
 using PaStudy.Core.Interfaces.Service;
 using PaStudy.Infrastructure.Models;
 using PavStudy.API.Extensions;
-using System.Collections.Immutable;
-using System.Security.Claims;
 
 namespace PavStudy.API.Endpoints;
 

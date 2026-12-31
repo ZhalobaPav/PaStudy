@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, ViewChild } from '@angular/core';
+import { Component, Input, ViewChild } from '@angular/core';
 import { NgScrollbar, NgScrollbarModule } from 'ngx-scrollbar';
 
 @Component({
@@ -8,14 +8,12 @@ import { NgScrollbar, NgScrollbarModule } from 'ngx-scrollbar';
   templateUrl: './scroll-view.component.html',
   styleUrl: './scroll-view.component.scss',
 })
-export class ScrollViewComponent implements AfterViewInit {
+export class ScrollViewComponent {
   @ViewChild(NgScrollbar) scrollBarRef!: NgScrollbar;
   @Input() onScrollBottom: () => void = () => false;
   @Input() onScrollTop: () => void = () => false;
 
   public autoHeughtDisabled = false;
-
-  ngAfterViewInit(): void {}
 
   updateView(): void {
     this.scrollBarRef.update();

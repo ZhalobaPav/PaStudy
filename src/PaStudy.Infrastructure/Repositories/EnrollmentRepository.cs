@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using PaStudy.Core.Entities;
 using PaStudy.Core.Entities.ConnectionEntities;
 using PaStudy.Core.Helpers.DTOs.Enrollment;
 using PaStudy.Core.Helpers.Enums;
@@ -8,7 +7,7 @@ using PaStudy.Infrastructure.Data;
 
 namespace PaStudy.Infrastructure.Repositories;
 
-public class EnrollmentRepository: IEnrollmentRepository
+public class EnrollmentRepository : IEnrollmentRepository
 {
     private readonly PaStudyDbContext _dbContext;
 

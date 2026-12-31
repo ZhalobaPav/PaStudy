@@ -1,6 +1,6 @@
-﻿using PaStudy.Core.Entities;
+﻿using System.Linq.Expressions;
+using PaStudy.Core.Entities;
 using PaStudy.Core.Helpers.DTOs.Teacher;
-using System.Linq.Expressions;
 
 namespace PaStudy.Core.Helpers.Extensions.MapperHelpers;
 

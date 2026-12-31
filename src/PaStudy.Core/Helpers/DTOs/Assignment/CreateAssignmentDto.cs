@@ -1,7 +1,7 @@
-﻿using PaStudy.Core.Helpers.DTOs.Assignment.Quiz;
+﻿using System.Collections.Immutable;
+using PaStudy.Core.Helpers.DTOs.Assignment.Quiz;
 using PaStudy.Core.Helpers.DTOs.Attachment;
 using PaStudy.Core.Helpers.Enums;
-using System.Collections.Immutable;
 
 namespace PaStudy.Core.Helpers.DTOs.Assignment;
 
@@ -18,4 +18,4 @@ public class CreateAssignmentDto
     public QuizInfo? QuizInfo { get; set; }
 }
 
-public record QuizInfo (ICollection<CreateQuestionDto> Questions, bool ShuffleQuestions, int TimeLimitMinutes);
+public record QuizInfo(ICollection<CreateQuestionDto> Questions, bool ShuffleQuestions, int TimeLimitMinutes);

@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using System.Collections.Immutable;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PaStudy.Core.Entities;
 using PaStudy.Core.Entities.ConnectionEntities;
@@ -9,8 +11,6 @@ using PaStudy.Core.Interfaces.Repository;
 using PaStudy.Infrastructure.Data;
 using PaStudy.Infrastructure.Extensions;
 using PaStudy.Infrastructure.Models;
-using System.Collections.Immutable;
-using System.Security.Claims;
 
 namespace PaStudy.Infrastructure.Repositories;
 

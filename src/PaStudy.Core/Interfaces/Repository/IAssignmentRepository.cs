@@ -1,12 +1,11 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using System.Collections.Immutable;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Http;
 using PaStudy.Core.Entities;
 using PaStudy.Core.Entities.Assignments;
 using PaStudy.Core.Helpers.DTOs.Assignment;
-using PaStudy.Core.Helpers.DTOs.Assignment.Quiz;
 using PaStudy.Core.Helpers.DTOs.Attachment;
 using PaStudy.Core.Helpers.DTOs.Section;
-using System.Collections.Immutable;
-using System.Security.Claims;
 
 namespace PaStudy.Core.Interfaces.Repository;
 

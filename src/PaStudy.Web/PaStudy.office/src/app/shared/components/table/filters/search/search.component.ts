@@ -1,7 +1,7 @@
 import { Component, DestroyRef, Input, OnInit } from '@angular/core';
 import { TableFilterBase } from '../filter-base';
 import { ReactiveFormsModule, UntypedFormBuilder } from '@angular/forms';
-import { debounce, filter, first, map, of, take, tap, timer } from 'rxjs';
+import { debounce, filter, first, map, of, tap, timer } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ITableFilter } from '../filter.model';
 

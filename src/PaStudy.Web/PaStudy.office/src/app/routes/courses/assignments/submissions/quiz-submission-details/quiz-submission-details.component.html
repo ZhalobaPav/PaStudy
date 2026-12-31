@@ -45,11 +45,14 @@
                       }"
                     >
                       <input
+                        [id]="'option-' + option.id"
                         type="radio"
                         [checked]="isOptionSelected(question.id, option.id)"
                         disabled
                       />
-                      <label>{{ option.text }}</label>
+                      <label [for]="'option-' + option.id">{{
+                        option.text
+                      }}</label>
 
                       @if (
                         isOptionSelected(question.id, option.id) &&
@@ -63,7 +66,8 @@
                         !option.isCorrect
                       ) {
                         <span class="badge badge-danger"
-                          ><svg lucideX size="14"></svg>Ваша відповідь (невірно)</span
+                          ><svg lucideX size="14"></svg>Ваша відповідь
+                          (невірно)</span
                         >
                       } @else if (option.isCorrect) {
                         <span class="badge badge-info"
@@ -94,22 +98,29 @@
                       }"
                     >
                       <input
+                        [id]="'option-' + option.id"
                         type="checkbox"
                         [checked]="isOptionSelected(question.id, option.id)"
                         disabled
                       />
-                      <label>{{ option.text }}</label>
+                      <label [for]="'option-' + option.id">{{
+                        option.text
+                      }}</label>
 
                       @if (
                         isOptionSelected(question.id, option.id) &&
                         option.isCorrect
                       ) {
-                        <span class="badge badge-success"><svg lucideCheck size="14"></svg>Обрано</span>
+                        <span class="badge badge-success"
+                          ><svg lucideCheck size="14"></svg>Обрано</span
+                        >
                       } @else if (
                         isOptionSelected(question.id, option.id) &&
                         !option.isCorrect
                       ) {
-                        <span class="badge badge-danger"><svg lucideX size="14"></svg>Обрано невірно</span>
+                        <span class="badge badge-danger"
+                          ><svg lucideX size="14"></svg>Обрано невірно</span
+                        >
                       } @else if (option.isCorrect) {
                         <span class="badge badge-info">Мало бути обрано</span>
                       }
@@ -152,7 +163,9 @@
                           </td>
                           <td>
                             @if (isMatchCorrect(question, leftItem.id)) {
-                              <span class="text-success"><svg lucideCheck size="16"></svg>Вірно</span>
+                              <span class="text-success"
+                                ><svg lucideCheck size="16"></svg>Вірно</span
+                              >
                             } @else {
                               <span class="text-danger">
                                 <svg lucideX class="flex-none" size="16"></svg>

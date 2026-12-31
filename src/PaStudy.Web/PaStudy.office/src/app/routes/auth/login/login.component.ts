@@ -1,7 +1,7 @@
-import { AfterViewInit, Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../auth.service';
-import { catchError, finalize, of, take, tap, throwError } from 'rxjs';
+import { catchError, finalize, of, take, tap } from 'rxjs';
 import { LoginResponse } from '../shared/models/login.model';
 import { Router } from '@angular/router';
 import { StorageService } from '../../../shared/services/storage.service';
@@ -54,7 +54,7 @@ export class LoginComponent implements OnInit {
             StorageService.removeItem(TOKEN_KEY);
           }
         }),
-        catchError((err) => of(null)),
+        catchError(() => of(null)),
         take(1),
         finalize(() => {
           this.loaderService.idle();

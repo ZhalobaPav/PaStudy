@@ -3,14 +3,15 @@
     <ul class="header-navigation">
       @if (course()?.isEnrolled || course()?.isTeaching) {
         @for (header of headerConfig; track $index) {
-          <li
-            class="header-elem"
-            [class.active]="activeTab() === header.title"
-            (click)="setTab(header.title)"
-          >
-            <a>
+          <li>
+            <button
+              type="button"
+              class="header-elem"
+              [class.active]="activeTab() === header.title"
+              (click)="setTab(header.title)"
+            >
               {{ header.title }}
-            </a>
+            </button>
           </li>
         }
       }

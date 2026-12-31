@@ -1,20 +1,20 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Collections.Immutable;
+using Microsoft.EntityFrameworkCore;
 using PaStudy.Core.Entities.Assignments;
+using PaStudy.Core.Entities.Assignments.Questions;
 using PaStudy.Core.Helpers.DTOs.Assignment.Quiz;
 using PaStudy.Core.Helpers.DTOs.Attachment;
-using PaStudy.Infrastructure.Data;
+using PaStudy.Core.Helpers.Enums;
 using PaStudy.Core.Helpers.Exceptions;
 using PaStudy.Core.Helpers.Extensions.MapperHelpers;
-using System.Collections.Immutable;
-using PaStudy.Core.Entities.Assignments.Questions;
 using PaStudy.Core.Interfaces.Repository;
-using PaStudy.Core.Helpers.Enums;
+using PaStudy.Infrastructure.Data;
 
 namespace PaStudy.Infrastructure.Repositories;
 
 // ARCH-DEVIATION AD-09: attempt rules and grading belong in a Core service.
 // ARCH-DEVIATION AD-15: repositories must not depend on other repositories.
-public class QuizRepository: IQuizRepository
+public class QuizRepository : IQuizRepository
 {
     private readonly PaStudyDbContext _dbContext;
     private readonly ISubmissionRepository _submissionRepository;
@@ -33,10 +33,10 @@ public class QuizRepository: IQuizRepository
             .Include(a => a.Answers)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Questions)
-                    .ThenInclude(q => (q as ChoiceQuestion).Options)
+                    .ThenInclude(q => (q as ChoiceQuestion)!.Options)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Questions)
-                    .ThenInclude(q => (q as MatchingQuestion).Pairs)
+                    .ThenInclude(q => (q as MatchingQuestion)!.Pairs)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Attachments)
             .FirstOrDefaultAsync(a => a.QuizId == quizId
@@ -68,9 +68,9 @@ public class QuizRepository: IQuizRepository
         }
         var quiz = await _dbContext.Set<QuizAssignment>()
             .Include(q => q.Questions)
-                .ThenInclude(q => (q as ChoiceQuestion).Options)
+                .ThenInclude(q => (q as ChoiceQuestion)!.Options)
             .Include(q => q.Questions)
-                .ThenInclude(q => (q as MatchingQuestion).Pairs)
+                .ThenInclude(q => (q as MatchingQuestion)!.Pairs)
             .Include(q => q.Attachments)
             .FirstOrDefaultAsync(q => q.Id == quizId);
 
@@ -117,14 +117,14 @@ public class QuizRepository: IQuizRepository
             .Include(a => a.Answers)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Questions)
-                    .ThenInclude(q => (q as ChoiceQuestion).Options)
+                    .ThenInclude(q => (q as ChoiceQuestion)!.Options)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Questions)
-                    .ThenInclude(q => (q as MatchingQuestion).Pairs)
+                    .ThenInclude(q => (q as MatchingQuestion)!.Pairs)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Section)
             .FirstOrDefaultAsync(a => a.Id == attemptId && a.UserId == userId);
-        
+
         if (attempt == null)
             throw new NotFoundException("Спробу не знайдено або ви не маєте до неї доступу.");
 
@@ -219,15 +219,15 @@ public class QuizRepository: IQuizRepository
     public async Task<AttemptStartResponseDto> GetQuizAttemptDetailsAsync(int attemptId)
     {
         var attempt = await _dbContext.Set<QuizAttempt>()
-            .AsNoTracking() 
+            .AsNoTracking()
             .AsSplitQuery()
             .Include(a => a.Answers)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Questions)
-                    .ThenInclude(q => (q as ChoiceQuestion).Options)
+                    .ThenInclude(q => (q as ChoiceQuestion)!.Options)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Questions)
-                    .ThenInclude(q => (q as MatchingQuestion).Pairs)
+                    .ThenInclude(q => (q as MatchingQuestion)!.Pairs)
             .Include(a => a.Quiz)
                 .ThenInclude(q => q.Attachments)
             .FirstOrDefaultAsync(a => a.Id == attemptId);

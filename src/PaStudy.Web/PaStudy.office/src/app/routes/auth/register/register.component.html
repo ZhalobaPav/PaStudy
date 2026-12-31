@@ -6,18 +6,29 @@
 
   <div class="form-grid">
     <div class="field">
-      <label>Ім'я</label>
-      <input class="input" formControlName="firstName" type="text" />
-    </div>
-
-    <div class="field">
-      <label>Прізвище</label>
-      <input class="input" formControlName="lastName" type="text" />
-    </div>
-
-    <div class="field">
-      <label>По батькові</label>
+      <label for="firstName">Ім'я</label>
       <input
+        id="firstName"
+        class="input"
+        formControlName="firstName"
+        type="text"
+      />
+    </div>
+
+    <div class="field">
+      <label for="lastName">Прізвище</label>
+      <input
+        id="lastName"
+        class="input"
+        formControlName="lastName"
+        type="text"
+      />
+    </div>
+
+    <div class="field">
+      <label for="middleName">По батькові</label>
+      <input
+        id="middleName"
         class="input"
         formControlName="middleName"
         type="text"
@@ -25,8 +36,9 @@
     </div>
 
     <div class="field">
-      <label>Нікнейм</label>
+      <label for="displayName">Нікнейм</label>
       <input
+        id="displayName"
         class="input"
         formControlName="displayName"
         type="text"
@@ -34,8 +46,9 @@
     </div>
 
     <div class="field">
-      <label>Дата народження</label>
+      <label for="dateOfBirth">Дата народження</label>
       <input
+        id="dateOfBirth"
         class="input"
         formControlName="dateOfBirth"
         type="date"
@@ -43,13 +56,14 @@
     </div>
 
     <div class="field">
-      <label>Email</label>
-      <input class="input" formControlName="email" type="email" />
+      <label for="email">Email</label>
+      <input id="email" class="input" formControlName="email" type="email" />
     </div>
 
     <div class="field">
-      <label>Телефон</label>
+      <label for="phoneNumber">Телефон</label>
       <input
+        id="phoneNumber"
         class="input"
         formControlName="phoneNumber"
         type="text"
@@ -57,8 +71,9 @@
     </div>
 
     <div class="field">
-      <label>Пароль</label>
+      <label for="password">Пароль</label>
       <input
+        id="password"
         class="input"
         formControlName="password"
         type="password"
@@ -70,8 +85,9 @@
     </div>
 
     <div class="field">
-      <label>Підтвердження пароля</label>
+      <label for="confirmPassword">Підтвердження пароля</label>
       <input
+        id="confirmPassword"
         class="input"
         formControlName="confirmPassword"
         type="password"
@@ -79,8 +95,8 @@
     </div>
 
     <div class="field">
-      <label>Група</label>
-      <select class="input" formControlName="groupId">
+      <label for="groupId">Група</label>
+      <select id="groupId" class="input" formControlName="groupId">
         <option [value]="null">Не є куратором</option>
         @for (group of groups; track group.id) {
           <option [value]="group.id">

@@ -3,7 +3,7 @@ using PaStudy.Core.Entities.Base;
 
 namespace PaStudy.Core.Entities.Assignments.Submission;
 
-public abstract class QuestionAnswer: BaseEntity
+public abstract class QuestionAnswer : BaseEntity
 {
     public int QuestionId { get; set; }
     public int QuizSubmissionId { get; set; }
@@ -16,8 +16,8 @@ public class ChoiceAnswer : QuestionAnswer
 }
 
 public class MatchingAnswer : QuestionAnswer
-{   
-    public ICollection<MatchingAnswerPair> SelectedPairs { get; set; }
+{
+    public ICollection<MatchingAnswerPair> SelectedPairs { get; set; } = null!;
 }
 
 public class MatchingAnswerPair : BaseEntity

@@ -1,6 +1,6 @@
 ﻿namespace PaStudy.Core.Helpers.Enums;
 
-public enum SubmissionStatus: byte
+public enum SubmissionStatus : byte
 {
     Draft = 0,
     Submitted = 1,

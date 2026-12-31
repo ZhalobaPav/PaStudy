@@ -1,7 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System.Collections.Immutable;
+﻿using System.Collections.Immutable;
+using Microsoft.EntityFrameworkCore;
 
 namespace PaStudy.Infrastructure.Extensions;
+
 public static class ImmutableExtensions
 {
     public static async Task<ImmutableArray<TSource>> ToImmutableArrayAsync<TSource>(

@@ -5,7 +5,7 @@ using PaStudy.Core.Interfaces.Factories;
 
 namespace PaStudy.Core.Services.Factories;
 
-public class QuestionAnswerFactory: IQuestionAnswerFactory
+public class QuestionAnswerFactory : IQuestionAnswerFactory
 {
     public QuestionAnswer CreateAnswer(Question question, object rawData)
     {

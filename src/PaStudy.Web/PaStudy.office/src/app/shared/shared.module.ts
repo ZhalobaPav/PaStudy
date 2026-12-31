@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
-import { TypedTemplate } from './directives/typed-template-directive';
+import { TypedTemplateDirective } from './directives/typed-template-directive';
 import { UserNamePipe } from './pipes/user-name.pipe';
 import { DatePipe } from '@angular/common';
 
 @NgModule({
   declarations: [],
-  imports: [TypedTemplate, UserNamePipe, DatePipe],
-  exports: [TypedTemplate, UserNamePipe, DatePipe],
+  imports: [TypedTemplateDirective, UserNamePipe, DatePipe],
+  exports: [TypedTemplateDirective, UserNamePipe, DatePipe],
 })
 export class SharedModule {}

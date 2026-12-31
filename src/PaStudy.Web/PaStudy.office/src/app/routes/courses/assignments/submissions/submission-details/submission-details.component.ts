@@ -1,11 +1,4 @@
-import {
-  Component,
-  computed,
-  inject,
-  input,
-  OnInit,
-  signal,
-} from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import {
   LucideBookOpen,
   LucideChevronDown,
@@ -15,7 +8,6 @@ import {
 } from '@lucide/angular';
 import {
   GradeSubmissionDto,
-  TaskSubmission,
   TaskSubmissionDetails,
 } from '../../models/assignment-item';
 import { AssignmentService } from '../../assignment.service';
@@ -25,7 +17,6 @@ import { FormsModule } from '@angular/forms';
 import { TextEditorComponent } from '../../../../../shared/components/text-editor/text-editor.component';
 import { PendingImage, UploadAttachment } from '../../models/attachment';
 import { DatePipe } from '@angular/common';
-import { SubmissionStatus } from '../../models/submission';
 
 @Component({
   selector: 'app-submission-details',
