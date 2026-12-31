@@ -7,7 +7,7 @@
       aria-label="Закрити"
       (click)="close()"
     >
-      <span class="material-icons" aria-hidden="true">close</span>
+      <svg lucideX></svg>
     </button>
   </div>
   <form [formGroup]="quizForm">
@@ -64,7 +64,7 @@
           </button>
 
           <button type="button" class="btn icon" aria-label="Вибрати тип питання" [matMenuTriggerFor]="menu">
-            <span class="material-icons" aria-hidden="true">expand_more</span>
+            <svg lucideChevronDown></svg>
           </button>
 
           <mat-menu #menu="matMenu">

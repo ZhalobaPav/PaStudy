@@ -25,10 +25,14 @@
     gap: 16px;
 
     .icon {
-      width: 32px;
-      height: 32px;
-      object-fit: contain;
-      opacity: 0.85;
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r);
+      background: var(--primary-tint);
+      color: var(--primary);
     }
 
     h2 {
@@ -50,8 +54,6 @@
     border-radius: 50%;
     width: 26px;
     height: 26px;
-    font-size: 12px;
-    font-weight: bold;
     animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
 }

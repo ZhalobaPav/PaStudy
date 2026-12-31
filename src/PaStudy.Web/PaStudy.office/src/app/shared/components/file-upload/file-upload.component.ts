@@ -1,10 +1,15 @@
 import { Component, EventEmitter, Output } from '@angular/core';
+import {
+  LucideCloudUpload,
+  LucideFileText,
+  LucideX,
+} from '@lucide/angular';
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-file-upload',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, LucideCloudUpload, LucideFileText, LucideX],
   templateUrl: './file-upload.component.html',
   styleUrls: ['./file-upload.component.scss'],
 })
@@ -73,10 +78,5 @@ export class FileUploadComponent {
     event.stopPropagation();
     this.selectedFile = null;
     this.errorMessage = null;
-  }
-
-  getFileIcon(): string {
-    if (!this.selectedFile) return '';
-    return this.selectedFile.type === 'application/pdf' ? '📄 PDF' : '📝 WORD';
   }
 }

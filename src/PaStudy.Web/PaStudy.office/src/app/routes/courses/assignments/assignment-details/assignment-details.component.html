@@ -30,8 +30,8 @@
     </div>
     <div class="assignment-container">
       <nav class="back-navigation">
-        <button class="back-link" (click)="goBackToCourse()">
-          <span class="arrow">←</span> Назад до курсу
+        <button class="btn link" (click)="goBackToCourse()">
+          <svg lucideArrowLeft></svg>Назад до курсу
         </button>
       </nav>
       <div class="assignment-card main-content">
@@ -40,7 +40,7 @@
         <div class="assignment-meta">
           @if (data.dueDate && !isRead()) {
             <div class="meta-item" [class.overdue]="isOverdue()">
-              <i class="icon-calendar"></i>
+              <svg lucideCalendar size="16"></svg>
               @if (isOverdue()) {
                 <span>Прострочено: {{ data.dueDate | date: "medium" }}</span>
               } @else {
@@ -50,11 +50,13 @@
           }
           @if (isQuiz()) {
             <div class="meta-item">
-              <span>⏱ {{ assignment()?.quizInfo?.timeLimitMinutes }} хв.</span>
+              <svg lucideClock size="16"></svg>
+              <span>{{ assignment()?.quizInfo?.timeLimitMinutes }} хв.</span>
             </div>
             <div class="meta-item">
+              <svg lucideListChecks size="16"></svg>
               <span
-                >❓ Питань: {{ assignment()?.quizInfo?.questionQuantity }}</span
+                >Питань: {{ assignment()?.quizInfo?.questionQuantity }}</span
               >
             </div>
           }

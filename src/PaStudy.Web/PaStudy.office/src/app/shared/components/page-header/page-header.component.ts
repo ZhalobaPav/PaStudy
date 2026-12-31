@@ -8,6 +8,11 @@ import {
   signal,
   computed,
 } from '@angular/core';
+import {
+  LucideArrowLeft,
+  LucideBell,
+  LucideInbox,
+} from '@lucide/angular';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BreadcrumbComponent } from '../breadcrumb/breadcrumb.component';
 import { MenuService } from '../../../core/bootstrap/menu.service';
@@ -21,7 +26,13 @@ import { Location } from '@angular/common';
 @Component({
   selector: 'app-page-header',
   standalone: true,
-  imports: [BreadcrumbComponent, RouterLink],
+  imports: [
+    BreadcrumbComponent,
+    RouterLink,
+    LucideArrowLeft,
+    LucideBell,
+    LucideInbox,
+  ],
   templateUrl: './page-header.component.html',
   styleUrl: './page-header.component.scss',
   host: {

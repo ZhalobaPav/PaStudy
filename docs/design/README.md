@@ -12,7 +12,7 @@ The mockups are in Ukrainian because they show the text users see.
 - **Podkova** for `h1`, `h2`, the logo, course names on covers, the grade and the timer. Everything else is Golos Text.
 - **Shadow** only on what lies on top: a dialog, a menu.
 - **The grade in a red circle** is the only decoration. We add no others.
-- **Icons** from Material Icons, not emoji.
+- **Icons** from Lucide, one per meaning, never emoji or text symbols. The mockups load it as a font, the app uses SVG components.
 - **On a phone** table rows become cards and a dialog opens from the bottom.
 - **Every list** has the states from `states.html`.
 

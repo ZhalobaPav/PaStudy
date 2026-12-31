@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Новий розділ · PaStudy</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Podkova:wght@700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@1.23.0/font/lucide.css">
 <link rel="stylesheet" href="design.css">
 </head>
 <body>
@@ -17,26 +17,26 @@
     <a href="users.html">Користувачі</a>
   </nav>
   <div class="top-end">
-    <button class="btn icon" type="button" aria-label="Сповіщення, 2 нових"><span class="material-icons" aria-hidden="true">notifications</span><span class="count">2</span></button>
+    <button class="btn icon" type="button" aria-label="Сповіщення, 2 нових"><i class="icon-bell" aria-hidden="true"></i><span class="count">2</span></button>
     <span class="avatar" aria-hidden="true">КО</span><span class="top-name sm">Коваленко Олена</span>
-    <a class="btn icon" href="login.html" aria-label="Вийти з акаунту" title="Вийти з акаунту"><span class="material-icons" aria-hidden="true">logout</span></a>
+    <a class="btn icon" href="login.html" aria-label="Вийти з акаунту" title="Вийти з акаунту"><i class="icon-log-out" aria-hidden="true"></i></a>
   </div>
 </div></header>
 <main class="page narrow">
-<div class="head"><div><a class="back" href="courses.html"><span class="material-icons" aria-hidden="true">arrow_back</span>Усі курси</a><h1>Основи веброзробки</h1><p class="muted">Програмування · Коваленко Олена</p></div><label class="switch"><input type="checkbox" role="switch" checked>Редагування</label></div>
+<div class="head"><div><a class="back" href="courses.html"><i class="icon-arrow-left" aria-hidden="true"></i>Усі курси</a><h1>Основи веброзробки</h1><p class="muted">Програмування · Коваленко Олена</p></div><label class="switch"><input type="checkbox" role="switch" checked>Редагування</label></div>
 <nav class="tabs" aria-label="Розділи курсу"><a href="course-teacher.html" aria-current="page">Курс</a><a href="course-people.html">Учасники</a><a href="gradebook.html">Оцінки</a></nav>
 <form class="panel tint"><h2>Про курс</h2><div class="grid2"><div class="field"><label for="ct">Назва курсу</label><input class="input" id="ct" value="Основи веброзробки"></div><div class="field"><label for="cc">Категорія</label><select class="input" id="cc"><option>Програмування</option><option>Математика</option></select></div></div>
-<div class="field"><span class="label">Опис</span><div class="editor"><div class="editor-bar"><button type="button" aria-label="Жирний"><span class="material-icons" aria-hidden="true">format_bold</span></button><button type="button" aria-label="Курсив"><span class="material-icons" aria-hidden="true">format_italic</span></button><button type="button" aria-label="Підкреслений"><span class="material-icons" aria-hidden="true">format_underlined</span></button><button type="button" aria-label="Список"><span class="material-icons" aria-hidden="true">format_list_bulleted</span></button><button type="button" aria-label="Нумерований список"><span class="material-icons" aria-hidden="true">format_list_numbered</span></button><button type="button" aria-label="Посилання"><span class="material-icons" aria-hidden="true">link</span></button><button type="button" aria-label="Зображення"><span class="material-icons" aria-hidden="true">image</span></button></div><div class="editor-body short" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Опис курсу">HTML, CSS і JavaScript: від першої сторінки до невеликого застосунку.</div></div></div>
+<div class="field"><span class="label">Опис</span><div class="editor"><div class="editor-bar"><button type="button" aria-label="Жирний"><i class="icon-bold" aria-hidden="true"></i></button><button type="button" aria-label="Курсив"><i class="icon-italic" aria-hidden="true"></i></button><button type="button" aria-label="Підкреслений"><i class="icon-underline" aria-hidden="true"></i></button><button type="button" aria-label="Список"><i class="icon-list" aria-hidden="true"></i></button><button type="button" aria-label="Нумерований список"><i class="icon-list-ordered" aria-hidden="true"></i></button><button type="button" aria-label="Посилання"><i class="icon-link" aria-hidden="true"></i></button><button type="button" aria-label="Зображення"><i class="icon-image" aria-hidden="true"></i></button></div><div class="editor-body short" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Опис курсу">HTML, CSS і JavaScript: від першої сторінки до невеликого застосунку.</div></div></div>
 <div class="row"><button class="btn primary" type="button">Зберегти зміни</button></div></form>
-<div class="head"><h2>Завдання</h2><a class="btn" href="dialog-section.html"><span class="material-icons" aria-hidden="true">add</span>Розділ</a></div>
+<div class="head"><h2>Завдання</h2><a class="btn" href="dialog-section.html"><i class="icon-plus" aria-hidden="true"></i>Розділ</a></div>
 <section class="section"><header><h3>Тиждень 1. Знайомство з HTML</h3><p class="sm muted">Структура документа та базові теги</p></header>
-<a class="task" href="task-teacher.html"><span class="task-ico"><span class="material-icons" aria-hidden="true">assignment</span></span><span><strong>Сторінка-візитка</strong><span class="sm muted">До 20 січня, 21:59 · 20 балів</span></span></a>
-<a class="task" href="task-grading.html"><span class="task-ico"><span class="material-icons" aria-hidden="true">quiz</span></span><span><strong>Тест: основи HTML</strong><span class="sm muted">До 15 січня, 21:59 · 10 балів · 15 хв</span></span></a>
-<div class="row" style="padding-top:12px"><a class="btn" href="dialog-task.html"><span class="material-icons" aria-hidden="true">add</span>Завдання</a><a class="btn" href="dialog-quiz.html"><span class="material-icons" aria-hidden="true">add</span>Тест</a></div></section>
+<a class="task" href="task-teacher.html"><span class="task-ico"><i class="icon-file-text" aria-hidden="true"></i></span><span><strong>Сторінка-візитка</strong><span class="sm muted">До 20 січня, 21:59 · 20 балів</span></span></a>
+<a class="task" href="task-grading.html"><span class="task-ico"><i class="icon-list-checks" aria-hidden="true"></i></span><span><strong>Тест: основи HTML</strong><span class="sm muted">До 15 січня, 21:59 · 10 балів · 15 хв</span></span></a>
+<div class="row" style="padding-top:12px"><a class="btn" href="dialog-task.html"><i class="icon-plus" aria-hidden="true"></i>Завдання</a><a class="btn" href="dialog-quiz.html"><i class="icon-plus" aria-hidden="true"></i>Тест</a></div></section>
 <section class="section"><header><h3>Тиждень 2. Стилі та макети</h3><p class="sm muted">CSS, flexbox і grid</p></header>
-<a class="task" href="task-teacher.html"><span class="task-ico"><span class="material-icons" aria-hidden="true">assignment</span></span><span><strong>Адаптивний макет на grid</strong><span class="sm muted">До 1 лютого, 21:59 · 30 балів</span></span></a>
-<div class="row" style="padding-top:12px"><a class="btn" href="dialog-task.html"><span class="material-icons" aria-hidden="true">add</span>Завдання</a><a class="btn" href="dialog-quiz.html"><span class="material-icons" aria-hidden="true">add</span>Тест</a></div></section>
+<a class="task" href="task-teacher.html"><span class="task-ico"><i class="icon-file-text" aria-hidden="true"></i></span><span><strong>Адаптивний макет на grid</strong><span class="sm muted">До 1 лютого, 21:59 · 30 балів</span></span></a>
+<div class="row" style="padding-top:12px"><a class="btn" href="dialog-task.html"><i class="icon-plus" aria-hidden="true"></i>Завдання</a><a class="btn" href="dialog-quiz.html"><i class="icon-plus" aria-hidden="true"></i>Тест</a></div></section>
 </main>
-<div class="scrim"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dt"><header><h2 id="dt">Новий розділ</h2><button class="btn icon" type="button" aria-label="Закрити"><span class="material-icons" aria-hidden="true">close</span></button></header><div class="dialog-body"><div class="field"><label for="n">Назва розділу</label><input class="input" id="n" placeholder="Наприклад: Вступ до курсу"></div><div class="field"><label for="d">Опис</label><textarea class="input" id="d" placeholder="Про що цей розділ"></textarea></div></div><footer><button class="btn" type="button">Скасувати</button><button class="btn primary" type="button">Створити розділ</button></footer></div></div>
+<div class="scrim"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dt"><header><h2 id="dt">Новий розділ</h2><button class="btn icon" type="button" aria-label="Закрити"><i class="icon-x" aria-hidden="true"></i></button></header><div class="dialog-body"><div class="field"><label for="n">Назва розділу</label><input class="input" id="n" placeholder="Наприклад: Вступ до курсу"></div><div class="field"><label for="d">Опис</label><textarea class="input" id="d" placeholder="Про що цей розділ"></textarea></div></div><footer><button class="btn" type="button">Скасувати</button><button class="btn primary" type="button">Створити розділ</button></footer></div></div>
 </body>
 </html>

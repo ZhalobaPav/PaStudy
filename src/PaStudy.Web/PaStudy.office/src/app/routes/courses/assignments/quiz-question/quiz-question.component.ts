@@ -1,5 +1,10 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import {
+  LucideArrowLeftRight,
+  LucidePlus,
+  LucideX,
+} from '@lucide/angular';
+import {
   FormArray,
   FormBuilder,
   FormGroup,
@@ -11,7 +16,13 @@ import { QuestionType } from '../../../../shared/components/table/models/table.m
 @Component({
   selector: 'app-quiz-question',
   standalone: true,
-  imports: [ReactiveFormsModule, PaInputComponent],
+  imports: [
+    ReactiveFormsModule,
+    PaInputComponent,
+    LucideArrowLeftRight,
+    LucidePlus,
+    LucideX,
+  ],
   templateUrl: './quiz-question.component.html',
   styleUrl: './quiz-question.component.scss',
 })

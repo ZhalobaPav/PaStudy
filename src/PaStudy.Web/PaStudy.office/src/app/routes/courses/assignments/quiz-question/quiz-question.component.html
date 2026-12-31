@@ -10,7 +10,7 @@
           <span>балів</span>
         </div>
         <button type="button" class="btn icon" aria-label="Видалити питання" (click)="remove.emit()">
-            <span class="material-icons" aria-hidden="true">close</span>
+            <svg lucideX></svg>
           </button>
       </div>
     </div>
@@ -45,14 +45,14 @@
                 class="btn icon" aria-label="Прибрати рядок"
                 (click)="options.removeAt(optIdx)"
               >
-            <span class="material-icons" aria-hidden="true">close</span>
+            <svg lucideX></svg>
           </button>
             </div>
           }
         </div>
 
         <button type="button" class="btn link" (click)="addOption()">
-          + Додати варіант
+          <svg lucidePlus size="18"></svg>Додати варіант
         </button>
       </div>
     }
@@ -69,7 +69,7 @@
                 formControlName="leftSide"
                 placeholder="Елемент зліва"
               />
-              <span class="match-arrow">↔</span>
+              <svg lucideArrowLeftRight class="flex-none text-muted"></svg>
               <input
                 class="input" type="text"
                 formControlName="rightSide"
@@ -80,14 +80,14 @@
                 class="btn icon" aria-label="Прибрати рядок"
                 (click)="pairs.removeAt(pIdx)"
               >
-            <span class="material-icons" aria-hidden="true">close</span>
+            <svg lucideX></svg>
           </button>
             </div>
           }
         </div>
 
         <button type="button" class="btn link" (click)="addPair()">
-          + Додати пару
+          <svg lucidePlus size="18"></svg>Додати пару
         </button>
       </div>
     }

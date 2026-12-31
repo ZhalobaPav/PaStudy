@@ -7,6 +7,13 @@ import {
   signal,
 } from '@angular/core';
 import {
+  LucideBookOpen,
+  LucideChevronDown,
+  LucideFileText,
+  LucideInfo,
+  LucideMessageSquare,
+} from '@lucide/angular';
+import {
   GradeSubmissionDto,
   TaskSubmission,
   TaskSubmissionDetails,
@@ -23,7 +30,16 @@ import { SubmissionStatus } from '../../models/submission';
 @Component({
   selector: 'app-submission-details',
   standalone: true,
-  imports: [FormsModule, TextEditorComponent, DatePipe],
+  imports: [
+    FormsModule,
+    TextEditorComponent,
+    DatePipe,
+    LucideBookOpen,
+    LucideChevronDown,
+    LucideFileText,
+    LucideInfo,
+    LucideMessageSquare,
+  ],
   templateUrl: './submission-details.component.html',
   styleUrl: './submission-details.component.scss',
 })

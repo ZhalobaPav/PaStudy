@@ -7,14 +7,20 @@
         <div class="header-content">
           <h2>{{ attempt.title }}</h2>
 
-          <div class="timer-badge" [class.danger]="timeLeftSeconds() <= 60">
-            ⏳ Залишилось: <strong>{{ formattedTime() }}</strong>
+          <div
+            class="timer-badge flex items-center gap-2"
+            [class.danger]="timeLeftSeconds() <= 60">
+            <svg lucideClock></svg>
+            <span>
+              Залишилось: <strong>{{ formattedTime() }}</strong>
+            </span>
           </div>
         </div>
 
         @if (tabSwitches() > 0) {
-          <div class="warning-bar">
-            ⚠️ Порушень фіксації вкладки: {{ tabSwitches() }} з 3
+          <div class="warning-bar flex items-center gap-2">
+            <svg lucideTriangleAlert size="18"></svg>
+            Порушень фіксації вкладки: {{ tabSwitches() }} з 3
           </div>
         }
       </header>

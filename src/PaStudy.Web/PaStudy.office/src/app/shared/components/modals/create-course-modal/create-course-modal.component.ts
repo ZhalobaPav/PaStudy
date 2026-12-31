@@ -1,4 +1,5 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { LucideX } from '@lucide/angular';
 import { BaseModalComponent } from '../base-modal';
 import {
   FormGroup,
@@ -25,7 +26,7 @@ interface CourseInfo {
 @Component({
   selector: 'app-create-course-modal',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, LucideX],
   templateUrl: './create-course-modal.component.html',
   styleUrl: './create-course-modal.component.scss',
 })

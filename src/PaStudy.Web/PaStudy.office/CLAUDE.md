@@ -55,6 +55,7 @@ Only reactive and typed. Validators needed by several forms go to `shared/`. The
 - Colours, sizes and fonts only from `src/base_styles/tokens.scss`. Tailwind has the same names (`text-muted`, `bg-tint`); the standard palette such as `gray-500` does not exist.
 - Ready-made classes in `base.styles.scss`: `.btn` (`primary`, `danger`, `link`, `icon`), `.field`, `.input`, `.error`, `.modal-card` (`lg`). `aria-invalid` marks a field error.
 - Markup and spacing with Tailwind. Complex elements (dialog, table, date) from Angular Material. SCSS only for what utilities cannot do.
+- Icons from `@lucide/angular`: import the component and write `<svg lucideBell></svg>`. The default size is 20. The version is pinned to 1.23.0: later ones need Angular 18.
 - Clickable things are `button` or `a`, not `div`. Fields have a `label`, icon buttons have an `aria-label`.
 - Show HTML from the editor only through `[innerHTML]`, without `bypassSecurityTrustHtml`.
 

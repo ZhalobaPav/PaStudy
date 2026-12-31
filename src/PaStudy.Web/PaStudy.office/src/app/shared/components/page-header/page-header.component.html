@@ -3,8 +3,8 @@
     {{ title }} <small>{{ subtitle }}</small>
   </h1>
   <nav class="back-navigation">
-    <button class="back-link" (click)="goBackToCourse()">
-      <span class="arrow">←</span>
+    <button class="btn icon" aria-label="Назад" (click)="goBackToCourse()">
+      <svg lucideArrowLeft></svg>
     </button>
   </nav>
   @if (!hideBreadcrumb) {
@@ -17,12 +17,18 @@
     </div>
   }
   <div class="notification-container">
-    <div class="notification-bell" (click)="toggleDropdown()">
-      🔔
+    <button
+      type="button"
+      class="notification-bell"
+      aria-label="Сповіщення"
+      [attr.aria-expanded]="isDropdownOpen()"
+      (click)="toggleDropdown()"
+    >
+      <svg lucideBell size="22"></svg>
       @if (unreadCount() > 0) {
         <span class="badge">{{ unreadCount() }}</span>
       }
-    </div>
+    </button>
 
     @if (isDropdownOpen()) {
       <div class="notifications-dropdown">
@@ -36,7 +42,10 @@
             <p>{{ notif.message }}</p>
           </div>
         } @empty {
-          <p class="empty">📭 Сповіщень немає</p>
+          <p class="empty">
+            <svg lucideInbox class="mx-auto mb-2" size="32"></svg>
+            Сповіщень немає
+          </p>
         }
       </div>
     }

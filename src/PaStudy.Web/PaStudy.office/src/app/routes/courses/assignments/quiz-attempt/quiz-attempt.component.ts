@@ -7,6 +7,7 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
+import { LucideClock, LucideTriangleAlert } from '@lucide/angular';
 import { HttpAuth } from '../../../../core/services/http-auth';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AssignmentService } from '../assignment.service';
@@ -23,7 +24,7 @@ import { LoaderService } from '../../../../shared/services/loader.service';
 @Component({
   selector: 'app-quiz-attempt',
   standalone: true,
-  imports: [QuizCardComponent],
+  imports: [QuizCardComponent, LucideClock, LucideTriangleAlert],
   templateUrl: './quiz-attempt.component.html',
   styleUrl: './quiz-attempt.component.scss',
 })

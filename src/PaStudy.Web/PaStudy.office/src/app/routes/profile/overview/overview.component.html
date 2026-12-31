@@ -9,7 +9,9 @@
         </div>
         <div class="user-info">
           <h1>{{ user.fullName }}</h1>
-          <p class="email">📧 {{ user.email }}</p>
+          <p class="email flex items-center gap-2">
+            <svg lucideMail size="18"></svg>{{ user.email }}
+          </p>
           <span
             class="role-badge"
             [class.teacher]="user.userRole === UserRole.Teacher"

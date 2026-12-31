@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Перевірка роботи · PaStudy</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Podkova:wght@700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@1.23.0/font/lucide.css">
 <link rel="stylesheet" href="design.css">
 </head>
 <body>
@@ -17,18 +17,18 @@
     <a href="users.html">Користувачі</a>
   </nav>
   <div class="top-end">
-    <button class="btn icon" type="button" aria-label="Сповіщення, 2 нових"><span class="material-icons" aria-hidden="true">notifications</span><span class="count">2</span></button>
+    <button class="btn icon" type="button" aria-label="Сповіщення, 2 нових"><i class="icon-bell" aria-hidden="true"></i><span class="count">2</span></button>
     <span class="avatar" aria-hidden="true">КО</span><span class="top-name sm">Коваленко Олена</span>
-    <a class="btn icon" href="login.html" aria-label="Вийти з акаунту" title="Вийти з акаунту"><span class="material-icons" aria-hidden="true">logout</span></a>
+    <a class="btn icon" href="login.html" aria-label="Вийти з акаунту" title="Вийти з акаунту"><i class="icon-log-out" aria-hidden="true"></i></a>
   </div>
 </div></header>
 <main class="page">
-<div class="head"><div><a class="back" href="task-grading.html"><span class="material-icons" aria-hidden="true">arrow_back</span>Усі роботи</a><h1>Шевченко Марія Олегівна</h1><p class="muted">maria@example.com · здано 31.12.2026, 16:40</p></div></div>
+<div class="head"><div><a class="back" href="task-grading.html"><i class="icon-arrow-left" aria-hidden="true"></i>Усі роботи</a><h1>Шевченко Марія Олегівна</h1><p class="muted">maria@example.com · здано 31.12.2026, 16:40</p></div></div>
 <div class="split"><div class="stack-y" style="gap:28px"><details class="panel"><summary>Умова: Сторінка-візитка</summary><div style="padding-top:12px"><div class="rich"><p>Створіть сторінку-візитку, використовуючи лише семантичні теги.</p><ul><li>заголовок і навігація</li><li>блок «Про мене»</li><li>форма зворотного зв'язку</li></ul></div></div></details>
 <section class="stack-y"><h2>Робота студента</h2><div class="rich"><p>Моя сторінка: використано header, main і footer. Форму зроблено з перевіркою полів.</p></div></section></div>
 <aside class="panel tint sticky"><div class="row" style="justify-content:space-between"><h2>Оцінювання</h2><span class="tag wait">Очікує</span></div>
 <div class="field"><label for="gr">Оцінка, від 0 до 20</label><input class="input" id="gr" type="number" min="0" max="20" value="18"></div>
-<div class="field"><span class="label">Відгук</span><div class="editor"><div class="editor-bar"><button type="button" aria-label="Жирний"><span class="material-icons" aria-hidden="true">format_bold</span></button><button type="button" aria-label="Курсив"><span class="material-icons" aria-hidden="true">format_italic</span></button><button type="button" aria-label="Підкреслений"><span class="material-icons" aria-hidden="true">format_underlined</span></button><button type="button" aria-label="Список"><span class="material-icons" aria-hidden="true">format_list_bulleted</span></button><button type="button" aria-label="Нумерований список"><span class="material-icons" aria-hidden="true">format_list_numbered</span></button><button type="button" aria-label="Посилання"><span class="material-icons" aria-hidden="true">link</span></button><button type="button" aria-label="Зображення"><span class="material-icons" aria-hidden="true">image</span></button></div><div class="editor-body short" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Відгук">Чудова робота, додайте підписи до полів.</div></div></div>
+<div class="field"><span class="label">Відгук</span><div class="editor"><div class="editor-bar"><button type="button" aria-label="Жирний"><i class="icon-bold" aria-hidden="true"></i></button><button type="button" aria-label="Курсив"><i class="icon-italic" aria-hidden="true"></i></button><button type="button" aria-label="Підкреслений"><i class="icon-underline" aria-hidden="true"></i></button><button type="button" aria-label="Список"><i class="icon-list" aria-hidden="true"></i></button><button type="button" aria-label="Нумерований список"><i class="icon-list-ordered" aria-hidden="true"></i></button><button type="button" aria-label="Посилання"><i class="icon-link" aria-hidden="true"></i></button><button type="button" aria-label="Зображення"><i class="icon-image" aria-hidden="true"></i></button></div><div class="editor-body short" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Відгук">Чудова робота, додайте підписи до полів.</div></div></div>
 <button class="btn primary wide" type="button">Зберегти оцінку</button><p class="hint">Студент одразу побачить бал і відгук.</p></aside></div>
 </main>
 </body>

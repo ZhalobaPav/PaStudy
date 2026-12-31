@@ -1,4 +1,13 @@
 import { NgModule } from '@angular/core';
+import {
+  LucideArrowLeft,
+  LucideBookOpen,
+  LucideCalendar,
+  LucideCheck,
+  LucideClock,
+  LucideFileText,
+  LucideListChecks,
+} from '@lucide/angular';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AssignmentRoutingModule } from './assignment.routing-module';
 import { AssignmentListComponent } from './assignment-list/assignment-list.component';
@@ -28,6 +37,13 @@ import { TeacherSubmissionComponent } from './submissions/teacher-submission/tea
     AssignmentStatusComponent,
     TaskSubmissionComponent,
     TeacherSubmissionComponent,
+    LucideArrowLeft,
+    LucideBookOpen,
+    LucideCalendar,
+    LucideCheck,
+    LucideClock,
+    LucideFileText,
+    LucideListChecks,
   ],
   exports: [AssignmentListComponent],
 })

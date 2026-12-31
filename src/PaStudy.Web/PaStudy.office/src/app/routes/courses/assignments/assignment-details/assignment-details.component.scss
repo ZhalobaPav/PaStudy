@@ -107,6 +107,9 @@
   margin-bottom: 1.5rem;
 
   .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     padding: 0.5rem 1rem;
     background: var(--tint);
     border-radius: 20px;

@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { LucideX } from '@lucide/angular';
 import { BaseModalComponent } from '../base-modal';
 import { HttpClient } from '@angular/common/http';
 import {
@@ -14,7 +15,7 @@ import { LoaderService } from '../../../services/loader.service';
 @Component({
   selector: 'app-create-category-modal',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, LucideX],
   templateUrl: './create-category-modal.component.html',
   styleUrl: './create-category-modal.component.scss',
 })

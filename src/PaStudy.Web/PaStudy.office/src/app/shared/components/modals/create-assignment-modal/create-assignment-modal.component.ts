@@ -1,4 +1,5 @@
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { LucideX } from '@lucide/angular';
 import { BaseModalComponent } from '../base-modal';
 import {
   FormArray,
@@ -45,6 +46,7 @@ interface AttachmentFormGroup {
     ReactiveFormsModule,
     TextEditorComponent,
     QuizQuestionComponent,
+    LucideX,
   ],
   templateUrl: './create-assignment-modal.component.html',
   styleUrl: './create-assignment-modal.component.scss',

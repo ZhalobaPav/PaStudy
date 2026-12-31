@@ -1,8 +1,8 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { LucideChevronDown, LucideX } from '@lucide/angular';
 import { PaInputComponent } from '../../pa-input/pa-input.component';
 import { BaseModalComponent } from '../base-modal';
 import { MatMenuModule } from '@angular/material/menu';
-import { MatIconModule } from '@angular/material/icon';
 
 import {
   FormArray,
@@ -36,8 +36,9 @@ interface QuizFormInterface {
     FormsModule,
     ReactiveFormsModule,
     MatMenuModule,
-    MatIconModule,
     QuizQuestionComponent,
+    LucideChevronDown,
+    LucideX,
   ],
   templateUrl: './create-quiz-builder.component.html',
   styleUrl: './create-quiz-builder.component.scss',

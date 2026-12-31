@@ -1,12 +1,24 @@
 <a class="item-element" [routerLink]="['assignment', assignment()?.id]">
   <div class="left-content">
-    <img class="icon" [src]="iconSrc" alt="assignment-icon" />
+    <span class="icon">
+      @switch (assignment()?.assignmentType) {
+        @case (AssignmentType.Quiz) {
+          <svg lucideListChecks></svg>
+        }
+        @case (AssignmentType.Reading) {
+          <svg lucideBookOpen></svg>
+        }
+        @default {
+          <svg lucideFileText></svg>
+        }
+      }
+    </span>
     <h2>{{ assignment()?.title }}</h2>
   </div>
 
   @if (assignment()?.status !== 0) {
-    <div class="completed-badge" title="Виконано">✓</div>
+    <div class="completed-badge" role="img" aria-label="Виконано" title="Виконано">
+      <svg lucideCheck size="16"></svg>
+    </div>
   }
 </a>
-
-@if (isQuiz()) {}
