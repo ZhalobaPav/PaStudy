@@ -39,12 +39,13 @@ export class TableComponent<
       .subscribe((options) => {
         const { isNextPage } = options;
         const filters = this.filterState$.value;
-        if (isNextPage) {
-          this.pageNumber++;
-        }
+        // Counted from the loaded rows, so a failed request is simply repeated.
+        this.pageNumber = isNextPage
+          ? Math.floor(this.rowLines.length / this.rowsPerPage) + 1
+          : 1;
         const fetchOptions = {
-          take: this.rowsPerPage,
-          skip: this.pageNumber * this.rowsPerPage,
+          pageNumber: this.pageNumber,
+          pageSize: this.rowsPerPage,
           ...filters,
         };
         this.fetch.emit(fetchOptions);
@@ -71,21 +72,22 @@ export class TableComponent<
   set config(value: TableConfig) {
     this.headers = value.headers;
   }
+  /** Set it only when the endpoint understands pageNumber and pageSize. */
+  public paged = input(false);
   public constantColumnNumber = input<number | null>(null);
   @Input()
   set rows(value: any) {
-    if (!this.pageNumber) {
-      this.rowLines = [...value];
-    } else {
-      this.rowLines = [...this.rowLines, ...value];
-    }
+    const previousRows = (this.pageNumber - 1) * this.rowsPerPage;
+    this.rowLines = [...this.rowLines.slice(0, previousRows), ...value];
+    this.hasNextPage = value.length === this.rowsPerPage;
     safeDetectChanges(this.cdr);
   }
   public gridTemplateColumns = signal<string>('');
   public rowLines: any[] = [];
   public headers: Header[] = [];
   public rowsPerPage = 20;
-  public pageNumber = 0;
+  public pageNumber = 1;
+  public hasNextPage = false;
 
   private destroyRef = inject(DestroyRef);
   private cdr = inject(ChangeDetectorRef);

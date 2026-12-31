@@ -14,6 +14,8 @@ export interface StudentChoiceInfo {
 export interface StudentMatchingInfo {
   leftSide: MatchingItemDto[];
   rightSide: MatchingItemDto[];
+  /** Left id -> right id. Only teachers receive it. */
+  correctMatches?: Record<number, number> | null;
 }
 
 export interface MatchingItemDto {

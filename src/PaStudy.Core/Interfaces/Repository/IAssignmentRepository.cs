@@ -21,7 +21,6 @@ public interface IAssignmentRepository
     Task<int?> GetCourseIdAsync(int assignmentId, CancellationToken ct = default);
     Task<int?> GetSectionCourseIdAsync(int sectionId, CancellationToken ct = default);
     Task AddAttachmentsToAssignment(ICollection<CreateAttachmentDto> createAttachmentDtoList, int assignmentId);
-    Task<StudentQuizDto?> GetQuizForPassingAsync(int quizId, CancellationToken cancellation);
     // ARCH-DEVIATION AD-02: IFormFile is an ASP.NET type; Core should accept a Stream and metadata.
     Task<string> SaveFileAsync(IFormFile file);
     Task DeleteAssignmentAsync(int assignmentId, ClaimsPrincipal user);

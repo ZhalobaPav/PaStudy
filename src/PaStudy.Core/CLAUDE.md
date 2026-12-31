@@ -11,5 +11,6 @@
 - `QuizSubmission`, `QuestionAnswer` і `ScoringService` це старий шлях квізів, фронтенд ним не користується. Чинний: `QuizAttemptService` і `QuizRepository`.
 - У списку робіт `SubmissionListItemDto.Id` для квізу це id спроби, а не здачі.
 - `SingleChoice` насправді дозволяє кілька відповідей: оцінюється `SelectedOptionIds`, а не `SelectedOptionId`.
+- Id правої частини відповідності для клієнта це не id пари (інакше видно відповідь). У базі лежать id пар, перетворює `MatchingOptions`. `CorrectMatches` віддавай лише викладачу.
 - `Reading` і `Laboratory` є в enum, але не працюють: `ReadAssignment` немає в моделі EF, для `Laboratory` немає гілки у фабриці.
 - Новий тип завдання чи питання потребує змін у фабриці, конфігурації EF (дискримінатор), мапері й фронтенді.

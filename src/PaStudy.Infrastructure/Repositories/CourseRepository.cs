@@ -121,6 +121,7 @@ public class CourseRepository : ICourseRepository
         int pageSize = filter.PageSize ?? 10;
 
         var dtoQuery = query
+            .OrderBy(a => a.Id)
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
             .Select(a => new

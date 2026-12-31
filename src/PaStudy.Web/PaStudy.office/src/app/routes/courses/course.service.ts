@@ -18,9 +18,7 @@ export class CourseService {
   private authHelper = inject(HttpAuth);
 
   public getCourses(coursesFilter: CoursesFilter) {
-    const urlParams = new URLSearchParams();
-    if (coursesFilter.searchTerm)
-      urlParams.append('searchTerm', coursesFilter.searchTerm);
+    const urlParams = this.toUrlParams(coursesFilter);
     if (
       coursesFilter.courseQuantity !== undefined &&
       coursesFilter.courseQuantity !== null
@@ -34,9 +32,7 @@ export class CourseService {
   }
 
   public getNotes(coursesFilter: BaseFilter, courseId: number) {
-    const urlParams = new URLSearchParams();
-    if (coursesFilter.searchTerm)
-      urlParams.append('searchTerm', coursesFilter.searchTerm);
+    const urlParams = this.toUrlParams(coursesFilter);
     const query = urlParams.toString();
     const url = `Courses/${courseId}/notes${query ? '?' + query : ''}`;
 
@@ -74,5 +70,15 @@ export class CourseService {
       description,
       categoryId,
     });
+  }
+
+  private toUrlParams(filter: BaseFilter): URLSearchParams {
+    const urlParams = new URLSearchParams();
+    if (filter.searchTerm) urlParams.append('searchTerm', filter.searchTerm);
+    if (filter.pageNumber)
+      urlParams.append('pageNumber', filter.pageNumber.toString());
+    if (filter.pageSize)
+      urlParams.append('pageSize', filter.pageSize.toString());
+    return urlParams;
   }
 }

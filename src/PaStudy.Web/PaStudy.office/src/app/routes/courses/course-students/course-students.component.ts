@@ -10,7 +10,6 @@ import { ActivatedRoute } from '@angular/router';
 import { take, tap } from 'rxjs';
 import { FetchOptions } from '../../../shared/components/table/models/table.models';
 import { User } from '../../../shared/models/user';
-import { LoaderService } from '../../../shared/services/loader.service';
 import { AuthService } from '../../auth/auth.service';
 import { FilterUserProfile } from '../../users/enums/filterUserProfile';
 import { getUserTableConfig } from '../../users/helpers/user-list-table.config';
@@ -26,7 +25,6 @@ import { UserService } from '../../users/user.service';
 export class CourseStudentsComponent implements OnInit {
   private userService = inject(UserService);
   private route = inject(ActivatedRoute);
-  private loaderService = inject(LoaderService);
   private authService = inject(AuthService);
   public users = signal<User[]>([]);
   @Input() isEditMode!: boolean;
@@ -38,7 +36,6 @@ export class CourseStudentsComponent implements OnInit {
   public fetchUsers() {
     const courseId = this.route.snapshot.paramMap.get('id');
     if (!courseId) {
-      this.loaderService.idle();
       throw new Error('No course id');
     }
     const filters: UserFilter = {

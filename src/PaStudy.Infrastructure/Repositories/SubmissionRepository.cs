@@ -76,6 +76,7 @@ public class SubmissionRepository: ISubmissionRepository
                     Status = SubmissionStatus.Graded,
                 })
                 .OrderByDescending(s => s.SubmittedAt)
+                .ThenBy(s => s.Id)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ToImmutableArrayAsync(cancellationToken);
@@ -94,6 +95,7 @@ public class SubmissionRepository: ISubmissionRepository
                 Status = s.Status
             })
             .OrderByDescending(s => s.SubmittedAt)
+            .ThenBy(s => s.Id)
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
             .ToImmutableArrayAsync(cancellationToken);

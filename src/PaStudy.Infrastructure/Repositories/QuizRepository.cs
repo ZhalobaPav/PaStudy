@@ -56,13 +56,7 @@ public class QuizRepository: IQuizRepository
                 })
                 .ToImmutableArray();
             var savedAnswers = activeAttempt.Answers
-                .Select(ans => new SavedAnswerDto(
-                    ans.QuestionId,
-                    ans.SelectedOptionId,
-                    ans.SelectedOptionIds,
-                    ans.MatchingAnswers,
-                    ans.TextResponse
-                ))
+                .Select(ans => ans.ToSavedAnswerDto(activeAttempt.Quiz.Questions))
                 .ToImmutableArray();
 
             return activeAttempt.ToAttemptResponseDto(
@@ -187,7 +181,7 @@ public class QuizRepository: IQuizRepository
                     {
                         if (studentAnswer.MatchingAnswers.TryGetValue(pair.Id.ToString(), out string? rightIdStr) &&
                             int.TryParse(rightIdStr, out int rightId) &&
-                            rightId == pair.Id)
+                            mq.Pairs.Any(p => p.Id == rightId && p.RightSide == pair.RightSide))
                         {
                             correctPairsCount++;
                         }
@@ -253,7 +247,7 @@ public class QuizRepository: IQuizRepository
         }
 
         var studentQuestions = attempt.Quiz.Questions
-            .Select(q => q.ToStudentQuestionDto())
+            .Select(q => q.ToStudentQuestionDto(withCorrectMatches: true))
             .ToImmutableArray();
 
         var attachments = attempt.Quiz.Attachments
@@ -265,13 +259,7 @@ public class QuizRepository: IQuizRepository
             .ToImmutableArray();
 
         var savedAnswers = attempt.Answers
-            .Select(ans => new SavedAnswerDto(
-                ans.QuestionId,
-                ans.SelectedOptionId,
-                ans.SelectedOptionIds,
-                ans.MatchingAnswers,
-                ans.TextResponse
-            ))
+            .Select(ans => ans.ToSavedAnswerDto(attempt.Quiz.Questions))
             .ToImmutableArray();
 
         return attempt.ToAttemptResponseDto(
@@ -305,6 +293,20 @@ public class QuizRepository: IQuizRepository
             throw new BadRequestException("Час на виконання квіза вичерпано.");
         }
 
+        var matchingAnswers = dto.MatchingAnswers;
+        if (matchingAnswers != null)
+        {
+            var question = await _dbContext.Set<QuizAssignment>()
+                .Where(q => q.Id == attempt.QuizId)
+                .SelectMany(q => q.Questions)
+                .OfType<MatchingQuestion>()
+                .AsNoTracking()
+                .Include(q => q.Pairs)
+                .FirstOrDefaultAsync(q => q.Id == dto.QuestionId)
+                ?? throw new BadRequestException("Питання на відповідність не знайдено в цьому квізі.");
+            matchingAnswers = question.Pairs.ToStoredAnswers(matchingAnswers);
+        }
+
         var existingAnswer = attempt.Answers.FirstOrDefault(a => a.QuestionId == dto.QuestionId);
 
         if (existingAnswer == null)
@@ -315,7 +317,7 @@ public class QuizRepository: IQuizRepository
                 QuestionId = dto.QuestionId,
                 SelectedOptionId = dto.SelectedOptionId,
                 SelectedOptionIds = dto.SelectedOptionIds,
-                MatchingAnswers = dto.MatchingAnswers,
+                MatchingAnswers = matchingAnswers,
                 TextResponse = dto.TextResponse
             };
             _dbContext.Set<QuizAttemptAnswer>().Add(existingAnswer);
@@ -324,7 +326,7 @@ public class QuizRepository: IQuizRepository
         {
             existingAnswer.SelectedOptionId = dto.SelectedOptionId;
             existingAnswer.SelectedOptionIds = dto.SelectedOptionIds;
-            existingAnswer.MatchingAnswers = dto.MatchingAnswers;
+            existingAnswer.MatchingAnswers = matchingAnswers;
             existingAnswer.TextResponse = dto.TextResponse;
         }
 
