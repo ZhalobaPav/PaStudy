@@ -21,7 +21,9 @@
           type="text"
           formControlName="name"
           placeholder="Наприклад: Математичний аналіз"
-          [attr.aria-invalid]="form.get('name')?.invalid && form.get('name')?.touched"
+          [attr.aria-invalid]="
+            form.get('name')?.invalid && form.get('name')?.touched
+          "
         />
         @if (form.get("name")?.touched && form.get("name")?.invalid) {
           <small class="error"
@@ -32,9 +34,7 @@
     </div>
 
     <div class="modal-footer">
-      <button type="button" class="btn" (click)="close()">
-        Скасувати
-      </button>
+      <button type="button" class="btn" (click)="close()">Скасувати</button>
       <button
         type="submit"
         class="btn primary"

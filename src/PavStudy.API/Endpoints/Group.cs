@@ -1,8 +1,8 @@
-﻿using PaStudy.Core.Helpers.DTOs.Group;
+﻿using System.Collections.Immutable;
+using PaStudy.Core.Helpers.DTOs.Group;
 using PaStudy.Core.Interfaces.Repository;
 using PaStudy.Infrastructure.Models;
 using PavStudy.API.Extensions;
-using System.Collections.Immutable;
 
 namespace PavStudy.API.Endpoints;
 

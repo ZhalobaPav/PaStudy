@@ -1,6 +1,6 @@
-﻿using PaStudy.Core.Helpers.DTOs.Users;
+﻿using System.Collections.Immutable;
+using PaStudy.Core.Helpers.DTOs.Users;
 using PaStudy.Core.Helpers.FilterObjects.UserFilters;
-using System.Collections.Immutable;
 
 namespace PaStudy.Core.Interfaces.Service;
 

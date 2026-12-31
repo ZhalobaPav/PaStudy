@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using System.Collections.Immutable;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PaStudy.Core.Entities;
 using PaStudy.Core.Helpers.DTOs.Group;
@@ -8,12 +9,10 @@ using PaStudy.Core.Interfaces.Repository;
 using PaStudy.Infrastructure.Data;
 using PaStudy.Infrastructure.Extensions;
 using PaStudy.Infrastructure.Models;
-using System.Collections.Immutable;
-using System.Security.Claims;
 
 namespace PaStudy.Infrastructure.Repositories;
 
-public class StudentRepository: IStudentRepository
+public class StudentRepository : IStudentRepository
 {
     private readonly PaStudyDbContext _context;
     private readonly UserManager<ApplicationUser> _userManager;
@@ -60,11 +59,11 @@ public class StudentRepository: IStudentRepository
                 GroupNumber = s.Group.GroupNumber,
                 InstitutionNumber = s.Group.InstitutionNumber,
                 Speciality = s.Group.Speciality
-            }: null,
+            } : null,
             Id = s.Id,
 
         }).FirstOrDefaultAsync();
-        if(student == null)
+        if (student == null)
         {
             throw new ArgumentNullException(nameof(student));
         }
@@ -73,7 +72,7 @@ public class StudentRepository: IStudentRepository
     public async Task<ImmutableArray<StudentDto>> GetStudents(CancellationToken cancellationToken, UserFilter userFilter)
     {
         var query = _context.Set<Student>().AsQueryable();
-        if(userFilter.CourseId.HasValue)
+        if (userFilter.CourseId.HasValue)
         {
             int courseId = userFilter.CourseId.Value;
             query = query.Where(s => s.Enrollments.Any(sc => sc.CourseId == courseId));
@@ -85,9 +84,9 @@ public class StudentRepository: IStudentRepository
                                      s.LastName.ToLower().Contains(term));
         }
         var students = await query
-            .Join(_userManager.Users, 
-                student => student.UserId, 
-                user => user.Id, 
+            .Join(_userManager.Users,
+                student => student.UserId,
+                user => user.Id,
                 (student, user) => new { student, user }
             )
             .Select(x => new StudentDto()

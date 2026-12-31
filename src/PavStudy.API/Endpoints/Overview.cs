@@ -1,9 +1,8 @@
-﻿using PaStudy.Core.Helpers.DTOs.Profile;
+﻿using System.Security.Claims;
 using PaStudy.Core.Helpers.FilterObjects.CourseFilters;
 using PaStudy.Core.Interfaces.Service;
 using PaStudy.Infrastructure.Models;
 using PavStudy.API.Extensions;
-using System.Security.Claims;
 
 namespace PavStudy.API.Endpoints;
 

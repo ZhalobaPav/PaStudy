@@ -1,8 +1,7 @@
-﻿using PaStudy.Core.Entities.Assignments.Submission;
-using PaStudy.Core.Helpers.DTOs.Attachment;
+﻿using PaStudy.Core.Helpers.DTOs.Attachment;
 using PaStudy.Core.Helpers.Enums;
 namespace PaStudy.Core.Helpers.DTOs.Submission;
-using SumbissionAttachment = Entities.Attachments.Attachment;
+
 public record CreateSubmissionDto
 {
     public int AssignmentId { get; set; }

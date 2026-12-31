@@ -1,14 +1,14 @@
-﻿using PaStudy.Core.Entities.Attachments;
+﻿using System.Collections.Immutable;
+using PaStudy.Core.Entities.Attachments;
 using PaStudy.Core.Helpers.DTOs.Attachment;
 using PaStudy.Core.Interfaces.Factories;
 using PaStudy.Core.Interfaces.Service;
 using PaStudy.Infrastructure.Data;
-using System.Collections.Immutable;
 
 namespace PaStudy.Infrastructure.Services;
 
 // ARCH-DEVIATION AD-21: service is in the wrong layer.
-public class AttachmentService: IAttachmentService
+public class AttachmentService : IAttachmentService
 {
     private readonly PaStudyDbContext _context;
     private readonly IAttachmentFactory _attachmentFactory;

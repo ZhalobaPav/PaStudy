@@ -1,9 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using PaStudy.Core.Entities;
 using PaStudy.Core.Entities.ConnectionEntities;
 
 namespace PaStudy.Infrastructure.Data.Configurations;
-public class EnrollmentConfiguration: IEntityTypeConfiguration<Enrollment>
+
+public class EnrollmentConfiguration : IEntityTypeConfiguration<Enrollment>
 {
     public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<Enrollment> builder)
     {

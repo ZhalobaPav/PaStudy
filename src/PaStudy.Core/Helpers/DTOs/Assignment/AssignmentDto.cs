@@ -1,7 +1,7 @@
-﻿using PaStudy.Core.Entities.Assignments;
+﻿using System.Collections.Immutable;
+using PaStudy.Core.Entities.Assignments;
 using PaStudy.Core.Helpers.DTOs.Attachment;
 using PaStudy.Core.Helpers.Enums;
-using System.Collections.Immutable;
 
 namespace PaStudy.Core.Helpers.DTOs.Assignment;
 

@@ -1,7 +1,7 @@
-  <div class="modal-card lg">
-    <div class="modal-header">
-      <h2>Додати нове завдання</h2>
-      <button
+<div class="modal-card lg">
+  <div class="modal-header">
+    <h2>Додати нове завдання</h2>
+    <button
       type="button"
       class="btn icon"
       aria-label="Закрити"
@@ -9,79 +9,87 @@
     >
       <svg lucideX></svg>
     </button>
-    </div>
+  </div>
 
-    <form [formGroup]="assignmentForm" (ngSubmit)="onSubmit()">
-      <div class="modal-body">
-        <div class="field">
-          <label for="assignmentType">Тип завдання</label>
-          <select
-            class="input"
-            id="assignmentType"
-            formControlName="assignmentType"
-          >
-            <option [ngValue]="AssignmentTypeEnum.Task">
-              Практичне завдання (з оцінкою)
-            </option>
-            <option [ngValue]="AssignmentTypeEnum.Reading">
-              Матеріал для читання (лекція)
-            </option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="title">Назва завдання</label>
-          <input
-            class="input"
-            id="title"
-            type="text"
-            formControlName="title"
-            placeholder="Завдання"
-            [attr.aria-invalid]="
-              assignmentForm.get('title')?.invalid &&
-              assignmentForm.get('title')?.touched
-            "
-          />
-          @if (
-            assignmentForm.get("title")?.errors?.["required"] &&
-            assignmentForm.get("title")?.touched
-          ) {
-            <small class="error">Назва є обов'язковою</small>
-          }
-        </div>
-
-        <div class="field">
-          <label for="description">Опис (необов'язково)</label>
-          <app-text-editor
-            formControlName="description"
-            placeholder="Опишіть завдання та додайте зображення"
-            (imageUploaded)="onImageUploaded($event)"
-          ></app-text-editor>
-        </div>
-        <div class="field">
-          <label for="dueDate">Дата</label>
-          <input class="input" id="dueDate" formControlName="dueDate" type="date" />
-        </div>
+  <form [formGroup]="assignmentForm" (ngSubmit)="onSubmit()">
+    <div class="modal-body">
+      <div class="field">
+        <label for="assignmentType">Тип завдання</label>
+        <select
+          class="input"
+          id="assignmentType"
+          formControlName="assignmentType"
+        >
+          <option [ngValue]="AssignmentTypeEnum.Task">
+            Практичне завдання (з оцінкою)
+          </option>
+          <option [ngValue]="AssignmentTypeEnum.Reading">
+            Матеріал для читання (лекція)
+          </option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="title">Назва завдання</label>
+        <input
+          class="input"
+          id="title"
+          type="text"
+          formControlName="title"
+          placeholder="Завдання"
+          [attr.aria-invalid]="
+            assignmentForm.get('title')?.invalid &&
+            assignmentForm.get('title')?.touched
+          "
+        />
         @if (
-          assignmentForm.get("assignmentType")?.value !=
-          AssignmentTypeEnum.Reading
+          assignmentForm.get("title")?.errors?.["required"] &&
+          assignmentForm.get("title")?.touched
         ) {
-          <div class="field">
-            <label for="maxPoints">Кількість балів</label>
-            <input class="input" id="maxPoints" formControlName="maxPoints" type="number" />
-          </div>
+          <small class="error">Назва є обов'язковою</small>
         }
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn" (click)="close()">
-          Скасувати
-        </button>
-        <button
-          type="submit"
-          class="btn primary"
-          [disabled]="assignmentForm.invalid || isLoading()"
-        >
-          Створити
-        </button>
+
+      <div class="field">
+        <label for="description">Опис (необов'язково)</label>
+        <app-text-editor
+          formControlName="description"
+          placeholder="Опишіть завдання та додайте зображення"
+          (imageUploaded)="onImageUploaded($event)"
+        ></app-text-editor>
       </div>
-    </form>
-  </div>
+      <div class="field">
+        <label for="dueDate">Дата</label>
+        <input
+          class="input"
+          id="dueDate"
+          formControlName="dueDate"
+          type="date"
+        />
+      </div>
+      @if (
+        assignmentForm.get("assignmentType")?.value !=
+        AssignmentTypeEnum.Reading
+      ) {
+        <div class="field">
+          <label for="maxPoints">Кількість балів</label>
+          <input
+            class="input"
+            id="maxPoints"
+            formControlName="maxPoints"
+            type="number"
+          />
+        </div>
+      }
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn" (click)="close()">Скасувати</button>
+      <button
+        type="submit"
+        class="btn primary"
+        [disabled]="assignmentForm.invalid || isLoading()"
+      >
+        Створити
+      </button>
+    </div>
+  </form>
+</div>

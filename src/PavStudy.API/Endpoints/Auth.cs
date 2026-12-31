@@ -1,8 +1,6 @@
-﻿using Microsoft.AspNetCore.Identity;
-using PaStudy.Core.Helpers.DTOs.Identity;
+﻿using PaStudy.Core.Helpers.DTOs.Identity;
 using PaStudy.Core.Helpers.DTOs.Users;
 using PaStudy.Core.Helpers.StaticData;
-using PaStudy.Infrastructure.ConfigureDependencies;
 using PaStudy.Infrastructure.Models;
 using PaStudy.Infrastructure.Services;
 using PavStudy.API.Extensions;

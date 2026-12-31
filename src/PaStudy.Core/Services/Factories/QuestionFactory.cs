@@ -5,7 +5,7 @@ using PaStudy.Core.Interfaces.Factories;
 
 namespace PaStudy.Core.Services.Factories;
 
-public class QuestionFactory: IQuestionFactory
+public class QuestionFactory : IQuestionFactory
 {
     private readonly IAttachmentFactory _attachmentFactory;
 
@@ -37,7 +37,7 @@ public class QuestionFactory: IQuestionFactory
 
     private ChoiceQuestion CreateChoiceQuestion(CreateQuestionDto createQuestionDto)
     {
-        return new ChoiceQuestion() 
+        return new ChoiceQuestion()
         {
             Options = createQuestionDto.ChoiceInfo.Options.Select(opt => new AwnserOption
             {

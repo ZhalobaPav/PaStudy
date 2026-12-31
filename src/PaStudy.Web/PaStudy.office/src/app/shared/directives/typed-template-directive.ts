@@ -12,7 +12,7 @@ export class TypedTemplate<T extends Record<string, any>> {
 
   static ngTemplateContextGuard<T extends Record<string, any>>(
     directive: TypedTemplate<T>,
-    context: unknown
+    context: unknown,
   ): context is T {
     return true;
   }

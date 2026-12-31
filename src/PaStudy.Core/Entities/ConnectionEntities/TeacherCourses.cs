@@ -1,4 +1,5 @@
 ﻿namespace PaStudy.Core.Entities.ConnectionEntities;
+
 public class TeacherCourses
 {
     public int TeacherId { get; set; }

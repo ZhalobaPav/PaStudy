@@ -3,7 +3,7 @@ using PaStudy.Core.Entities.Base;
 
 namespace PaStudy.Core.Entities;
 
-public class Section: BaseEntity
+public class Section : BaseEntity
 {
     public string Title { get; set; }
     public string? Description { get; set; }

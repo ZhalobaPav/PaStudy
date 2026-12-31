@@ -43,7 +43,10 @@ export class SelectFilterComponent
     return this.optionsFormArray.value.every((el: any) => el.isChecked);
   }
 
-  constructor(private fb: UntypedFormBuilder, private el: ElementRef) {
+  constructor(
+    private fb: UntypedFormBuilder,
+    private el: ElementRef,
+  ) {
     super();
   }
 
@@ -52,13 +55,13 @@ export class SelectFilterComponent
       .pipe(
         first(),
         filter(Boolean),
-        map((state) => state[this.name])
+        map((state) => state[this.name]),
       )
       .subscribe((cachedValue: string[]) => {
         const formValue = this.optionsFormArray.value;
         cachedValue.forEach((value) => {
           const idx = formValue.findIndex(
-            (option: any) => option.value === value
+            (option: any) => option.value === value,
           );
           if (idx >= 0)
             this.optionsFormArray
@@ -71,7 +74,7 @@ export class SelectFilterComponent
 
   private setLabel() {
     const checkedOptions = this.optionsFormArray.value.filter(
-      (option: any) => option.isChecked
+      (option: any) => option.isChecked,
     );
     const checkedLength = checkedOptions.length;
     const optionsLength = this.optionsFormArray.value.length;
@@ -93,7 +96,7 @@ export class SelectFilterComponent
 
   override reset() {
     this.optionsFormArray.patchValue(
-      this.optionsFormArray.value.map((o: any) => ({ ...o, checked: false }))
+      this.optionsFormArray.value.map((o: any) => ({ ...o, checked: false })),
     );
     this.isCollapsed = true;
   }
@@ -104,14 +107,14 @@ export class SelectFilterComponent
 
   setCanReset() {
     const checkedOptions = this.optionsFormArray.value.filter(
-      (option: any) => option.checked
+      (option: any) => option.checked,
     );
     this.canReset = !!checkedOptions.length;
   }
 
   selectAll() {
     this.optionsFormArray.patchValue(
-      this.optionsFormArray.value.map((o: any) => ({ ...o, checked: true }))
+      this.optionsFormArray.value.map((o: any) => ({ ...o, checked: true })),
     );
     this.isCollapsed = false;
   }

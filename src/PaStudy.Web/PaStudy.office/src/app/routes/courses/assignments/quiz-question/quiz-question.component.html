@@ -1,94 +1,104 @@
-  <div class="question-card" [formGroup]="questionForm()">
-    <div class="question-header">
-      <div class="header-left">
-        <span class="question-number">№{{ index() + 1 }}</span>
-      </div>
-
-      <div class="header-actions">
-        <div class="points-badge">
-          <input type="number" formControlName="points" class="input points-input" />
-          <span>балів</span>
-        </div>
-        <button type="button" class="btn icon" aria-label="Видалити питання" (click)="remove.emit()">
-            <svg lucideX></svg>
-          </button>
-      </div>
+<div class="question-card" [formGroup]="questionForm()">
+  <div class="question-header">
+    <div class="header-left">
+      <span class="question-number">№{{ index() + 1 }}</span>
     </div>
 
-    <div>
-      <pa-input
-        formControlName="text"
-        placeholder="Введіть текст питання..."
-        label="Питання"
-      />
+    <div class="header-actions">
+      <div class="points-badge">
+        <input
+          type="number"
+          formControlName="points"
+          class="input points-input"
+        />
+        <span>балів</span>
+      </div>
+      <button
+        type="button"
+        class="btn icon"
+        aria-label="Видалити питання"
+        (click)="remove.emit()"
+      >
+        <svg lucideX></svg>
+      </button>
     </div>
-
-    @if (questionForm().get("type")?.value === QuestionType.SingleChoice) {
-      <div class="answers-section" formGroupName="choiceInfo">
-        <label>Варіанти відповіді:</label>
-
-        <div class="options-list" formArrayName="options">
-          @for (
-            optGroup of options.controls;
-            track optIdx;
-            let optIdx = $index
-          ) {
-            <div class="answer-row" [formGroupName]="optIdx">
-              <input type="checkbox" formControlName="isCorrect" />
-              <input
-                class="input" type="text"
-                formControlName="text"
-                placeholder="Варіант {{ optIdx + 1 }}"
-              />
-              <button
-                type="button"
-                class="btn icon" aria-label="Прибрати рядок"
-                (click)="options.removeAt(optIdx)"
-              >
-            <svg lucideX></svg>
-          </button>
-            </div>
-          }
-        </div>
-
-        <button type="button" class="btn link" (click)="addOption()">
-          <svg lucidePlus size="18"></svg>Додати варіант
-        </button>
-      </div>
-    }
-
-    @if (questionForm().get("type")?.value === QuestionType.Matching) {
-      <div class="answers-section" formGroupName="matchingInfo">
-        <label>Встановіть відповідність:</label>
-
-        <div class="pairs-list" formArrayName="pairs">
-          @for (pairGroup of pairs.controls; track pIdx; let pIdx = $index) {
-            <div class="matching-row" [formGroupName]="pIdx">
-              <input
-                class="input" type="text"
-                formControlName="leftSide"
-                placeholder="Елемент зліва"
-              />
-              <svg lucideArrowLeftRight class="flex-none text-muted"></svg>
-              <input
-                class="input" type="text"
-                formControlName="rightSide"
-                placeholder="Відповідність справа"
-              />
-              <button
-                type="button"
-                class="btn icon" aria-label="Прибрати рядок"
-                (click)="pairs.removeAt(pIdx)"
-              >
-            <svg lucideX></svg>
-          </button>
-            </div>
-          }
-        </div>
-
-        <button type="button" class="btn link" (click)="addPair()">
-          <svg lucidePlus size="18"></svg>Додати пару
-        </button>
-      </div>
-    }
   </div>
+
+  <div>
+    <pa-input
+      formControlName="text"
+      placeholder="Введіть текст питання..."
+      label="Питання"
+    />
+  </div>
+
+  @if (questionForm().get("type")?.value === QuestionType.SingleChoice) {
+    <div class="answers-section" formGroupName="choiceInfo">
+      <label>Варіанти відповіді:</label>
+
+      <div class="options-list" formArrayName="options">
+        @for (optGroup of options.controls; track optIdx; let optIdx = $index) {
+          <div class="answer-row" [formGroupName]="optIdx">
+            <input type="checkbox" formControlName="isCorrect" />
+            <input
+              class="input"
+              type="text"
+              formControlName="text"
+              placeholder="Варіант {{ optIdx + 1 }}"
+            />
+            <button
+              type="button"
+              class="btn icon"
+              aria-label="Прибрати рядок"
+              (click)="options.removeAt(optIdx)"
+            >
+              <svg lucideX></svg>
+            </button>
+          </div>
+        }
+      </div>
+
+      <button type="button" class="btn link" (click)="addOption()">
+        <svg lucidePlus size="18"></svg>Додати варіант
+      </button>
+    </div>
+  }
+
+  @if (questionForm().get("type")?.value === QuestionType.Matching) {
+    <div class="answers-section" formGroupName="matchingInfo">
+      <label>Встановіть відповідність:</label>
+
+      <div class="pairs-list" formArrayName="pairs">
+        @for (pairGroup of pairs.controls; track pIdx; let pIdx = $index) {
+          <div class="matching-row" [formGroupName]="pIdx">
+            <input
+              class="input"
+              type="text"
+              formControlName="leftSide"
+              placeholder="Елемент зліва"
+            />
+            <svg lucideArrowLeftRight class="flex-none text-muted"></svg>
+            <input
+              class="input"
+              type="text"
+              formControlName="rightSide"
+              placeholder="Відповідність справа"
+            />
+            <button
+              type="button"
+              class="btn icon"
+              aria-label="Прибрати рядок"
+              (click)="pairs.removeAt(pIdx)"
+            >
+              <svg lucideX></svg>
+            </button>
+          </div>
+        }
+      </div>
+
+      <button type="button" class="btn link" (click)="addPair()">
+        <svg lucidePlus size="18"></svg>Додати пару
+      </button>
+    </div>
+  }
+</div>

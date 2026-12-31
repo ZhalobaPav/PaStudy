@@ -37,7 +37,7 @@ export class UserListComponent implements OnInit {
         take(1),
         tap((response) => {
           this.users = response;
-        })
+        }),
       )
       .subscribe();
   }

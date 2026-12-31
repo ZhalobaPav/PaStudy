@@ -1,20 +1,19 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Collections.Immutable;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Mvc;
 using PaStudy.Core.Entities;
 using PaStudy.Core.Helpers.DTOs.Assignment;
 using PaStudy.Core.Helpers.DTOs.Assignment.Quiz;
 using PaStudy.Core.Helpers.DTOs.Reponses;
 using PaStudy.Core.Helpers.DTOs.Section;
-using PaStudy.Core.Helpers.Exceptions;
 using PaStudy.Core.Interfaces.Repository;
 using PaStudy.Core.Interfaces.Service;
 using PaStudy.Infrastructure.Models;
 using PavStudy.API.Extensions;
-using System.Collections.Immutable;
-using System.Security.Claims;
 
 namespace PavStudy.API.Endpoints;
 
-public class Assignment: EndpointGroupBase
+public class Assignment : EndpointGroupBase
 {
     public override void Map(WebApplication app)
     {

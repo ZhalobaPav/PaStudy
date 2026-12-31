@@ -1,7 +1,6 @@
 ﻿using PaStudy.Core.Entities;
 using PaStudy.Core.Entities.Assignments;
 using PaStudy.Core.Helpers.DTOs.Assignment;
-using PaStudy.Core.Helpers.DTOs.Attachment;
 using PaStudy.Core.Helpers.DTOs.Reponses;
 using PaStudy.Core.Helpers.DTOs.Section;
 

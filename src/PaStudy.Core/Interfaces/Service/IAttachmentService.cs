@@ -1,6 +1,6 @@
-﻿using PaStudy.Core.Entities.Attachments;
+﻿using System.Collections.Immutable;
+using PaStudy.Core.Entities.Attachments;
 using PaStudy.Core.Helpers.DTOs.Attachment;
-using System.Collections.Immutable;
 
 namespace PaStudy.Core.Interfaces.Service;
 

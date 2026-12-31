@@ -1,6 +1,6 @@
 ﻿namespace PaStudy.Core.Helpers.Enums;
 
-public enum FilterUserProfile: byte
+public enum FilterUserProfile : byte
 {
     OnlyStudents = 0,
     OnlyTeachers = 1,

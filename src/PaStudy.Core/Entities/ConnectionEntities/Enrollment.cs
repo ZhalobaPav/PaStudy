@@ -2,7 +2,8 @@
 using PaStudy.Core.Helpers.Enums;
 
 namespace PaStudy.Core.Entities.ConnectionEntities;
-public class Enrollment: BaseAuditableEntity
+
+public class Enrollment : BaseAuditableEntity
 {
     public decimal? FinalGrade { get; set; }
     public double Progress { get; set; }

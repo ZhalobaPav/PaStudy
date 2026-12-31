@@ -1,5 +1,4 @@
-﻿using PaStudy.Core.Entities.Assignments;
-using PaStudy.Core.Helpers.DTOs.Assignment.Quiz;
+﻿using PaStudy.Core.Helpers.DTOs.Assignment.Quiz;
 
 namespace PaStudy.Core.Interfaces.Repository;
 

@@ -4,7 +4,7 @@ using PaStudy.Core.Entities.Base;
 
 namespace PaStudy.Infrastructure.Data.Interceptors;
 
-public class AuditableEntityInterceptors: SaveChangesInterceptor
+public class AuditableEntityInterceptors : SaveChangesInterceptor
 {
     private readonly TimeProvider _dateTime;
 
@@ -27,7 +27,7 @@ public class AuditableEntityInterceptors: SaveChangesInterceptor
 
     public void UpdateEntitiesTimestamps(DbContext context)
     {
-        if(context == null) return;
+        if (context == null) return;
         var entries = context.ChangeTracker.Entries<BaseAuditableEntity>();
         var utcNow = _dateTime.GetUtcNow();
 

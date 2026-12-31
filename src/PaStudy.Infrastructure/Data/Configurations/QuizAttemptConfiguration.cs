@@ -1,8 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using PaStudy.Core.Entities.Assignments;
-using System.Text.Json;
 
 namespace PaStudy.Infrastructure.Data.Configurations;
 

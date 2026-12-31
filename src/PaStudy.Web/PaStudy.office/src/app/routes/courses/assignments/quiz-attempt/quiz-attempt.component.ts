@@ -141,9 +141,7 @@ export class QuizAttemptComponent implements OnInit {
       .saveAnswer(this.attemptInfo()!.attemptId, patchDto)
       .subscribe({
         next: () => {
-          console.log(
-            `Answer to question ${patchDto.questionId} saved.`,
-          );
+          console.log(`Answer to question ${patchDto.questionId} saved.`);
         },
         error: (err) => {
           console.error('Failed to save the answer', err);

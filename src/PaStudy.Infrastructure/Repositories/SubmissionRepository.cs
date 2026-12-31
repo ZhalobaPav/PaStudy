@@ -1,11 +1,12 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using System.Collections.Immutable;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PaStudy.Core.Entities;
 using PaStudy.Core.Entities.Assignments;
 using PaStudy.Core.Entities.Assignments.Submission;
 using PaStudy.Core.Entities.ConnectionEntities;
 using PaStudy.Core.Entities.Notification;
-using PaStudy.Core.Helpers.DTOs.Assignment.Quiz;
 using PaStudy.Core.Helpers.DTOs.Attachment;
 using PaStudy.Core.Helpers.DTOs.Notification;
 using PaStudy.Core.Helpers.DTOs.Submission;
@@ -17,13 +18,11 @@ using PaStudy.Core.Interfaces.Repository;
 using PaStudy.Infrastructure.Data;
 using PaStudy.Infrastructure.Extensions;
 using PaStudy.Infrastructure.Models;
-using System.Collections.Immutable;
-using System.Security.Claims;
 
 namespace PaStudy.Infrastructure.Repositories;
 
 // ARCH-DEVIATION AD-15: repositories must not depend on other repositories.
-public class SubmissionRepository: ISubmissionRepository
+public class SubmissionRepository : ISubmissionRepository
 {
     private readonly PaStudyDbContext _dbContext;
     private readonly ITeacherRepository _teacherRepository;
@@ -31,8 +30,8 @@ public class SubmissionRepository: ISubmissionRepository
     private readonly UserManager<ApplicationUser> _userManager;
 
     public SubmissionRepository(
-        PaStudyDbContext dbContext, 
-        ITeacherRepository teacherRepository, 
+        PaStudyDbContext dbContext,
+        ITeacherRepository teacherRepository,
         INotificationRepository notificationRepository,
         UserManager<ApplicationUser> userManager
         )
@@ -68,7 +67,7 @@ public class SubmissionRepository: ISubmissionRepository
                 .Join(_dbContext.Set<Student>().AsNoTracking(), q => q.UserId, student => student.UserId, (attempt, student) => new { attempt, student })
                 .Select(qa => new SubmissionListItemDto
                 {
-                    Id = qa.attempt.Id, 
+                    Id = qa.attempt.Id,
                     StudentId = null,
                     StudentFullName = qa.student.LastName.Trim() + " " + qa.student.FirstName.Trim() + " " + qa.student.MiddleName.Trim(),
                     SubmittedAt = qa.attempt.SubmittedAt ?? qa.attempt.StartedAt,
@@ -117,7 +116,8 @@ public class SubmissionRepository: ISubmissionRepository
         var courseId = submission.Assignment.Section.CourseId;
         var courseTitle = submission.Assignment.Section.Course.Title;
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (string.IsNullOrEmpty(userId)){
+        if (string.IsNullOrEmpty(userId))
+        {
             throw new UnauthorizedAccessException("User must be authenticated to grade submissions");
         }
         var canManage = await _teacherRepository.CanUserManageCourse(user, courseId);
@@ -226,7 +226,7 @@ public class SubmissionRepository: ISubmissionRepository
                         StudentInfo = new StudentInfo(
                             (s.Student.LastName + " " + s.Student.FirstName + " " + s.Student.MiddleName).Trim(),
                             u.Email
-                        ), 
+                        ),
                         AssignmentInfo = new AssignmentInfo(
                             s.Assignment.Title,
                             s.Assignment.Description,
@@ -255,7 +255,7 @@ public class SubmissionRepository: ISubmissionRepository
 
     public async Task CreateSubmission(Submission submission)
     {
-        if(submission == null)
+        if (submission == null)
         {
             throw new ArgumentNullException(nameof(submission));
         }

@@ -4,7 +4,7 @@ using PaStudy.Core.Entities.Notification;
 
 namespace PaStudy.Infrastructure.Data.Configurations;
 
-public class NotificationConfiguration: IEntityTypeConfiguration<Notification>
+public class NotificationConfiguration : IEntityTypeConfiguration<Notification>
 {
     public void Configure(EntityTypeBuilder<Notification> builder)
     {
@@ -33,7 +33,7 @@ public class NotificationConfiguration: IEntityTypeConfiguration<Notification>
             .IsRequired();
 
         builder.Property(n => n.RecipientUserId)
-            .HasMaxLength(450) 
+            .HasMaxLength(450)
             .IsRequired(false);
 
         builder.HasOne(n => n.Course)

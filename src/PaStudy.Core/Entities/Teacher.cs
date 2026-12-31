@@ -2,6 +2,7 @@
 using PaStudy.Core.Entities.ConnectionEntities;
 
 namespace PaStudy.Core.Entities;
+
 public class Teacher : BaseAuditableEntity
 {
     public string UserId { get; set; }

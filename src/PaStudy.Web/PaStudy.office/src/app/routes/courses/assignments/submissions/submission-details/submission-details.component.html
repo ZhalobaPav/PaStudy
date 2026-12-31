@@ -21,19 +21,12 @@
                 >
               </div>
             </div>
-            <span
-              class="text-muted group-open:rotate-180 transition-transform"
-            >
+            <span class="text-muted group-open:rotate-180 transition-transform">
               <svg lucideChevronDown></svg>
             </span>
           </summary>
-          <div
-            class="p-6 border-t border-line prose max-w-none"
-          >
-            <div
-              [innerHTML]="info.description"
-              class="text-ink italic"
-            ></div>
+          <div class="p-6 border-t border-line prose max-w-none">
+            <div [innerHTML]="info.description" class="text-ink italic"></div>
           </div>
         </details>
       }
@@ -51,8 +44,7 @@
             </h3>
           </div>
           <div class="text-right">
-            <span
-              class="block text-sm text-muted font-bold tracking-wider"
+            <span class="block text-sm text-muted font-bold tracking-wider"
               >Здано:</span
             >
             <span class="text-ink font-medium">{{
@@ -79,13 +71,9 @@
     </div>
 
     <div class="lg:w-96 space-y-6">
-      <div
-        class="bg-paper p-6 rounded-lg border border-line sticky top-6"
-      >
+      <div class="bg-paper p-6 rounded-lg border border-line sticky top-6">
         <div class="flex justify-between items-start mb-6">
-          <h3 class="flex items-center gap-2">
-            Оцінювання
-          </h3>
+          <h3 class="flex items-center gap-2">Оцінювання</h3>
 
           @if (data.status === 2) {
             <span
@@ -105,12 +93,8 @@
             <div
               class="animate-in fade-in slide-in-from-right-4 duration-300 space-y-6"
             >
-              <div
-                class="p-6 border border-line rounded-lg text-center"
-              >
-
-                <span
-                  class="block text-sm text-muted font-medium mb-2"
+              <div class="p-6 border border-line rounded-lg text-center">
+                <span class="block text-sm text-muted font-medium mb-2"
                   >Підсумковий бал</span
                 >
                 <div class="font-head text-xl font-bold text-bad">
@@ -122,9 +106,7 @@
               </div>
 
               <div class="space-y-3">
-                <h4
-                  class="text-sm font-bold text-ink flex items-center gap-2"
-                >
+                <h4 class="text-sm font-bold text-ink flex items-center gap-2">
                   <svg lucideMessageSquare class="text-primary" size="16"></svg>
                   Ваш відгук:
                 </h4>
@@ -137,14 +119,10 @@
                 </div>
               </div>
 
-              <button
-                (click)="data.status = 1"
-                class="btn w-full"
-              >
+              <button (click)="data.status = 1" class="btn w-full">
                 Змінити оцінку
               </button>
             </div>
-
           } @else {
             <div
               class="space-y-6 animate-in fade-in slide-in-from-left-4 duration-300"
@@ -170,9 +148,7 @@
                 <label class="text-sm font-semibold text-ink"
                   >Відгук вчителя:</label
                 >
-                <div
-                  class="border border-line rounded-lg overflow-hidden"
-                >
+                <div class="border border-line rounded-lg overflow-hidden">
                   <app-text-editor
                     [(ngModel)]="feedback"
                     (imageUploaded)="handleImageUpload($event)"

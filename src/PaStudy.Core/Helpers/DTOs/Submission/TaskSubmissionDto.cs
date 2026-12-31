@@ -1,7 +1,7 @@
-﻿using PaStudy.Core.Helpers.DTOs.Assignment.Quiz;
+﻿using System.Collections.Immutable;
+using PaStudy.Core.Helpers.DTOs.Assignment.Quiz;
 using PaStudy.Core.Helpers.DTOs.Attachment;
 using PaStudy.Core.Helpers.Enums;
-using System.Collections.Immutable;
 
 namespace PaStudy.Core.Helpers.DTOs.Submission;
 
@@ -28,7 +28,7 @@ public record TaskSubmissionDto
 }
 public record StudentInfo(string studentFullName, string? studentEmail);
 
-public record AssignmentInfo (string Title, string Description, DateTime? DueDate, int MaxPoints);
+public record AssignmentInfo(string Title, string Description, DateTime? DueDate, int MaxPoints);
 public record SubmissionListItemDto
 {
     public int Id { get; set; }

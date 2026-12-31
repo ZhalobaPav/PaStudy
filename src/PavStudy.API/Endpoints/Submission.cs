@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Mvc;
 using PaStudy.Core.Helpers.DTOs.Submission;
 using PaStudy.Core.Helpers.FilterObjects.Submissions;
 using PaStudy.Core.Helpers.StaticData;
@@ -6,8 +7,6 @@ using PaStudy.Core.Interfaces.Repository;
 using PaStudy.Core.Interfaces.Service;
 using PaStudy.Infrastructure.Models;
 using PavStudy.API.Extensions;
-using System.Collections.Immutable;
-using System.Security.Claims;
 
 namespace PavStudy.API.Endpoints;
 

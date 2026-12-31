@@ -8,11 +8,7 @@ import {
   signal,
   computed,
 } from '@angular/core';
-import {
-  LucideArrowLeft,
-  LucideBell,
-  LucideInbox,
-} from '@lucide/angular';
+import { LucideArrowLeft, LucideBell, LucideInbox } from '@lucide/angular';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BreadcrumbComponent } from '../breadcrumb/breadcrumb.component';
 import { MenuService } from '../../../core/bootstrap/menu.service';

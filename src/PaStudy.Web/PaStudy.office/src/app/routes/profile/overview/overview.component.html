@@ -42,7 +42,10 @@
                 <p [innerHTML]="course.description" class="course-desc"></p>
 
                 <div class="course-footer">
-                  <a class="btn" [routerLink]="['/courses/course-details/', course.id]">
+                  <a
+                    class="btn"
+                    [routerLink]="['/courses/course-details/', course.id]"
+                  >
                     Перейти
                   </a>
                 </div>

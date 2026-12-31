@@ -2,7 +2,8 @@
 using PaStudy.Core.Entities;
 
 namespace PaStudy.Infrastructure.Data.Configurations;
-public class GroupConfiguration: IEntityTypeConfiguration<Group>
+
+public class GroupConfiguration : IEntityTypeConfiguration<Group>
 {
     public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<Group> builder)
     {

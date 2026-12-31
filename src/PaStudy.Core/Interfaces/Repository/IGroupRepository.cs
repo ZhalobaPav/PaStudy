@@ -1,5 +1,5 @@
-﻿using PaStudy.Core.Helpers.DTOs.Group;
-using System.Collections.Immutable;
+﻿using System.Collections.Immutable;
+using PaStudy.Core.Helpers.DTOs.Group;
 
 namespace PaStudy.Core.Interfaces.Repository;
 
