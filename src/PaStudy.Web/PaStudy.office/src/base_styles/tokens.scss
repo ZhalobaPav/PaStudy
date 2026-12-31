@@ -1,0 +1,46 @@
+/* Єдине місце, де задаються кольори, розміри й шрифти. Зразок: docs/design/design.css. */
+:root {
+  color-scheme: light;
+
+  --ink: #151d33; /* основний текст */
+  --muted: #56607a; /* другорядний текст */
+  --line: #d8deea; /* лінії та рамки */
+  --field: #a9b2c6; /* рамка поля вводу */
+  --paper: #ffffff;
+  --tint: #f4f6fb; /* спокійна підкладка */
+  --off: #e6e9f0; /* неактивна кнопка */
+  --off-ink: #636c82;
+  --scrim: rgb(21 29 51 / 0.55); /* фон під діалогом */
+
+  --primary: #2342c4; /* дії, посилання, активне */
+  --primary-dark: #1a3199;
+  --primary-tint: #e8edfd;
+  --good: #17713f; /* готово */
+  --good-tint: #e3f4ea;
+  --bad: #bd2835; /* помилки, видалення, оцінка */
+  --bad-tint: #fdebed;
+  --wait: #8a5200; /* очікує */
+  --wait-tint: #fff1d1;
+
+  --r: 8px;
+  --r-lg: 12px;
+  --shadow: 0 12px 32px rgb(21 29 51 / 0.18); /* лише для діалогів і меню */
+
+  --text: "Golos Text", system-ui, sans-serif;
+  --head: Podkova, Georgia, serif; /* h1, h2, логотип, назви курсів, оцінка, таймер */
+  --head-w: 700;
+  --head-k: 1.12; /* Podkova дрібніша на вигляд, тому трохи більша */
+
+  --t-sm: 14px;
+  --t: 16px;
+  --t-md: 18px;
+  --t-lg: 22px;
+  --t-xl: 32px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --t-xl: 26px;
+    --t-lg: 20px;
+  }
+}

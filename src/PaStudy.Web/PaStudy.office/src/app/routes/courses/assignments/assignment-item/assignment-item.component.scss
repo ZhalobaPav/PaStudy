@@ -6,19 +6,17 @@
   padding: 14px 20px; /* Даємо простір всередині картки */
   margin-bottom: 12px;
   border-radius: 12px; /* Більш м'яке та сучасне закруглення кутів */
-  border: 1px solid #eef2f5;
+  border: 1px solid var(--line);
   text-decoration: none;
   transition: all 0.25s ease-in-out; /* Плавна анімація для ховеру */
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02); /* Легка тінь */
-  background-color: white;
+  background-color: var(--paper);
   // Ефекти при наведенні мишкою
   &:hover {
     transform: translateY(-2px); /* Картка ніби піднімається */
-    border-color: #d1dbe5;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06); /* Тінь стає глибшою */
+    border-color: var(--line);
 
     h2 {
-      color: #3964fe; /* Текст назви підсвічується твоїм фірмовим синім */
+      color: var(--primary); /* Текст назви підсвічується твоїм фірмовим синім */
     }
   }
 
@@ -35,9 +33,10 @@
     }
 
     h2 {
-      font-size: 15px;
+      font-family: var(--text);
+      font-size: var(--t);
       font-weight: 500;
-      color: #1e293b; /* Глибокий темний колір замість чисто чорного */
+      color: var(--ink); /* Глибокий темний колір замість чисто чорного */
       margin: 0;
       transition: color 0.2s ease;
     }
@@ -48,8 +47,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #e8f8f0; /* Світло-зелений пастельний фон */
-    color: #2ecc71; /* Яскраво-зелена галочка */
+    background-color: var(--good-tint); /* Світло-зелений пастельний фон */
+    color: var(--good); /* Яскраво-зелена галочка */
     border-radius: 50%;
     width: 26px;
     height: 26px;

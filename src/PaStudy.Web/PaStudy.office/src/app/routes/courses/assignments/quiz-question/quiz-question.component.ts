@@ -7,12 +7,11 @@ import {
 } from '@angular/forms';
 import { PaInputComponent } from '../../../../shared/components/pa-input/pa-input.component';
 import { QuestionType } from '../../../../shared/components/table/models/table.models';
-import { ScrollViewComponent } from '../../../../shared/components/scroll-view/scroll-view.component';
 
 @Component({
   selector: 'app-quiz-question',
   standalone: true,
-  imports: [ReactiveFormsModule, PaInputComponent, ScrollViewComponent],
+  imports: [ReactiveFormsModule, PaInputComponent],
   templateUrl: './quiz-question.component.html',
   styleUrl: './quiz-question.component.scss',
 })

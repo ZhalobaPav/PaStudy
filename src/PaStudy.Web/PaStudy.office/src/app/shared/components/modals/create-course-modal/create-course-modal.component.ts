@@ -51,7 +51,7 @@ export class CreateCourseModalComponent
   private initForm(): void {
     this.courseForm = this.fb.nonNullable.group<CourseForm>({
       title: this.fb.nonNullable.control('', [Validators.required]),
-      description: this.fb.nonNullable.control('', [Validators.required]),
+      description: this.fb.nonNullable.control(''),
       categoryId: this.fb.nonNullable.control(-1, [Validators.required]),
     });
   }

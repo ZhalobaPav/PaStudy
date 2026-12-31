@@ -22,7 +22,7 @@
       <section class="courses-section">
         @if (isTeacher()) {
           <div>
-            <button class="submit-btn" (click)="openCreateCourseModal()">
+            <button class="btn primary my-4" (click)="openCreateCourseModal()">
               Створити курс
             </button>
           </div>
@@ -57,7 +57,7 @@
                         <a
                           [routerLink]="['/courses/course-details/', course.id]"
                         >
-                          <button class="btn-go">Перейти</button>
+                          <button class="btn">Перейти</button>
                         </a>
                       </div>
                     </div>
@@ -75,7 +75,7 @@
 
                   <div class="course-footer">
                     <a [routerLink]="['/courses/course-details/', course.id]">
-                      <button class="btn-go">Перейти</button>
+                      <button class="btn">Перейти</button>
                     </a>
                   </div>
                 </div>

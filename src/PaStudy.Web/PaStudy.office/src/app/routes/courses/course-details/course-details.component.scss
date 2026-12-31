@@ -5,9 +5,9 @@
   width: 60%;
   padding: 0 20px;
   margin: 0 auto;
-  outline: solid 0.2px rgba(0, 0, 0, 0.25);
+  outline: 1px solid var(--line);
   min-height: 100vh;
-  background-color: white;
+  background-color: var(--paper);
 }
 
 .title {
@@ -41,15 +41,15 @@
     &::before {
       bottom: 0;
       left: 0;
-      border-left: 3px solid rgb(12, 9, 9);
-      border-bottom: 3px solid rgb(12, 9, 9);
+      border-left: 3px solid var(--ink);
+      border-bottom: 3px solid var(--ink);
     }
 
     &::after {
       top: 0;
       right: 0;
-      border-right: 3px solid rgb(20, 4, 4);
-      border-top: 3px solid rgb(20, 4, 4);
+      border-right: 3px solid var(--ink);
+      border-top: 3px solid var(--ink);
     }
 
     &:hover {

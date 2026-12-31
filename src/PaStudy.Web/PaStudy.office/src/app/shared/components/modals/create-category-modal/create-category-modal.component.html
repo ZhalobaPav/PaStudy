@@ -1,22 +1,30 @@
 <div class="modal-card">
   <div class="modal-header">
     <h2>Створення нової категорії</h2>
-    <button class="close-icon" (click)="close()">×</button>
+    <button
+      type="button"
+      class="btn icon"
+      aria-label="Закрити"
+      (click)="close()"
+    >
+      <span class="material-icons" aria-hidden="true">close</span>
+    </button>
   </div>
 
   <form [formGroup]="form" (ngSubmit)="submit()">
     <div class="modal-body">
-      <div class="form-group">
+      <div class="field">
         <label for="newCategoryName">Назва категорії</label>
         <input
+          class="input"
           id="newCategoryName"
           type="text"
           formControlName="name"
           placeholder="Наприклад: Математичний аналіз"
-          [class.error]="form.get('name')?.invalid && form.get('name')?.touched"
+          [attr.aria-invalid]="form.get('name')?.invalid && form.get('name')?.touched"
         />
         @if (form.get("name")?.touched && form.get("name")?.invalid) {
-          <small class="error-text"
+          <small class="error"
             >Назва категорії є обов'язковою (мін. 3 символи)</small
           >
         }
@@ -24,12 +32,12 @@
     </div>
 
     <div class="modal-footer">
-      <button type="button" class="btn-secondary" (click)="close()">
+      <button type="button" class="btn" (click)="close()">
         Скасувати
       </button>
       <button
         type="submit"
-        class="btn-primary"
+        class="btn primary"
         [disabled]="form.invalid || isSubmitting"
       >
         @if (isSubmitting) {

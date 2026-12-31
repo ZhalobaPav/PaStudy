@@ -1,13 +1,14 @@
-<form [formGroup]="infoForm" (ngSubmit)="saveInfo()" class="modal-body">
+<form [formGroup]="infoForm" (ngSubmit)="saveInfo()" class="grid gap-5">
   <div class="title">
     @if (isEditMode()) {
-      <div class="form-group">
+      <div class="field">
         <label for="courseTitle">Назва курсу</label>
         <input
+          class="input"
           id="courseTitle"
           type="text"
           formControlName="title"
-          [class.error]="
+          [attr.aria-invalid]="
             infoForm.get('title')?.invalid && infoForm.get('title')?.touched
           "
         />
@@ -18,9 +19,9 @@
   </div>
 
   @if (isEditMode()) {
-    <div class="form-group">
+    <div class="field">
       <label for="courseCategory">Категорія курсу</label>
-      <select id="courseCategory" formControlName="categoryId">
+      <select class="input" id="courseCategory" formControlName="categoryId">
         <option [ngValue]="null" disabled>Оберіть категорію...</option>
         @for (cat of categories(); track cat.id) {
           <option [ngValue]="cat.id">{{ cat.name }}</option>
@@ -31,7 +32,7 @@
 
   <div class="description">
     @if (isEditMode()) {
-      <div class="edit-input-group">
+      <div class="field">
         <label for="courseDesc">Опис курсу</label>
         <app-text-editor
           formControlName="description"
@@ -48,7 +49,7 @@
     <div class="action-buttons">
       <button
         type="submit"
-        class="submit-btn"
+        class="btn primary my-4"
         [disabled]="infoForm.invalid || isSubmitting()"
       >
         {{ isSubmitting() ? "Збереження..." : "Зберегти зміни" }}

@@ -13,6 +13,7 @@ export class ModalService {
     config: Partial<DialogConfig<D, DialogRef<R, T>>> = {},
   ) {
     return this.dialog.open<R, D, T>(component, {
+      autoFocus: 'input, select, textarea',
       ...config,
       data,
       backdropClass: 'modal-backdrop-blur',

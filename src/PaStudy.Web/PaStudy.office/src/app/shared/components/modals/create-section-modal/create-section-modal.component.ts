@@ -40,7 +40,7 @@ export class CreateSectionModalComponent
           Validators.maxLength(200),
         ],
       ],
-      description: ['', [Validators.required]],
+      description: [''],
       courseId: [this.data.courseId, [Validators.required]],
     });
   }

@@ -1,9 +1,26 @@
-:host ::ng-deep .custom-quill .ql-container {
-  min-height: 150px;
-  border-bottom-left-radius: 8px;
-  border-bottom-right-radius: 8px;
+:host,
+:host ::ng-deep quill-editor {
+  display: block;
 }
-:host ::ng-deep .ql-toolbar {
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
+
+:host ::ng-deep {
+  .ql-toolbar.ql-snow {
+    border-color: var(--field);
+    border-bottom-color: var(--line);
+    border-radius: var(--r) var(--r) 0 0;
+    background: var(--tint);
+    font-family: var(--text);
+  }
+  .ql-container.ql-snow {
+    border-color: var(--field);
+    border-radius: 0 0 var(--r) var(--r);
+    font: var(--t) / 1.5 var(--text);
+  }
+  .ql-editor {
+    min-height: 120px;
+  }
+  .ql-editor.ql-blank::before {
+    color: var(--muted);
+    font-style: normal;
+  }
 }

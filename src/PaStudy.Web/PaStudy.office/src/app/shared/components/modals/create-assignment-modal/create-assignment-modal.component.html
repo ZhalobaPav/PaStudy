@@ -1,17 +1,23 @@
-<app-scroll-view>
-  <div class="modal-card scrollable">
+  <div class="modal-card lg">
     <div class="modal-header">
       <h2>Додати нове завдання</h2>
-      <button class="close-icon" (click)="close()">×</button>
+      <button
+      type="button"
+      class="btn icon"
+      aria-label="Закрити"
+      (click)="close()"
+    >
+      <span class="material-icons" aria-hidden="true">close</span>
+    </button>
     </div>
 
     <form [formGroup]="assignmentForm" (ngSubmit)="onSubmit()">
       <div class="modal-body">
-        <div class="form-group">
+        <div class="field">
           <label for="assignmentType">Тип завдання</label>
           <select
+            class="input"
             id="assignmentType"
-            class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
             formControlName="assignmentType"
           >
             <option [ngValue]="AssignmentTypeEnum.Task">
@@ -22,14 +28,15 @@
             </option>
           </select>
         </div>
-        <div class="form-group">
+        <div class="field">
           <label for="title">Назва завдання</label>
           <input
+            class="input"
             id="title"
             type="text"
             formControlName="title"
             placeholder="Завдання"
-            [class.error]="
+            [attr.aria-invalid]="
               assignmentForm.get('title')?.invalid &&
               assignmentForm.get('title')?.touched
             "
@@ -38,11 +45,11 @@
             assignmentForm.get("title")?.errors?.["required"] &&
             assignmentForm.get("title")?.touched
           ) {
-            <small class="error-text">Назва є обов'язковою</small>
+            <small class="error">Назва є обов'язковою</small>
           }
         </div>
 
-        <div class="form-group">
+        <div class="field">
           <label for="description">Опис (необов'язково)</label>
           <app-text-editor
             formControlName="description"
@@ -50,27 +57,27 @@
             (imageUploaded)="onImageUploaded($event)"
           ></app-text-editor>
         </div>
-        <div class="form-group">
+        <div class="field">
           <label for="dueDate">Дата</label>
-          <input id="dueDate" formControlName="dueDate" rows="3" type="date" />
+          <input class="input" id="dueDate" formControlName="dueDate" type="date" />
         </div>
         @if (
           assignmentForm.get("assignmentType")?.value !=
           AssignmentTypeEnum.Reading
         ) {
-          <div class="form-group">
+          <div class="field">
             <label for="maxPoints">Кількість балів</label>
-            <input id="maxPoints" formControlName="maxPoints" type="number" />
+            <input class="input" id="maxPoints" formControlName="maxPoints" type="number" />
           </div>
         }
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn-secondary" (click)="close()">
+        <button type="button" class="btn" (click)="close()">
           Скасувати
         </button>
         <button
           type="submit"
-          class="btn-primary"
+          class="btn primary"
           [disabled]="assignmentForm.invalid || isLoading()"
         >
           Створити
@@ -78,4 +85,3 @@
       </div>
     </form>
   </div>
-</app-scroll-view>

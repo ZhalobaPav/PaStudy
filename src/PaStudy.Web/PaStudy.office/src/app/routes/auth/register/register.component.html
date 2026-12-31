@@ -6,83 +6,83 @@
 
   <div class="form-grid">
     <!-- Left column -->
-    <div class="form-field">
+    <div class="field">
       <label>Ім'я</label>
-      <input class="register-control" formControlName="firstName" type="text" />
+      <input class="input" formControlName="firstName" type="text" />
     </div>
 
-    <div class="form-field">
+    <div class="field">
       <label>Прізвище</label>
-      <input class="register-control" formControlName="lastName" type="text" />
+      <input class="input" formControlName="lastName" type="text" />
     </div>
 
-    <div class="form-field">
+    <div class="field">
       <label>По батькові</label>
       <input
-        class="register-control"
+        class="input"
         formControlName="middleName"
         type="text"
       />
     </div>
 
-    <div class="form-field">
+    <div class="field">
       <label>Нікнейм</label>
       <input
-        class="register-control"
+        class="input"
         formControlName="displayName"
         type="text"
       />
     </div>
 
-    <div class="form-field">
+    <div class="field">
       <label>Дата народження</label>
       <input
-        class="register-control"
+        class="input"
         formControlName="dateOfBirth"
         type="date"
       />
     </div>
 
     <!-- Right column -->
-    <div class="form-field">
+    <div class="field">
       <label>Email</label>
-      <input class="register-control" formControlName="email" type="email" />
+      <input class="input" formControlName="email" type="email" />
     </div>
 
-    <div class="form-field">
+    <div class="field">
       <label>Телефон</label>
       <input
-        class="register-control"
+        class="input"
         formControlName="phoneNumber"
         type="text"
       />
     </div>
 
-    <div class="form-field">
+    <div class="field">
       <label>Пароль</label>
       <input
-        class="register-control"
+        class="input"
         formControlName="password"
         type="password"
-        [class.is-invalid]="
+        [attr.aria-invalid]="
           registerForm.get('password')?.invalid &&
           registerForm.get('password')?.touched
         "
       />
     </div>
 
-    <div class="form-field">
+    <div class="field">
       <label>Підтвердження пароля</label>
       <input
-        class="register-control"
+        class="input"
         formControlName="confirmPassword"
         type="password"
       />
     </div>
 
-    <div class="form-field">
+    <div class="field">
       <label>Група</label>
-      <select class="register-control" formControlName="groupId">
+      <select class="input" formControlName="groupId">
         <option [value]="null">Не є куратором</option>
         @for (group of groups; track group.id) {
           <option [value]="group.id">
@@ -95,7 +95,7 @@
   <button
     [disabled]="registerForm.invalid"
     type="submit"
-    class="btn-primary"
+    class="btn primary"
     (click)="submit()"
   >
     Зареєструватися

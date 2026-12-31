@@ -47,4 +47,4 @@ Angular 17, ASP.NET Core (.NET 10), MSSQL.
 - [Рішення](docs/decisions/README.md): чому зроблено саме так
 - [Тікети](https://github.com/ZhalobaPav/PaStudy/issues): що робимо
 
-Пуш у `main` одразу розгортає застосунок на сервер.
+Автоматичне розгортання вимкнено: сайт переїжджає на інший хостинг. Старий процес лежить у `.github/workflows/deploy.yml`, у GitHub Actions він вимкнений.

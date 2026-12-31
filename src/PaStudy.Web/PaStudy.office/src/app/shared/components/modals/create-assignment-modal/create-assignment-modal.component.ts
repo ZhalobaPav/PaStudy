@@ -12,7 +12,6 @@ import { AssignmentService } from '../../../../routes/courses/assignments/assign
 import { AssignmentType } from '../../../enums/assignment-type';
 import { finalize, of, switchMap, take, tap } from 'rxjs';
 import { TextEditorComponent } from '../../text-editor/text-editor.component';
-import { ScrollViewComponent } from '../../scroll-view/scroll-view.component';
 import {
   PendingImage,
   UploadAttachment,
@@ -45,7 +44,6 @@ interface AttachmentFormGroup {
   imports: [
     ReactiveFormsModule,
     TextEditorComponent,
-    ScrollViewComponent,
     QuizQuestionComponent,
   ],
   templateUrl: './create-assignment-modal.component.html',
@@ -72,7 +70,7 @@ export class CreateAssignmentModalComponent
   initForm() {
     this.assignmentForm = this.fb.nonNullable.group<AssignmentForm>({
       title: this.fb.nonNullable.control('', [Validators.required]),
-      description: this.fb.control('', [Validators.required]),
+      description: this.fb.control(''),
       dueDate: this.fb.control(null),
       maxPoints: this.fb.nonNullable.control(1),
       attachments: this.fb.array<FormGroup<AttachmentFormGroup>>([]),

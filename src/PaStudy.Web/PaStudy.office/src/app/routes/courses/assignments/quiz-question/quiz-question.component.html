@@ -1,4 +1,3 @@
-<app-scroll-view>
   <div class="question-card" [formGroup]="questionForm()">
     <div class="question-header">
       <div class="header-left">
@@ -7,16 +6,16 @@
 
       <div class="header-actions">
         <div class="points-badge">
-          <input type="number" formControlName="points" class="points-input" />
+          <input type="number" formControlName="points" class="input points-input" />
           <span>балів</span>
         </div>
-        <button type="button" class="delete-btn" (click)="remove.emit()">
-          ×
-        </button>
+        <button type="button" class="btn icon" aria-label="Видалити питання" (click)="remove.emit()">
+            <span class="material-icons" aria-hidden="true">close</span>
+          </button>
       </div>
     </div>
 
-    <div class="form-group">
+    <div>
       <pa-input
         formControlName="text"
         placeholder="Введіть текст питання..."
@@ -37,22 +36,22 @@
             <div class="answer-row" [formGroupName]="optIdx">
               <input type="checkbox" formControlName="isCorrect" />
               <input
-                type="text"
+                class="input" type="text"
                 formControlName="text"
                 placeholder="Варіант {{ optIdx + 1 }}"
               />
               <button
                 type="button"
-                class="remove-opt"
+                class="btn icon" aria-label="Прибрати рядок"
                 (click)="options.removeAt(optIdx)"
               >
-                ×
-              </button>
+            <span class="material-icons" aria-hidden="true">close</span>
+          </button>
             </div>
           }
         </div>
 
-        <button type="button" class="add-link" (click)="addOption()">
+        <button type="button" class="btn link" (click)="addOption()">
           + Додати варіант
         </button>
       </div>
@@ -66,31 +65,30 @@
           @for (pairGroup of pairs.controls; track pIdx; let pIdx = $index) {
             <div class="matching-row" [formGroupName]="pIdx">
               <input
-                type="text"
+                class="input" type="text"
                 formControlName="leftSide"
                 placeholder="Елемент зліва"
               />
               <span class="match-arrow">↔</span>
               <input
-                type="text"
+                class="input" type="text"
                 formControlName="rightSide"
                 placeholder="Відповідність справа"
               />
               <button
                 type="button"
-                class="remove-opt"
+                class="btn icon" aria-label="Прибрати рядок"
                 (click)="pairs.removeAt(pIdx)"
               >
-                ×
-              </button>
+            <span class="material-icons" aria-hidden="true">close</span>
+          </button>
             </div>
           }
         </div>
 
-        <button type="button" class="add-link" (click)="addPair()">
+        <button type="button" class="btn link" (click)="addPair()">
           + Додати пару
         </button>
       </div>
     }
   </div>
-</app-scroll-view>

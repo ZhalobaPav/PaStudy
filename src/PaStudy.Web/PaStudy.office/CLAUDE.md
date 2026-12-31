@@ -52,6 +52,8 @@ npm test -- --watch=false --browsers=ChromeHeadless
 ## Стилі та доступність
 
 - Вигляд бери з макета сторінки в `docs/design/` (у корені репозиторію), а не з наявних стилів. `preview.html` не читай, він великий.
+- Кольори, розміри й шрифти лише з `src/base_styles/tokens.scss`. У Tailwind ті самі назви (`text-muted`, `bg-tint`), стандартної палітри на кшталт `gray-500` немає.
+- Готові класи в `base.styles.scss`: `.btn` (`primary`, `danger`, `link`, `icon`), `.field`, `.input`, `.error`, `.modal-card` (`lg`). Помилку поля позначає `aria-invalid`.
 - Розмітка й відступи на Tailwind. Складні елементи (діалог, таблиця, дата) з Angular Material. SCSS лише для того, чого не зробити утилітами.
 - Клікабельне це `button` або `a`, а не `div`. Поля мають `label`, кнопки-іконки мають `aria-label`.
 - HTML із редактора показуй лише через `[innerHTML]`, без `bypassSecurityTrustHtml`.

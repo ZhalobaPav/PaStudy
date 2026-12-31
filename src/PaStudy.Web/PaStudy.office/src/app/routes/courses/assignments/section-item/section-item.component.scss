@@ -1,12 +1,12 @@
 .section {
-  border: solid 1px #e0e0e0;
+  border: solid 1px var(--line);
   padding: 10px;
   border-radius: 16px;
   margin-top: 1rem;
   overflow: hidden;
 
-  background-color: #f8fafc;
+  background-color: var(--tint);
   .section-description {
-    border-bottom: 1px solid;
+    border-bottom: 1px solid var(--line);
   }
 }

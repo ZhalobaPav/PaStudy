@@ -1,10 +1,9 @@
 .question-card {
-  background: #ffffff;
-  border: 1px solid #e0e0e0;
+  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 24px;
   margin-bottom: 24px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
 
   .card-header {
     display: flex;
@@ -18,17 +17,17 @@
       font-size: 1.25rem;
       font-weight: 600;
       line-height: 1.4;
-      color: #333;
+      color: var(--ink);
 
       .question-number {
-        color: #666;
+        color: var(--muted);
         margin-right: 4px;
       }
     }
 
     .points-badge {
-      background: #f0f4f8;
-      color: #5c6ac4;
+      background: var(--primary-tint);
+      color: var(--primary);
       padding: 6px 12px;
       border-radius: 20px;
       font-size: 0.875rem;
@@ -45,25 +44,26 @@
     .option-item {
       display: flex;
       align-items: center;
+      gap: 12px;
       padding: 16px;
-      border: 2px solid #edf2f7;
+      border: 2px solid var(--line);
       border-radius: 8px;
       cursor: pointer;
       transition: all 0.2s ease;
       margin: 0;
 
       &:hover {
-        border-color: #cbd5e0;
-        background-color: #f7fafc;
+        border-color: var(--line);
+        background-color: var(--tint);
       }
 
       // Стилі для вибраного стану
       &.selected {
-        border-color: #5c6ac4;
-        background-color: #f0f4ff;
+        border-color: var(--primary);
+        background-color: var(--primary-tint);
 
         .custom-radio {
-          border-color: #5c6ac4;
+          border-color: var(--primary);
           &::after {
             transform: scale(1);
           }
@@ -77,7 +77,7 @@
       .custom-radio {
         width: 20px;
         height: 20px;
-        border: 2px solid #cbd5e0;
+        border: 2px solid var(--line);
         border-radius: 50%;
         margin-right: 16px;
         position: relative;
@@ -89,7 +89,7 @@
           content: "";
           width: 10px;
           height: 10px;
-          background-color: #5c6ac4;
+          background-color: var(--primary);
           border-radius: 50%;
           transform: scale(0);
           transition: transform 0.2s ease;
@@ -98,7 +98,7 @@
 
       .option-text {
         font-size: 1rem;
-        color: #4a5568;
+        color: var(--muted);
       }
     }
   }
@@ -114,8 +114,8 @@
     justify-content: space-between;
     gap: 20px;
     padding: 16px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: var(--tint);
+    border: 1px solid var(--line);
     border-radius: 8px;
 
     @media (max-width: 600px) {
@@ -127,7 +127,7 @@
     .left-item {
       flex: 1;
       font-size: 1rem;
-      color: #334155;
+      color: var(--ink);
       font-weight: 500;
     }
 
@@ -137,22 +137,22 @@
       .matching-select {
         width: 100%;
         padding: 12px;
-        border: 2px solid #cbd5e1;
+        border: 2px solid var(--line);
         border-radius: 6px;
         font-size: 1rem;
-        color: #1e293b;
-        background-color: white;
+        color: var(--ink);
+        background-color: var(--paper);
         cursor: pointer;
         transition: border-color 0.2s;
 
         &:focus {
           outline: none;
-          border-color: #5c6ac4;
+          border-color: var(--primary);
         }
 
         &:invalid,
         option[value=""] {
-          color: #94a3b8;
+          color: var(--muted);
         }
       }
     }

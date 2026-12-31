@@ -1,18 +1,18 @@
-@import "../../../../base_styles/variables.scss";
 .page-header-inner {
   display: flex;
-  gap: 20px;
-  background-color: map-get($bg-colors, "profile-header");
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--paper);
   padding: 1rem;
   margin-bottom: 1rem;
-  border-radius: var(--mat-sys-corner-medium);
-  color: $color-nav-text-color;
+  color: var(--ink);
 }
 
 .page-header-title {
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 400;
+  font-size: calc(20px * var(--head-k));
 }
 
 .logout {
@@ -36,7 +36,7 @@
     user-select: none;
 
     &:hover {
-      background-color: rgba(0, 0, 0, 0.05);
+      background-color: var(--tint);
       transform: scale(1.05);
     }
 
@@ -49,8 +49,8 @@
       position: absolute;
       top: 2px;
       right: 2px;
-      background-color: #ef4444; // Яскравий червоний (Tailwind red-500)
-      color: white;
+      background-color: var(--bad); // Яскравий червоний (Tailwind red-500)
+      color: var(--paper);
       font-size: 0.75rem;
       font-weight: 700;
       border-radius: 9999px;
@@ -61,7 +61,6 @@
       align-items: center;
       justify-content: center;
       border: 2px solid white; // Візуально відділяє бадж від фону хедера
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
       animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
   }
@@ -74,14 +73,12 @@
     margin-top: 12px;
     width: 360px;
     max-height: 480px;
-    background-color: white;
+    background-color: var(--paper);
     border-radius: 12px;
-    box-shadow:
-      0 10px 25px -5px rgba(0, 0, 0, 0.1),
-      0 8px 10px -6px rgba(0, 0, 0, 0.1);
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--line);
     overflow-y: auto;
     z-index: 1000;
+    box-shadow: var(--shadow);
     animation: slideDown 0.2s ease-out;
 
     // Скроллбар (робимо його тонким і акуратним)
@@ -92,14 +89,14 @@
       background: transparent;
     }
     &::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+      background: var(--line);
       border-radius: 3px;
     }
 
     // Елемент списку (одне сповіщення)
     .notif-item {
       padding: 14px 16px;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--line);
       cursor: pointer;
       transition: background-color 0.15s ease;
       position: relative;
@@ -109,34 +106,34 @@
       }
 
       &:hover {
-        background-color: #f8fafc;
+        background-color: var(--tint);
       }
 
       h4 {
         margin: 0 0 4px 0;
         font-size: 0.95rem;
         font-weight: 600;
-        color: #1e293b;
+        color: var(--ink);
         line-height: 1.3;
       }
 
       p {
         margin: 0;
         font-size: 0.85rem;
-        color: #64748b;
+        color: var(--muted);
         line-height: 1.4;
       }
 
       // Стилі для НЕПРОЧИТАНОГО сповіщення
       &.unread {
-        background-color: #f0fdf4; // Легкий зеленкуватий/блакитний відтінок для привернення уваги
+        background-color: var(--good-tint); // Легкий зеленкуватий/блакитний відтінок для привернення уваги
 
         &:hover {
-          background-color: #ecfdf5;
+          background-color: var(--good-tint);
         }
 
         h4 {
-          color: #0f172a; // Робимо шрифт темнішим/жирнішим
+          color: var(--ink); // Робимо шрифт темнішим/жирнішим
         }
 
         // Маленька кольорова крапка-індикатор непрочитаного збоку
@@ -147,7 +144,7 @@
           top: 20px;
           width: 6px;
           height: 6px;
-          background-color: #22c55e; // Зелений або синій колір
+          background-color: var(--good); // Зелений або синій колір
           border-radius: 50%;
         }
       }
@@ -158,7 +155,7 @@
       margin: 0;
       padding: 32px 16px;
       text-align: center;
-      color: #94a3b8;
+      color: var(--muted);
       font-size: 0.9rem;
     }
   }
