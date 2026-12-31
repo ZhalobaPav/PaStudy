@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роботи студентів · PaStudy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Podkova:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="profile-teacher.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3h17a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H4z" fill="#2342c4"/><path d="M4 3h4v22H4z" fill="#1a3199"/><path d="M11 8h10v6H11z" fill="#fff"/></svg>PaStudy</a>
+  <nav class="nav" aria-label="Головна навігація">
+    <a href="profile-teacher.html">Кабінет</a>
+    <a href="courses.html" aria-current="page">Курси</a>
+    <a href="users.html">Користувачі</a>
+  </nav>
+  <div class="top-end">
+    <button class="btn icon" type="button" aria-label="Сповіщення, 2 нових"><span class="material-icons" aria-hidden="true">notifications</span><span class="count">2</span></button>
+    <span class="avatar" aria-hidden="true">КО</span><span class="top-name sm">Коваленко Олена</span>
+    <a class="btn icon" href="login.html" aria-label="Вийти з акаунту" title="Вийти з акаунту"><span class="material-icons" aria-hidden="true">logout</span></a>
+  </div>
+</div></header>
+<main class="page">
+<div class="head"><div><a class="back" href="course-teacher.html"><span class="material-icons" aria-hidden="true">arrow_back</span>Назад до курсу</a><h1>Сторінка-візитка</h1></div><button class="btn danger" type="button"><span class="material-icons" aria-hidden="true">delete</span>Видалити</button></div>
+<nav class="tabs" aria-label="Розділи завдання"><a href="task-teacher.html">Інструкція</a><a href="task-grading.html" aria-current="page">Оцінювання</a></nav>
+<table class="table"><thead><tr><th scope="col">Студент</th><th scope="col">Здано</th><th scope="col">Статус</th><th scope="col" class="r">Оцінка</th></tr></thead><tbody>
+<tr><td data-l="Студент"><span class="person"><span class="avatar" aria-hidden="true">БІ</span><a href="submission-graded.html">Бондаренко Іван</a></span></td><td data-l="Здано"><span class="num">31.12.2026, 16:40</span></td><td data-l="Статус"><span class="tag good">Оцінено</span></td><td data-l="Оцінка" class="r num">18</td></tr>
+<tr><td data-l="Студент"><span class="person"><span class="avatar" aria-hidden="true">ШМ</span><a href="submission.html">Шевченко Марія</a></span></td><td data-l="Здано"><span class="num">31.12.2026, 16:40</span></td><td data-l="Статус"><span class="tag wait">Очікує оцінки</span></td><td data-l="Оцінка" class="r num">—</td></tr>
+<tr><td data-l="Студент"><span class="person"><span class="avatar" aria-hidden="true">ТС</span><a href="submission.html">Ткаченко Софія</a></span></td><td data-l="Здано"><span class="num">30.12.2026, 19:05</span></td><td data-l="Статус"><span class="tag wait">Очікує оцінки</span></td><td data-l="Оцінка" class="r num">—</td></tr>
+</tbody></table>
+</main>
+</body>
+</html>

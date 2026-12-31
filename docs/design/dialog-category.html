@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нова категорія · PaStudy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Podkova:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="profile-teacher.html"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3h17a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H4z" fill="#2342c4"/><path d="M4 3h4v22H4z" fill="#1a3199"/><path d="M11 8h10v6H11z" fill="#fff"/></svg>PaStudy</a>
+  <nav class="nav" aria-label="Головна навігація">
+    <a href="profile-teacher.html" aria-current="page">Кабінет</a>
+    <a href="courses.html">Курси</a>
+    <a href="users.html">Користувачі</a>
+  </nav>
+  <div class="top-end">
+    <button class="btn icon" type="button" aria-label="Сповіщення, 2 нових"><span class="material-icons" aria-hidden="true">notifications</span><span class="count">2</span></button>
+    <span class="avatar" aria-hidden="true">КО</span><span class="top-name sm">Коваленко Олена</span>
+    <a class="btn icon" href="login.html" aria-label="Вийти з акаунту" title="Вийти з акаунту"><span class="material-icons" aria-hidden="true">logout</span></a>
+  </div>
+</div></header>
+<main class="page">
+<div class="head"><div style="display:flex;gap:20px;align-items:center"><span class="avatar lg" aria-hidden="true">КО</span><div class="stack-y" style="gap:6px"><h1>Коваленко Олена</h1><div class="row sm"><span class="tag info">Викладач</span><span class="muted">olena@example.com</span></div></div></div><a class="btn primary" href="dialog-course.html"><span class="material-icons" aria-hidden="true">add</span>Створити курс</a></div>
+<section class="stack-y"><h2>Мої курси <span class="muted num">5</span></h2>
+<div class="books">
+<a class="book " href="course-teacher.html"><span class="book-label"><strong>Основи веброзробки</strong><span>Програмування</span></span><p>HTML, CSS і JavaScript: від першої сторінки до невеликого застосунку.</p></a>
+<a class="book " href="course-teacher.html"><span class="book-label"><strong>Бази даних</strong><span>Програмування</span></span><p>Проєктування схем, SQL-запити та індекси.</p></a>
+<a class="book b2" href="course-teacher.html"><span class="book-label"><strong>Лінійна алгебра</strong><span>Математика</span></span><p>Матриці, вектори та системи рівнянь.</p></a>
+<a class="book b2" href="course-teacher.html"><span class="book-label"><strong>Математичний аналіз</strong><span>Математика</span></span><p>Границі, похідні та інтеграли.</p></a>
+<a class="book b3" href="course-teacher.html"><span class="book-label"><strong>Історія України</strong><span>Гуманітарні науки</span></span><p>Від Київської Русі до сучасності.</p></a>
+</div></section>
+</main>
+<div class="scrim"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dt"><header><h2 id="dt">Нова категорія</h2><button class="btn icon" type="button" aria-label="Закрити"><span class="material-icons" aria-hidden="true">close</span></button></header><div class="dialog-body"><div class="field"><label for="n">Назва категорії</label><input class="input" id="n" value="Ма" aria-invalid="true" aria-describedby="ne"><span class="error" id="ne">Щонайменше 3 символи</span></div></div><footer><button class="btn" type="button">Скасувати</button><button class="btn primary" type="button">Створити категорію</button></footer></div></div>
+</body>
+</html>
