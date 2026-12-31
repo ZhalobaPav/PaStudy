@@ -22,3 +22,13 @@
 - Тексти для користувача українською, назви в коді англійською.
 - Секрети не потрапляють у репозиторій: ні в `appsettings*.json`, ні в `environment.*.ts`.
 - Нові залежності (NuGet, npm) спершу погоджуй.
+
+## Економія токенів
+
+- Не читай: `package-lock.json`, `Migrations/*.Designer.cs`, `PaStudyDbContextModelSnapshot.cs`. Схему бази видно з `Data/Configurations` і сутностей.
+- `docs/architecture-deviations.md` великий: шукай потрібне через `git grep "AD-XX"`.
+- Папка API зветься `PavStudy.API` (з «v»), решта `PaStudy.*`.
+- У назвах є одруки, шукай саме так: `Awnser`, `Reponses`, `contsants`, `intereceptor`, `Extenstions`, `Feadback`.
+- Збирай лише проєкт API, а не рішення: `NotificationService` не компілюється.
+- Тестів бекенду немає. Перевірка: збірка і запит до запущеного API.
+- Пуш у `main` одразу розгортає застосунок на сервер.

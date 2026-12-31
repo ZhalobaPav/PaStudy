@@ -58,3 +58,12 @@ npm test -- --watch=false --browsers=ChromeHeadless
 ## Назви
 
 Файли в `kebab-case` з типом у назві: `course-list.component.ts`, `course.service.ts`. Observable закінчується на `$`, сигнал без суфікса.
+
+## Особливості цього коду
+
+- `HttpAuth` ковтає помилки: повертає `EMPTY`, тож `error` і `catchError` у компоненті не спрацюють, а потік просто завершиться. Стан помилки з ним не показати, спершу треба змінити `HttpAuth`.
+- Адресу API додає `core/interceptors/auth.intercept.ts`, токен додає `token.intereceptor.ts`.
+- Сторінка входу відкривається і як `/login`, і як `/auth/login`: `AuthModule` підключено ще й у `AppModule`.
+- Чинний запуск через `AppModule`. `app.config.ts` не використовується, глобальні провайдери додавай у модуль.
+- Порожні заготовки: `routes/groups/groups.component`, `routes/students`.
+- Єдиний тест `app.component.spec.ts` це застарілий шаблон CLI. Перевірка змін: `npm run build`. Попередження про бюджети й `quill-delta` є давно.
