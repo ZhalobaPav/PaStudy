@@ -30,9 +30,9 @@
         <tr class="student-note">
           <th scope="row">Здано</th>
           <td>
-            <span class="show-full-span" (click)="expand()">{{
-              isExpand() ? "Згорнути" : "Показати повністю"
-            }}</span>
+            <button type="button" class="btn link" (click)="expand()">
+              {{ isExpand() ? "Згорнути" : "Показати повністю" }}
+            </button>
             <div
               #noteContainer
               class="student-note-wrapper"

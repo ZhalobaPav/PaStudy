@@ -1,6 +1,6 @@
 ﻿namespace PaStudy.Core.Helpers.Enums;
 
-public enum AssignmentType: byte
+public enum AssignmentType : byte
 {
     Quiz = 1,
     Task = 2,

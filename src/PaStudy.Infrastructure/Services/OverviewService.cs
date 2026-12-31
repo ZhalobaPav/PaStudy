@@ -1,16 +1,15 @@
-﻿using PaStudy.Core.Entities;
+﻿using System.Security.Claims;
 using PaStudy.Core.Helpers.DTOs.Identity;
 using PaStudy.Core.Helpers.DTOs.Profile;
 using PaStudy.Core.Helpers.FilterObjects.CourseFilters;
 using PaStudy.Core.Interfaces.Repository;
 using PaStudy.Core.Interfaces.Service;
 using PaStudy.Infrastructure.Helpers;
-using System.Security.Claims;
 
 namespace PaStudy.Infrastructure.Services;
 
 // ARCH-DEVIATION AD-21: service is in the wrong layer.
-public class OverviewService: IOverviewService
+public class OverviewService : IOverviewService
 {
     private readonly ICourseRepository _courseRepository;
     private readonly IStudentRepository _studentRepository;
@@ -27,27 +26,27 @@ public class OverviewService: IOverviewService
     {
         var roleClaim = user.FindFirst(ClaimTypes.Role).Value;
         var role = IdentityHelper.GetUserRoleNumber(roleClaim);
-        if (role == null) 
+        if (role == null)
         {
             throw new UnauthorizedAccessException("You cannot get this info before authorization");
         }
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (userId == null) 
+        if (userId == null)
         {
             throw new UnauthorizedAccessException("You cannot get this info before authentication");
         }
         var fullName = "";
-        if(role == UserRole.Student)
+        if (role == UserRole.Student)
         {
             var student = await _studentRepository.GetStudentByUserId(userId);
             fullName = student.LastName + " " + student.FirstName;
-        } 
+        }
         else
         {
-            var teacher = await _teacherRepository.GetByUserIdAsync(userId);
+            var teacher = await _teacherRepository.GetByUserIdAsync(userId, cancellationToken);
             fullName = teacher.LastName + " " + teacher.FirstName;
         }
-        
+
         var email = user.FindFirst(ClaimTypes.Email)?.Value;
         courseFilter.CourseQuantity = CourseQuantity.Enrolled;
         courseFilter.PageNumber = 1;

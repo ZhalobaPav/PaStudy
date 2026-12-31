@@ -1,11 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Mvc;
 using PaStudy.Core.Entities.Notification;
 using PaStudy.Core.Helpers.DTOs.Notification;
 using PaStudy.Core.Interfaces.Repository;
 using PaStudy.Core.Interfaces.Service;
 using PaStudy.Infrastructure.Models;
 using PavStudy.API.Extensions;
-using System.Security.Claims;
 
 namespace PavStudy.API.Endpoints;
 

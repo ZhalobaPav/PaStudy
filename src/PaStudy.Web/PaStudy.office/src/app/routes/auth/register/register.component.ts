@@ -4,7 +4,7 @@ import { customPasswordValidator } from '../shared/validators/password.validator
 import { confirmPasswordValidator } from '../shared/validators/confirmPassword.validator';
 import { AuthService } from '../auth.service';
 import { UserRole } from '../../../shared/enums/userRole';
-import { catchError, take, tap } from 'rxjs';
+import { take, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { GroupsService } from '../../groups/groups.service';
 import { IGroup } from '../../../shared/models/group';
@@ -25,7 +25,6 @@ export class RegisterComponent implements OnInit {
       .getGroups()
       .pipe(take(1))
       .subscribe((groups) => {
-        console.log(groups);
         this.groups = groups;
       });
   }
@@ -66,7 +65,7 @@ export class RegisterComponent implements OnInit {
       .register(payload)
       .pipe(
         takeUntilDestroyed(this.destroyRef),
-        tap((response) => {
+        tap(() => {
           this.router.navigate(['']);
         }),
       )

@@ -1,10 +1,10 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using PaStudy.Core.Entities;
 using PaStudy.Infrastructure.Models;
 
 namespace PaStudy.Infrastructure.Data.Configurations;
-public class TeacherConfiguration: IEntityTypeConfiguration<Teacher>
+
+public class TeacherConfiguration : IEntityTypeConfiguration<Teacher>
 {
     public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<Teacher> builder)
     {
@@ -23,8 +23,8 @@ public class TeacherConfiguration: IEntityTypeConfiguration<Teacher>
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.
-            HasOne(t =>t.GroupOfCurator)
-            .WithOne(t=> t.CuratorOfGroup)
+            HasOne(t => t.GroupOfCurator)
+            .WithOne(t => t.CuratorOfGroup)
             .HasForeignKey<Teacher>(t => t.GroupId)
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired(false);

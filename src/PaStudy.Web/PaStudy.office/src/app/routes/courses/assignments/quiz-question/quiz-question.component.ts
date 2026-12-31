@@ -1,9 +1,5 @@
 import { Component, inject, input, output, signal } from '@angular/core';
-import {
-  LucideArrowLeftRight,
-  LucidePlus,
-  LucideX,
-} from '@lucide/angular';
+import { LucideArrowLeftRight, LucidePlus, LucideX } from '@lucide/angular';
 import {
   FormArray,
   FormBuilder,

@@ -1,5 +1,6 @@
 ﻿namespace PaStudy.Core.Entities.Base;
-public abstract class BaseAuditableEntity: BaseEntity
+
+public abstract class BaseAuditableEntity : BaseEntity
 {
     public DateTimeOffset Created { get; set; }
 

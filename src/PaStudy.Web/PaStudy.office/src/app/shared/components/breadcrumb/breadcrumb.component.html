@@ -1,15 +1,19 @@
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
-    @for (item of navItems; track trackByNavItem($index, item); let isFirst =
-    $first) {
-        <li class="breadcrumb-item">
-        @if(isFirst) {
-            <a routerLink="/" class="link">{{ item }}</a>
-        } @if(!isFirst) {
-            <svg lucideChevronRight class="inline" size="16"></svg>
-            <span>{{ item }}</span>
+    @for (
+      item of navItems;
+      track trackByNavItem($index, item);
+      let isFirst = $first
+    ) {
+      <li class="breadcrumb-item">
+        @if (isFirst) {
+          <a routerLink="/" class="link">{{ item }}</a>
         }
-        </li>
+        @if (!isFirst) {
+          <svg lucideChevronRight class="inline" size="16"></svg>
+          <span>{{ item }}</span>
+        }
+      </li>
     }
   </ol>
 </nav>

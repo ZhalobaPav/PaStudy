@@ -5,7 +5,7 @@ using PaStudy.Core.Interfaces.Factories;
 
 namespace PaStudy.Core.Services.Factories;
 
-public class AttachmentFactory: IAttachmentFactory
+public class AttachmentFactory : IAttachmentFactory
 {
     public Attachment CreateAttachment(CreateAttachmentDto attachmentDto)
     {
@@ -17,7 +17,7 @@ public class AttachmentFactory: IAttachmentFactory
         };
     }
 
-    public ImageAttachment CreateImage(CreateAttachmentDto attachmentDto) 
+    public ImageAttachment CreateImage(CreateAttachmentDto attachmentDto)
     {
         return new ImageAttachment
         {

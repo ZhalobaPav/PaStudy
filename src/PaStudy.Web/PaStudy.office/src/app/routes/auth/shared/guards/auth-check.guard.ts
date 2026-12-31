@@ -9,7 +9,7 @@ import { AuthService } from '../../auth.service';
 
 export const authCheckGuard = (
   route: ActivatedRouteSnapshot,
-  state: RouterStateSnapshot
+  state: RouterStateSnapshot,
 ) => {
   const authService = inject(AuthService);
   const router = inject(Router);

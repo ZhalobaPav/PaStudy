@@ -9,7 +9,8 @@
 
           <div
             class="timer-badge flex items-center gap-2"
-            [class.danger]="timeLeftSeconds() <= 60">
+            [class.danger]="timeLeftSeconds() <= 60"
+          >
             <svg lucideClock></svg>
             <span>
               Залишилось: <strong>{{ formattedTime() }}</strong>

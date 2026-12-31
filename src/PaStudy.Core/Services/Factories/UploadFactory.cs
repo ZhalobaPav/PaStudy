@@ -5,7 +5,7 @@ using PaStudy.Core.Interfaces.Factories;
 namespace PaStudy.Core.Services.Factories;
 
 // ARCH-DEVIATION AD-02: IFormFile is an ASP.NET type; Core should accept a Stream and metadata.
-public class UploadFactory: IUploadFactory
+public class UploadFactory : IUploadFactory
 {
     public Task<CreateAttachmentDto> CreateDtoAsync(IFormFile file, string savedUrl, int? width = null, int? height = null)
     {

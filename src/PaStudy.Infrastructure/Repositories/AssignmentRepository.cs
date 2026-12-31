@@ -1,12 +1,12 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using System.Collections.Immutable;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using PaStudy.Core.Entities;
 using PaStudy.Core.Entities.Assignments;
-using PaStudy.Core.Entities.Assignments.Questions;
 using PaStudy.Core.Entities.Assignments.Submission;
 using PaStudy.Core.Entities.Attachments;
 using PaStudy.Core.Helpers.DTOs.Assignment;
-using PaStudy.Core.Helpers.DTOs.Assignment.Quiz;
 using PaStudy.Core.Helpers.DTOs.Attachment;
 using PaStudy.Core.Helpers.DTOs.Section;
 using PaStudy.Core.Helpers.Enums;
@@ -17,13 +17,11 @@ using PaStudy.Core.Interfaces.Factories;
 using PaStudy.Core.Interfaces.Repository;
 using PaStudy.Infrastructure.Data;
 using PaStudy.Infrastructure.Extensions;
-using System.Collections.Immutable;
-using System.Security.Claims;
 
 namespace PaStudy.Infrastructure.Repositories;
 
 // ARCH-DEVIATION AD-15: repositories must not depend on other repositories.
-public class AssignmentRepository: IAssignmentRepository
+public class AssignmentRepository : IAssignmentRepository
 {
     private readonly PaStudyDbContext _dbContext;
     private readonly IAttachmentFactory _attachmentFactory;
@@ -43,14 +41,14 @@ public class AssignmentRepository: IAssignmentRepository
         await assignments.AddAsync(assignment, ct);
         await _dbContext.SaveChangesAsync(ct);
         return assignment;
-    } 
+    }
     public async Task<Section> CreateSectionAsync(Section section, CancellationToken ct = default)
     {
         var sections = _dbContext.Set<Section>();
         int nextOrder = await sections
             .Where(s => s.CourseId == section.CourseId)
             .Select(s => (int?)s.Order)
-            .MaxAsync() ?? 0;
+            .MaxAsync(ct) ?? 0;
         section.Order = nextOrder + 1;
         await sections.AddAsync(section, ct);
         await _dbContext.SaveChangesAsync(ct);
@@ -145,8 +143,8 @@ public class AssignmentRepository: IAssignmentRepository
                                 .FirstOrDefault() == SubmissionStatus.Rejected
                                     ? AssignmentStatus.NotStarted
                                     : AssignmentStatus.Submited
-                                    }).ToImmutableArray()
-                                })
+                }).ToImmutableArray()
+            })
             .ToListAsync(cancellationToken);
 
         if (sectionsData.Count == 0)
@@ -237,17 +235,17 @@ public class AssignmentRepository: IAssignmentRepository
                     .Select(s => new SubmissionInfo(
                         s.Status != SubmissionStatus.Draft && s.Status != SubmissionStatus.Rejected,
                         a.AssignmentType == AssignmentType.Task ? new TaskSubmissionDto((
-                        (TaskSubmission)s).StudentNotes, 
+                        (TaskSubmission)s).StudentNotes,
                         ((TaskSubmission)s).Attachments.Select(att => new AttachmentDto
-                            {
-                                FileName = att.FileName,
-                                FileUrl = att.FileUrl,
-                                ContentType = att.ContentType,
-                                ImageInfo = (att.ContentType == "image/jpeg" || att.ContentType == "image/png" || att.ContentType == "image/gif")
+                        {
+                            FileName = att.FileName,
+                            FileUrl = att.FileUrl,
+                            ContentType = att.ContentType,
+                            ImageInfo = (att.ContentType == "image/jpeg" || att.ContentType == "image/png" || att.ContentType == "image/gif")
                                         ? new ImageAttachmentInfo(
                                             ((ImageAttachment)att).Width,
                                             ((ImageAttachment)att).Height) : null
-                            }).ToImmutableArray()) : null,
+                        }).ToImmutableArray()) : null,
                         null,
                         s.SubmittedAt,
                         s.Grade,

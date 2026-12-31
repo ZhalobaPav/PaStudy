@@ -1,6 +1,5 @@
 import {
   AfterViewChecked,
-  AfterViewInit,
   Component,
   computed,
   ElementRef,
@@ -9,7 +8,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { Assignment } from '../models/assignment-item';
-import { DatePipe, NgClass } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { AssignmentType } from '../../../../shared/enums/assignment-type';
 
 @Component({

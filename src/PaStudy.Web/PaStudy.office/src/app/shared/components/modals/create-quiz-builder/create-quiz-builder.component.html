@@ -63,7 +63,12 @@
             {{ buttonLabel() }}
           </button>
 
-          <button type="button" class="btn icon" aria-label="Вибрати тип питання" [matMenuTriggerFor]="menu">
+          <button
+            type="button"
+            class="btn icon"
+            aria-label="Вибрати тип питання"
+            [matMenuTriggerFor]="menu"
+          >
             <svg lucideChevronDown></svg>
           </button>
 
@@ -81,22 +86,20 @@
         </div>
       </div>
     </div>
-      <div class="modal-footer">
-        <button type="button" class="btn" (click)="close()">
-          Скасувати
-        </button>
-        <button
-          type="submit"
-          class="btn primary"
-          (click)="onSubmit()"
-          [disabled]="quizForm.invalid || isLoading()"
-        >
-          @if (isLoading()) {
-            <span>Завантаження...</span>
-          } @else {
-            <span>Створити тест</span>
-          }
-        </button>
-      </div>
+    <div class="modal-footer">
+      <button type="button" class="btn" (click)="close()">Скасувати</button>
+      <button
+        type="submit"
+        class="btn primary"
+        (click)="onSubmit()"
+        [disabled]="quizForm.invalid || isLoading()"
+      >
+        @if (isLoading()) {
+          <span>Завантаження...</span>
+        } @else {
+          <span>Створити тест</span>
+        }
+      </button>
+    </div>
   </form>
 </div>

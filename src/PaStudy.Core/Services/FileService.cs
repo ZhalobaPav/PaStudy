@@ -6,7 +6,7 @@ using PaStudy.Core.Interfaces.Service;
 namespace PaStudy.Core.Services;
 
 // ARCH-DEVIATION AD-02: IFormFile is an ASP.NET type; Core should accept a Stream and metadata.
-public class FileService: IFileService
+public class FileService : IFileService
 {
     private readonly IUploadFactory _uploadFactory;
     private readonly IImageService _imageService;

@@ -1,15 +1,12 @@
-﻿using PaStudy.Core.Entities.Assignments;
+﻿using System.Collections.Immutable;
 using PaStudy.Core.Entities.Assignments.Submission;
 using PaStudy.Core.Helpers.DTOs.Submission;
 using PaStudy.Core.Helpers.Enums;
 using PaStudy.Core.Helpers.Exceptions;
-using PaStudy.Core.Helpers.FilterObjects.CourseFilters;
 using PaStudy.Core.Helpers.FilterObjects.Submissions;
 using PaStudy.Core.Interfaces.Factories;
 using PaStudy.Core.Interfaces.Repository;
 using PaStudy.Core.Interfaces.Service;
-using System.Collections.Immutable;
-using System.Linq;
 
 namespace PaStudy.Core.Services;
 
@@ -24,7 +21,7 @@ public class SubmissionService : ISubmissionService
 
     public SubmissionService(
         ISubmissionRepository submissionRepository,
-        IQuizSubmissionService quizSubmissionService, 
+        IQuizSubmissionService quizSubmissionService,
         IStudentRepository studentRepository,
         IAttachmentFactory attachmentFactory,
         IAssignmentRepository assignmentRepository,

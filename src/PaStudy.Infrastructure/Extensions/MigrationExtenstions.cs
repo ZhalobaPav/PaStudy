@@ -5,7 +5,6 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using PaStudy.Infrastructure.Data;
-using System.Net;
 
 namespace PaStudy.Infrastructure.Extensions;
 

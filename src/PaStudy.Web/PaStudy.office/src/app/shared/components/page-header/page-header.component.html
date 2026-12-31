@@ -33,14 +33,17 @@
     @if (isDropdownOpen()) {
       <div class="notifications-dropdown">
         @for (notif of notifications(); track notif.id) {
-          <div
+          <button
+            type="button"
             class="notif-item"
             [class.unread]="!notif.isRead"
             (click)="readNotif(notif)"
           >
-            <h4>{{ notif.title }}</h4>
-            <p>{{ notif.message }}</p>
-          </div>
+            <span class="notif-title">{{ notif.title }}</span><span
+              class="notif-message"
+              >{{ notif.message }}</span
+            >
+          </button>
         } @empty {
           <p class="empty">
             <svg lucideInbox class="mx-auto mb-2" size="32"></svg>

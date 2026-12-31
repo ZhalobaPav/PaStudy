@@ -3,7 +3,7 @@ using PaStudy.Core.Entities.Base;
 
 namespace PaStudy.Core.Entities.Assignments;
 
-public class QuizAttempt: BaseAuditableEntity
+public class QuizAttempt : BaseAuditableEntity
 {
     public int QuizId { get; set; }
     public QuizAssignment Quiz { get; set; } = null!;
@@ -30,11 +30,11 @@ public enum QuizAttemptStatus
 {
     InProgress,
     Submitted,
-    Completed, 
+    Completed,
     Expired
 }
 
-public class QuizAttemptAnswer: BaseEntity
+public class QuizAttemptAnswer : BaseEntity
 {
     public int QuizAttemptId { get; set; }
     public QuizAttempt Attempt { get; set; } = null!;
@@ -45,6 +45,6 @@ public class QuizAttemptAnswer: BaseEntity
     public List<int>? SelectedOptionIds { get; set; }
     public Dictionary<string, string>? MatchingAnswers { get; set; }
     public string? TextResponse { get; set; }
-    public bool IsCorrect { get; set; } 
+    public bool IsCorrect { get; set; }
     public decimal PointsEarned { get; set; }
 }

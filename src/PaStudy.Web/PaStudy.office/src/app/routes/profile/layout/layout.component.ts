@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
 import { RouterOutlet } from '@angular/router';
 import { User } from '../../../shared/models/user';
@@ -9,10 +9,9 @@ import { User } from '../../../shared/models/user';
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.scss',
 })
-export class LayoutComponent implements OnInit {
+export class LayoutComponent {
   logout() {
     throw new Error('Method not implemented.');
   }
   user!: User;
-  ngOnInit(): void {}
 }

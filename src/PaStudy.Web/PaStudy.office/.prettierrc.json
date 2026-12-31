@@ -1,0 +1,11 @@
+{
+  "singleQuote": true,
+  "endOfLine": "auto",
+  "overrides": [
+    {
+      "files": "*.html",
+      "options": { "parser": "angular", "singleQuote": false }
+    },
+    { "files": "*.scss", "options": { "singleQuote": false } }
+  ]
+}

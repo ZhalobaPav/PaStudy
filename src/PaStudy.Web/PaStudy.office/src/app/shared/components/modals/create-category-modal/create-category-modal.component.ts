@@ -19,7 +19,7 @@ import { NotificationService } from '../../../services/notification.service';
   templateUrl: './create-category-modal.component.html',
   styleUrl: './create-category-modal.component.scss',
 })
-export class CreateCategoryModalComponent extends BaseModalComponent<{}> {
+export class CreateCategoryModalComponent extends BaseModalComponent<unknown> {
   private fb = inject(FormBuilder);
   private categoryService = inject(CategoryService);
   private loaderService = inject(LoaderService);

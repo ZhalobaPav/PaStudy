@@ -1,15 +1,14 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Collections.Immutable;
 using PaStudy.Core.Entities;
 using PaStudy.Core.Helpers.DTOs.Group;
 using PaStudy.Core.Helpers.DTOs.Teacher;
 using PaStudy.Core.Interfaces.Repository;
 using PaStudy.Infrastructure.Data;
 using PaStudy.Infrastructure.Extensions;
-using System.Collections.Immutable;
 
 namespace PaStudy.Infrastructure.Repositories;
 
-public class GroupRepository: IGroupRepository
+public class GroupRepository : IGroupRepository
 {
     private readonly PaStudyDbContext _context;
 

@@ -1,12 +1,10 @@
-﻿using PaStudy.Core.Entities;
+﻿using System.Collections.Immutable;
+using PaStudy.Core.Entities;
 using PaStudy.Core.Entities.Assignments;
-using PaStudy.Core.Entities.Assignments.Questions;
 using PaStudy.Core.Entities.Attachments;
 using PaStudy.Core.Helpers.DTOs.Assignment;
-using PaStudy.Core.Helpers.DTOs.Assignment.Quiz;
 using PaStudy.Core.Helpers.DTOs.Attachment;
 using PaStudy.Core.Helpers.DTOs.Section;
-using System.Collections.Immutable;
 
 namespace PaStudy.Core.Helpers.Extensions.MapperHelpers;
 

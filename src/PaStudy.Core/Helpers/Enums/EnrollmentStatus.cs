@@ -1,5 +1,6 @@
 ﻿namespace PaStudy.Core.Helpers.Enums;
-public enum EnrollmentStatus: byte
+
+public enum EnrollmentStatus : byte
 {
     Active = 1,
     Completed = 2,

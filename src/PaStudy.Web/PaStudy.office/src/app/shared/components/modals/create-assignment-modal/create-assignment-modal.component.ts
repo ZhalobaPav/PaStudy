@@ -11,7 +11,7 @@ import {
 } from '@angular/forms';
 import { AssignmentService } from '../../../../routes/courses/assignments/assignment.service';
 import { AssignmentType } from '../../../enums/assignment-type';
-import { finalize, of, switchMap, take, tap } from 'rxjs';
+import { finalize, of, switchMap, take } from 'rxjs';
 import { TextEditorComponent } from '../../text-editor/text-editor.component';
 import {
   PendingImage,

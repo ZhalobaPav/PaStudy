@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Collections.Immutable;
+using System.Security.Claims;
+using Microsoft.EntityFrameworkCore;
 using PaStudy.Core.Entities;
 using PaStudy.Core.Entities.Assignments;
 using PaStudy.Core.Entities.ConnectionEntities;
@@ -13,8 +15,6 @@ using PaStudy.Core.Helpers.FilterObjects.CourseFilters;
 using PaStudy.Core.Interfaces.Repository;
 using PaStudy.Infrastructure.Data;
 using PaStudy.Infrastructure.Extensions;
-using System.Collections.Immutable;
-using System.Security.Claims;
 
 namespace PaStudy.Infrastructure.Repositories;
 

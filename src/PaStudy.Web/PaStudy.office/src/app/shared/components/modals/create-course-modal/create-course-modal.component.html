@@ -46,20 +46,16 @@
 
       <div class="field">
         <label for="categoryId">Категорія</label>
-        <select
-          class="input"
-          id="categoryId"
-          formControlName="categoryId"
-        >
+        <select class="input" id="categoryId" formControlName="categoryId">
           <option [value]="-1" disabled>Оберіть категорію...</option>
           @for (category of categories(); track category.id) {
             <option [value]="category.id">{{ category.name }}</option>
           }
         </select>
         <button
-            type="button"
-            class="btn link justify-self-start"
-            (click)="openCreateCategoryModal()"
+          type="button"
+          class="btn link justify-self-start"
+          (click)="openCreateCategoryModal()"
         >
           Створити категорію
         </button>
@@ -67,9 +63,7 @@
     </div>
 
     <div class="modal-footer">
-      <button type="button" class="btn" (click)="close()">
-        Скасувати
-      </button>
+      <button type="button" class="btn" (click)="close()">Скасувати</button>
       <button
         type="submit"
         class="btn primary"

@@ -4,13 +4,25 @@
     <h1>Увійти в акаунт</h1>
     <p>Готові навчатися з нами?</p>
     <div class="input-form">
-      <input class="input" placeholder="Ел. пошта" type="email" formControlName="email" />
+      <input
+        class="input"
+        placeholder="Ел. пошта"
+        type="email"
+        formControlName="email"
+      />
 
-      <input class="input" placeholder="Пароль" type="password" formControlName="password" />
+      <input
+        class="input"
+        placeholder="Пароль"
+        type="password"
+        formControlName="password"
+      />
     </div>
 
     <div class="action-buttons">
-      <button type="button" class="btn primary" (click)="login()">Увійти</button>
+      <button type="button" class="btn primary" (click)="login()">
+        Увійти
+      </button>
       <a class="btn link" href="/register">Реєстрація</a>
     </div>
   </div>

@@ -1,7 +1,7 @@
-﻿using PaStudy.Core.Entities.Assignments.Submission;
+﻿using System.Security.Claims;
+using PaStudy.Core.Entities.Assignments.Submission;
 using PaStudy.Core.Helpers.DTOs.Attachment;
 using PaStudy.Core.Helpers.DTOs.Submission;
-using System.Security.Claims;
 
 namespace PaStudy.Core.Helpers.Extensions.MapperHelpers;
 

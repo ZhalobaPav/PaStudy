@@ -1,11 +1,4 @@
-import {
-  Component,
-  computed,
-  inject,
-  Input,
-  OnInit,
-  signal,
-} from '@angular/core';
+import { Component, computed, inject, Input, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { take, tap } from 'rxjs';
 import { FetchOptions } from '../../../shared/components/table/models/table.models';
@@ -22,7 +15,7 @@ import { UserService } from '../../users/user.service';
   styleUrl: './course-students.component.scss',
   standalone: false,
 })
-export class CourseStudentsComponent implements OnInit {
+export class CourseStudentsComponent {
   private userService = inject(UserService);
   private route = inject(ActivatedRoute);
   private authService = inject(AuthService);
@@ -31,8 +24,6 @@ export class CourseStudentsComponent implements OnInit {
 
   public isTeacher = computed(() => this.authService.isTeacher());
   public tableConfig = getUserTableConfig(this.isTeacher());
-  ngOnInit(): void {}
-
   public fetchUsers({ searchTerm }: FetchOptions<UserFilter>) {
     const courseId = this.route.snapshot.paramMap.get('id');
     if (!courseId) {

@@ -1,4 +1,11 @@
-import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { LoaderService } from '../../../shared/services/loader.service';
 import { CourseService } from '../course.service';
@@ -17,7 +24,7 @@ import { DatePipe, DecimalPipe } from '@angular/common';
   templateUrl: './student-gradebook.component.html',
   styleUrl: './student-gradebook.component.scss',
 })
-export class StudentGradebookComponent {
+export class StudentGradebookComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
   private loaderService = inject(LoaderService);
   private courseService = inject(CourseService);
