@@ -15,17 +15,6 @@ public record CreateQuestionDto
     public List<CreateAttachmentDto>? Attachments { get; set; }
 }
 
-public record StudentQuizDto(
-    int Id,
-    string Title,
-    string? Description,
-    int TimeLimitMinutes,
-    DateTime? DueDate,
-    int MaxPoints,
-    ImmutableArray<StudentQuestionDto> Questions,
-    ImmutableArray<AttachmentDto> Attachments
-);
-
 public record StudentQuestionDto(
     int Id,
     string Text,
@@ -60,12 +49,14 @@ public record SavedAnswerDto(
     string? TextResponse
 );
 
-public record StudentAnswerOption(int Id, string Text);
+/// <param name="IsCorrect">Part of the answer key: filled only for teachers.</param>
+public record StudentAnswerOption(int Id, string Text, bool? IsCorrect = null);
 public record StudentChoiceInfo(List<StudentAnswerOption> Options);
 
 public record StudentMatchingInfo(
     List<StudentAnswerOption> LeftSide,
-    List<StudentAnswerOption> RightSide);
+    List<StudentAnswerOption> RightSide,
+    Dictionary<int, int>? CorrectMatches = null);
 public record CreateAnswerOption(string Text, bool IsCorrect);
 public record CreateMatchingPair(string LeftSide, string RightSide);
 

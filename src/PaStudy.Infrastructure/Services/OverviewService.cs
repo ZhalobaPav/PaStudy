@@ -9,6 +9,7 @@ using System.Security.Claims;
 
 namespace PaStudy.Infrastructure.Services;
 
+// ARCH-DEVIATION AD-21: service is in the wrong layer.
 public class OverviewService: IOverviewService
 {
     private readonly ICourseRepository _courseRepository;
@@ -49,6 +50,9 @@ public class OverviewService: IOverviewService
         
         var email = user.FindFirst(ClaimTypes.Email)?.Value;
         courseFilter.CourseQuantity = CourseQuantity.Enrolled;
+        // The profile lists all of the user's courses, without pages.
+        courseFilter.PageNumber = 1;
+        courseFilter.PageSize = int.MaxValue;
         var courses = await _courseRepository.GetCourses(cancellationToken, courseFilter, user);
         return new BaseProfileDto
         {

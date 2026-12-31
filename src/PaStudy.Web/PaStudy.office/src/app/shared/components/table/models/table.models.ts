@@ -14,8 +14,8 @@ export interface Header {
 }
 
 export interface BaseFetchOptions {
-  take?: number;
-  skip?: number;
+  pageNumber?: number;
+  pageSize?: number;
   filters: any;
   sortColumn?: string;
   sortOrder?: SortOrder;
@@ -31,8 +31,3 @@ export enum QuestionType {
   MultipleChoice = 1,
   Matching = 2,
 }
-
-export const DEFAULT_FILTER_VALUES = {
-  skip: 15,
-  take: 1,
-};

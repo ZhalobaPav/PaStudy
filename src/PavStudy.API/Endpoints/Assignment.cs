@@ -42,28 +42,23 @@ public class Assignment: EndpointGroupBase
         return await assignmentService.CreateSectionAsync(dto, userId);
     }
 
+    // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<ImmutableArray<SectionDto>> GetAssignments(int courseId, IAssignmentRepository assignmentRepository, CancellationToken cancellationToken, ClaimsPrincipal user)
     {
         return await assignmentRepository.GetSectionsAsync(courseId, cancellationToken, user);
     }
 
-    public async Task<AssignmentDto> GetAssignmentById(int assignmentId, CancellationToken cancellationToken, IAssignmentRepository assignmentRepository, ClaimsPrincipal user)
+    public async Task<AssignmentDto> GetAssignmentById(int assignmentId, CancellationToken cancellationToken, IAssignmentService assignmentService, ClaimsPrincipal user)
     {
-        return await assignmentRepository.GetAssignmentByIdAsync(assignmentId, cancellationToken, user);
+        return await assignmentService.GetByIdAsync(assignmentId, user.GetUserId(), cancellationToken);
     }
 
-    public async Task<IResult> StartAttemptAsync(int quizId, ClaimsPrincipal user, IQuizRepository quizRepository)
+    public async Task<IResult> StartAttemptAsync(int quizId, ClaimsPrincipal user, IQuizAttemptService quizAttemptService, CancellationToken ct)
     {
-        var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (userId == null) 
-        {
-            throw new UnauthorizedAccessException("You do not have access");
-        }
-
-        var result = await quizRepository.StartAttemptAsync(quizId, userId);
-        return Results.Ok(result);
+        return Results.Ok(await quizAttemptService.StartAsync(quizId, user.GetUserId(), ct));
     }
 
+    // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<IResult> SaveAnswer(int attemptId, [FromBody] AttemptAnswerPatchDto request, ClaimsPrincipal user, IQuizRepository quizRepository)
     {
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -78,6 +73,7 @@ public class Assignment: EndpointGroupBase
         return Results.Ok();
     }
 
+    // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<IResult> SubmitAnswers(int attemptId, ClaimsPrincipal user, IQuizRepository quizRepository)
     {
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -92,6 +88,7 @@ public class Assignment: EndpointGroupBase
         return Results.Ok(result);
     }
 
+    // ARCH-DEVIATION AD-05: has access checks or business rules; call a Core service instead of a repository.
     public async Task<IResult> DeleteAssignment(int id, CancellationToken ct, IAssignmentRepository assignmentRepository, ClaimsPrincipal user)
     {
         await assignmentRepository.DeleteAssignmentAsync(id, user);

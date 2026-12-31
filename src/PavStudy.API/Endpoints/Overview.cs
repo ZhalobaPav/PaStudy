@@ -16,14 +16,6 @@ public class Overview : EndpointGroupBase
 
     public async Task<IResult> GetProfileInfo(CancellationToken cancellationToken, ClaimsPrincipal user, IOverviewService service, [AsParameters] CourseFilter courseFilter)
     {
-        try
-        {
-            var result = await service.GetProfileInfo(courseFilter, user, cancellationToken);
-            return Results.Ok(result);
-        }
-        catch (Exception ex) 
-        {
-            return Results.Problem(ex.Message, ex.StackTrace);
-        }
+        return Results.Ok(await service.GetProfileInfo(courseFilter, user, cancellationToken));
     }
 }

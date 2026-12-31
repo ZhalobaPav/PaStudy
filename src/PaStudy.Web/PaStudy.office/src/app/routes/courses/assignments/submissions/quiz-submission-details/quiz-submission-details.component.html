@@ -135,12 +135,10 @@
                       ) {
                         <tr
                           [class.row-correct]="
-                            getUserMatchingAnswer(question.id, leftItem.id) ===
-                            leftItem.id
+                            isMatchCorrect(question, leftItem.id)
                           "
                           [class.row-wrong]="
-                            getUserMatchingAnswer(question.id, leftItem.id) !==
-                            leftItem.id
+                            !isMatchCorrect(question, leftItem.id)
                           "
                         >
                           <td class="left-side">{{ leftItem.text }}</td>
@@ -153,12 +151,7 @@
                             }}
                           </td>
                           <td>
-                            @if (
-                              getUserMatchingAnswer(
-                                question.id,
-                                leftItem.id
-                              ) === leftItem.id
-                            ) {
+                            @if (isMatchCorrect(question, leftItem.id)) {
                               <span class="text-success">✓ Вірно</span>
                             } @else {
                               <span class="text-danger">

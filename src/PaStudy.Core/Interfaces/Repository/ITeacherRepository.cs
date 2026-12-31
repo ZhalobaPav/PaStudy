@@ -6,12 +6,14 @@ using System.Security.Claims;
 
 namespace PaStudy.Core.Interfaces.Repository;
 
+// ARCH-DEVIATION AD-03: ClaimsPrincipal must not leave the API layer; pass userId instead.
 public interface ITeacherRepository
 {
     Task<Teacher> CreateTeacherAsync(CreateTeacherDto teacherDto);
     Task<ImmutableArray<TeacherDto>> GetTeachers(CancellationToken cancellationToken, UserFilter userFilter);
     Task<Teacher?> GetByUserIdAsync(string userId, CancellationToken ct = default);
     Task<Teacher?> GetByIdAsync(int teacherId, CancellationToken ct = default);
+    Task<bool> TeachesCourseAsync(string userId, int courseId, CancellationToken ct = default);
     Task<bool> CanTeacherManageCourse(int teacherId, int courseId);
     Task<bool> CanUserManageCourse(ClaimsPrincipal user, int courseId);
     bool IsTeacher(ClaimsPrincipal user);

@@ -82,14 +82,25 @@ export class QuizSubmissionDetailsComponent implements OnInit {
 
   // Правильна права частина для лівого елемента
   // leftItem.id === правильний rightItem.id (бо пари мають однаковий id)
+  public isMatchCorrect(
+    question: StudentQuestionDto,
+    leftItemId: number,
+  ): boolean {
+    const answer = this.getUserMatchingAnswer(question.id, leftItemId);
+    return (
+      answer !== null &&
+      answer === question.matchingInfo?.correctMatches?.[leftItemId]
+    );
+  }
+
   public getCorrectRightSideText(
     question: StudentQuestionDto,
     leftItemId: number,
   ): string | null {
-    const rightItem = question.matchingInfo?.rightSide.find(
-      (r) => r.id === leftItemId,
+    return this.getRightSideTextById(
+      question,
+      question.matchingInfo?.correctMatches?.[leftItemId] ?? null,
     );
-    return rightItem?.text ?? null;
   }
 
   // Повертає текст відкритої відповіді

@@ -2,6 +2,7 @@
 using PaStudy.Core.Entities.Assignments.Submission;
 using PaStudy.Core.Helpers.DTOs.Submission;
 using PaStudy.Core.Helpers.Enums;
+using PaStudy.Core.Helpers.Exceptions;
 using PaStudy.Core.Helpers.FilterObjects.CourseFilters;
 using PaStudy.Core.Helpers.FilterObjects.Submissions;
 using PaStudy.Core.Interfaces.Factories;
@@ -18,23 +19,51 @@ public class SubmissionService : ISubmissionService
     private readonly IQuizSubmissionService _quizSubmissionService;
     private readonly IStudentRepository _studentRepository;
     private readonly IAttachmentFactory _attachmentFactory;
+    private readonly IAssignmentRepository _assignmentRepository;
+    private readonly ICourseAccessService _courseAccess;
 
     public SubmissionService(
         ISubmissionRepository submissionRepository,
         IQuizSubmissionService quizSubmissionService, 
         IStudentRepository studentRepository,
-        IAttachmentFactory attachmentFactory)
+        IAttachmentFactory attachmentFactory,
+        IAssignmentRepository assignmentRepository,
+        ICourseAccessService courseAccess)
     {
         _submissionRepository = submissionRepository;
         _quizSubmissionService = quizSubmissionService;
         _studentRepository = studentRepository;
         _attachmentFactory = attachmentFactory;
+        _assignmentRepository = assignmentRepository;
+        _courseAccess = courseAccess;
+    }
+
+    public async Task<ImmutableArray<SubmissionListItemDto>> GetByAssignmentAsync(SubmissionFilter filter, string userId, CancellationToken ct = default)
+    {
+        var courseId = await _assignmentRepository.GetCourseIdAsync(filter.AssignmentId, ct)
+            ?? throw new NotFoundException("Завдання не знайдено.");
+
+        await _courseAccess.EnsureTeachesAsync(userId, courseId, ct);
+        return await _submissionRepository.GetSubmissionsByAssignmentIdAsync(filter, ct);
+    }
+
+    public async Task<TaskSubmissionDto> GetByIdAsync(int submissionId, string userId, CancellationToken ct = default)
+    {
+        var courseId = await _submissionRepository.GetCourseIdAsync(submissionId, ct)
+            ?? throw new NotFoundException("Роботу не знайдено.");
+
+        await _courseAccess.EnsureTeachesAsync(userId, courseId, ct);
+        return await _submissionRepository.GetSubmissionByIdAsync(submissionId, ct);
     }
     public async Task CreateSubmission(CreateSubmissionDto submissionDto, string userId)
     {
         var student = await _studentRepository.GetByUserIdAsync(userId);
         if (student == null)
-            throw new ArgumentException("Student not found for the given user ID.");
+            throw new ForbiddenException("Здавати роботи може лише студент.");
+
+        var courseId = await _assignmentRepository.GetCourseIdAsync(submissionDto.AssignmentId)
+            ?? throw new NotFoundException("Завдання не знайдено.");
+        await _courseAccess.EnsureEnrolledAsync(userId, courseId);
 
         Submission submission;
 
@@ -46,7 +75,7 @@ public class SubmissionService : ISubmissionService
 
             case AssignmentType.Quiz:
                 if (submissionDto.QuizSubmission == null)
-                    throw new ArgumentException("Quiz submission details are required.");
+                    throw new BadRequestException("Quiz submission details are required.");
 
                 submission = await _quizSubmissionService.ProcessSubmissionAsync(submissionDto);
                 break;

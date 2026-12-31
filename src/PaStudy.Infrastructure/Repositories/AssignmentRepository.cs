@@ -22,6 +22,7 @@ using System.Security.Claims;
 
 namespace PaStudy.Infrastructure.Repositories;
 
+// ARCH-DEVIATION AD-15: repositories must not depend on other repositories.
 public class AssignmentRepository: IAssignmentRepository
 {
     private readonly PaStudyDbContext _dbContext;
@@ -55,6 +56,24 @@ public class AssignmentRepository: IAssignmentRepository
         await _dbContext.SaveChangesAsync(ct);
         return section;
     }
+    public async Task<int?> GetCourseIdAsync(int assignmentId, CancellationToken ct = default)
+    {
+        return await _dbContext.Set<Assignment>()
+            .AsNoTracking()
+            .Where(a => a.Id == assignmentId)
+            .Select(a => (int?)a.Section.CourseId)
+            .FirstOrDefaultAsync(ct);
+    }
+
+    public async Task<int?> GetSectionCourseIdAsync(int sectionId, CancellationToken ct = default)
+    {
+        return await _dbContext.Set<Section>()
+            .AsNoTracking()
+            .Where(s => s.Id == sectionId)
+            .Select(s => (int?)s.CourseId)
+            .FirstOrDefaultAsync(ct);
+    }
+    // ARCH-DEVIATION AD-13: access checks and file storage do not belong in a repository.
     public async Task<ImmutableArray<SectionDto>> GetSectionsAsync(int courseId, CancellationToken cancellationToken, ClaimsPrincipal user)
     {
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -146,6 +165,7 @@ public class AssignmentRepository: IAssignmentRepository
         return await _dbContext.Set<Assignment>().Where(a => a.Section.CourseId == courseId).Select(a => a.ToAssignmentDto())
             .ToImmutableArrayAsync(cancellationToken);
     }
+    // ARCH-DEVIATION AD-13: access checks and file storage do not belong in a repository.
     public async Task AddAttachmentsToAssignment(ICollection<CreateAttachmentDto> createAttachmentDtoList, int assignmentId)
     {
         var assignment = await _dbContext.Set<Assignment>()
@@ -160,6 +180,7 @@ public class AssignmentRepository: IAssignmentRepository
         }
         await _dbContext.SaveChangesAsync();
     }
+    // ARCH-DEVIATION AD-13: access checks and file storage do not belong in a repository.
     public async Task<string> SaveFileAsync(IFormFile file)
     {
         var fileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
@@ -178,87 +199,8 @@ public class AssignmentRepository: IAssignmentRepository
         return $"/uploads/attachments/{fileName}";
     }
 
-    public async Task<StudentQuizDto?> GetQuizForPassingAsync(int quizId, CancellationToken cancellation)
+    public async Task<AssignmentDto> GetAssignmentByIdAsync(int assignmentId, string userId, CancellationToken cancellationToken)
     {
-        var quiz = await _dbContext.Set<QuizAssignment>()
-            .AsNoTracking()
-            .Include(q => q.Questions)
-                .ThenInclude(q => (q as ChoiceQuestion).Options)
-            .Include(q => q.Attachments)
-            .FirstOrDefaultAsync(q => q.Id == quizId, cancellation);
-
-        if (quiz == null) return null;
-
-        var questions = quiz.Questions.Select(q =>
-        {
-            StudentChoiceInfo? choiceInfo = null;
-            StudentMatchingInfo? matchingInfo = null;
-
-            if (q is ChoiceQuestion cq)
-            {
-                var options = cq.Options
-                    .Select(o => new StudentAnswerOption(o.Id, o.Text))
-                    .OrderBy(_ => Guid.NewGuid())
-                    .ToList();
-                choiceInfo = new StudentChoiceInfo(options);
-            }
-            else if (q is MatchingQuestion mq)
-            {
-                var pairs = mq.Pairs.ToList();
-
-                var leftSide = pairs
-                    .Select(p => new StudentAnswerOption(p.Id, p.LeftSide))
-                    .OrderBy(_ => Guid.NewGuid())
-                    .ToList();
-
-                var rightSide = pairs
-                    .Select(p => new StudentAnswerOption(p.Id, p.RightSide))
-                    .OrderBy(_ => Guid.NewGuid())
-                    .ToList();
-
-                matchingInfo = new StudentMatchingInfo(leftSide, rightSide);
-            }
-
-            return new StudentQuestionDto(
-                q.Id,
-                q.Text,
-                q.Points,
-                q.Type,
-                choiceInfo,
-                matchingInfo,
-                q.Attachments.Select(a => new AttachmentDto
-                {
-                    FileName = a.FileName,
-                    FileUrl = a.FileUrl,
-                    ContentType = a.ContentType
-                }).ToList()
-            );
-        }).ToImmutableArray();
-
-        if (quiz.ShuffleQuestions)
-        {
-            questions = questions.OrderBy(_ => Guid.NewGuid()).ToImmutableArray();
-        }
-
-        return new StudentQuizDto(
-            quiz.Id,
-            quiz.Title,
-            quiz.Description,
-            quiz.TimeLimitMinutes,
-            quiz.DueDate,
-            quiz.MaxPoints,
-            questions,
-            quiz.Attachments.Select(a => new AttachmentDto
-            {
-                FileName = a.FileName,
-                FileUrl = a.FileUrl
-            }).ToImmutableArray()
-        );
-    }
-
-    public async Task<AssignmentDto> GetAssignmentByIdAsync(int assignmentId, CancellationToken cancellationToken, ClaimsPrincipal user)
-    {
-        var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
         var dto = await _dbContext.Set<Assignment>()
             .AsNoTracking()
             .Where(a => a.Id == assignmentId)
@@ -345,6 +287,7 @@ public class AssignmentRepository: IAssignmentRepository
 
         return dto;
     }
+    // ARCH-DEVIATION AD-13: access checks and file storage do not belong in a repository.
     public async Task DeleteAssignmentAsync(int assignmentId, ClaimsPrincipal user)
     {
         var assignment = await _dbContext.Set<Assignment>()

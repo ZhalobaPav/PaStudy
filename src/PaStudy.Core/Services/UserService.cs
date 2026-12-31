@@ -21,37 +21,36 @@ public class UserService: IUserService
         _teacherRepository = teacherRepository;
     }
 
-    public async Task<ImmutableArray<UserProfileResponseDto>> GetUsers(UserFilter userFilter, CancellationToken cancellationToken)
-        {
-        async Task<IEnumerable<UserProfileResponseDto>> GetStudentsProfilesAsync()
+    public async Task<ImmutableArray<UserProfileResponseDto>> GetUsers(UserFilter userFilter, string userId, CancellationToken cancellationToken)
+    {
+        var filter = userFilter.FilterUserProfile ??= FilterUserProfile.OnlyStudents;
+        var profiles = new List<UserProfileResponseDto>();
+
+        // Queries run one after another: a DbContext cannot serve two at once.
+        if (filter is FilterUserProfile.OnlyStudents or FilterUserProfile.Both)
         {
             var students = await _studentRepository.GetStudents(cancellationToken, userFilter);
-            return students.Select(s => s.ToUserProfile());
+            profiles.AddRange(students.Select(s => s.ToUserProfile()));
         }
 
-        async Task<IEnumerable<UserProfileResponseDto>> GetTeachersProfilesAsync()
+        if (filter is FilterUserProfile.OnlyTeachers or FilterUserProfile.Both)
         {
             var teachers = await _teacherRepository.GetTeachers(cancellationToken, userFilter);
-            return teachers.Select(s => s.ToUserProfile());
+            profiles.AddRange(teachers.Select(t => t.ToUserProfile()));
         }
-        var tasks = new List<Task<IEnumerable<UserProfileResponseDto>>>();
-        userFilter.FilterUserProfile ??= FilterUserProfile.OnlyStudents;
-        switch (userFilter.FilterUserProfile)
+
+        // Registration is public, so only teachers may see personal contacts.
+        var canSeeContacts = await _teacherRepository.GetByUserIdAsync(userId, cancellationToken) != null;
+        if (!canSeeContacts)
         {
-            case FilterUserProfile.OnlyStudents:
-                tasks.Add(GetStudentsProfilesAsync());
-                break;
-            case FilterUserProfile.OnlyTeachers:
-                tasks.Add(GetTeachersProfilesAsync());
-                break;
-            case FilterUserProfile.Both:
-                tasks.Add(GetStudentsProfilesAsync());
-                tasks.Add(GetTeachersProfilesAsync());
-                break;
+            foreach (var profile in profiles)
+            {
+                profile.Email = null;
+                profile.PhoneNumber = null;
+                profile.DateOfBirth = null;
+            }
         }
-        var results = await Task.WhenAll(tasks);
-        var combinedResults = results.SelectMany(r => r).ToImmutableArray();
-        return combinedResults;
+
+        return profiles.ToImmutableArray();
     }
-    
 }

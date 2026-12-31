@@ -3,6 +3,7 @@ using PaStudy.Core.Entities.Assignments;
 using PaStudy.Core.Helpers.DTOs.Assignment;
 using PaStudy.Core.Helpers.DTOs.Reponses;
 using PaStudy.Core.Helpers.DTOs.Section;
+using PaStudy.Core.Helpers.Exceptions;
 using PaStudy.Core.Helpers.Extensions.MapperHelpers;
 using PaStudy.Core.Interfaces.Factories;
 using PaStudy.Core.Interfaces.Repository;
@@ -10,29 +11,51 @@ using PaStudy.Core.Interfaces.Service;
 
 namespace PaStudy.Core.Services;
 
+// ARCH-DEVIATION AD-17: failures should be domain exceptions, not a result object.
 public class AssignmentService: IAssignmentService
 {
     private readonly IAssignmentRepository _assignmentRepository;
     private readonly ITeacherRepository _teacherRepository;
     private readonly IAttachmentService _attachmentService;
     private readonly IAssignmentElementFactory _assignmentFactory;
+    private readonly ICourseAccessService _courseAccess;
 
     public AssignmentService(
         IAssignmentRepository assignmentRepository, 
         ITeacherRepository teacherRepository, 
         IAttachmentService attachmentService, 
-        IAssignmentElementFactory assignmentFactory)
+        IAssignmentElementFactory assignmentFactory,
+        ICourseAccessService courseAccess)
     {
         _assignmentRepository = assignmentRepository;
         _teacherRepository = teacherRepository;
         _attachmentService = attachmentService;
         _assignmentFactory = assignmentFactory;
+        _courseAccess = courseAccess;
+    }
+
+    public async Task<AssignmentDto> GetByIdAsync(int assignmentId, string userId, CancellationToken ct = default)
+    {
+        var courseId = await _assignmentRepository.GetCourseIdAsync(assignmentId, ct)
+            ?? throw new NotFoundException("Завдання не знайдено.");
+
+        await _courseAccess.EnsureMemberAsync(userId, courseId, ct);
+        return await _assignmentRepository.GetAssignmentByIdAsync(assignmentId, userId, ct);
     }
 
     public async Task<BaseResponse<Assignment>> CreateAssignmentAsync(CreateAssignmentDto dto, string userId)
     {
         var teacher = await _teacherRepository.GetByUserIdAsync(userId);
-        if (teacher == null) BaseResponse<Assignment>.Failure("Teacher not found");
+        if (teacher == null)
+            return BaseResponse<Assignment>.Failure("Teacher not found");
+
+        var courseId = await _assignmentRepository.GetSectionCourseIdAsync(dto.SectionId);
+        if (courseId == null)
+            return BaseResponse<Assignment>.Failure("Section not found");
+
+        var hasAccess = await _teacherRepository.CanTeacherManageCourse(teacher.Id, courseId.Value);
+        if (!hasAccess)
+            return BaseResponse<Assignment>.Failure("Teacher has no access to this course");
 
         var assignment = _assignmentFactory.CreateAssignment(dto);
         var result = await _assignmentRepository.CreateAsync(assignment);
@@ -42,10 +65,12 @@ public class AssignmentService: IAssignmentService
     public async Task<BaseResponse<Section>> CreateSectionAsync(CreateSectionDto dto, string userId)
     {
         var teacher = await _teacherRepository.GetByUserIdAsync(userId);
-        if (teacher == null) BaseResponse<Section>.Failure("Teacher not found");
+        if (teacher == null)
+            return BaseResponse<Section>.Failure("Teacher not found");
 
         var hasAccess = await _teacherRepository.CanTeacherManageCourse(teacher.Id, dto.CourseId);
-        if (!hasAccess) BaseResponse<Section>.Failure("Teacher has no access to this course");
+        if (!hasAccess)
+            return BaseResponse<Section>.Failure("Teacher has no access to this course");
 
         var section = dto.ToSectionEntity();
         var result = await _assignmentRepository.CreateSectionAsync(section);

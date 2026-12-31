@@ -32,7 +32,24 @@ public static class QuizMapper
         };
     }
 
-    public static StudentQuestionDto ToStudentQuestionDto(this Question question)
+    public static SavedAnswerDto ToSavedAnswerDto(this QuizAttemptAnswer answer, IEnumerable<Question> questions)
+    {
+        var matchingAnswers = answer.MatchingAnswers;
+        if (matchingAnswers != null && questions.FirstOrDefault(q => q.Id == answer.QuestionId) is MatchingQuestion mq)
+        {
+            matchingAnswers = mq.Pairs.ToClientAnswers(matchingAnswers);
+        }
+
+        return new SavedAnswerDto(
+            answer.QuestionId,
+            answer.SelectedOptionId,
+            answer.SelectedOptionIds,
+            matchingAnswers,
+            answer.TextResponse
+        );
+    }
+
+    public static StudentQuestionDto ToStudentQuestionDto(this Question question, bool withAnswerKey = false)
     {
         StudentChoiceInfo? choiceInfo = null;
         StudentMatchingInfo? matchingInfo = null;
@@ -40,7 +57,7 @@ public static class QuizMapper
         if (question is ChoiceQuestion cq)
         {
             choiceInfo = new StudentChoiceInfo(
-                cq.Options.Select(o => new StudentAnswerOption(o.Id, o.Text))
+                cq.Options.Select(o => new StudentAnswerOption(o.Id, o.Text, withAnswerKey ? o.IsCorrect : null))
                           .OrderBy(_ => Guid.NewGuid())
                           .ToList()
             );
@@ -51,8 +68,10 @@ public static class QuizMapper
                 mq.Pairs.Select(p => new StudentAnswerOption(p.Id, p.LeftSide))
                         .OrderBy(_ => Guid.NewGuid()).ToList(),
 
-                mq.Pairs.Select(p => new StudentAnswerOption(p.Id, p.RightSide))
-                        .OrderBy(_ => Guid.NewGuid()).ToList()
+                mq.Pairs.ToRightOptions()
+                        .OrderBy(_ => Guid.NewGuid()).ToList(),
+
+                withAnswerKey ? mq.Pairs.ToCorrectMatches() : null
             );
         }
 

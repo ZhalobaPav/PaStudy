@@ -2,7 +2,7 @@ import { SearchFilterComponent } from '../../../shared/components/table/filters/
 import { SelectFilterComponent } from '../../../shared/components/table/filters/select-filter/select-filter.component';
 import { TableConfig } from '../../../shared/components/table/models/table.models';
 
-export const tableConfig: TableConfig = {
+const tableConfig: TableConfig = {
   headers: [
     {
       name: 'userName',
@@ -42,3 +42,16 @@ export const tableConfig: TableConfig = {
     },
   ],
 };
+
+const contactColumns = ['dateOfBirth', 'email'];
+
+/** The API returns contacts to teachers only. */
+export function getUserTableConfig(showContacts: boolean): TableConfig {
+  return showContacts
+    ? tableConfig
+    : {
+        headers: tableConfig.headers.filter(
+          (header) => !contactColumns.includes(header.name),
+        ),
+      };
+}

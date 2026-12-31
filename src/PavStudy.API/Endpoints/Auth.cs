@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using PaStudy.Core.Helpers.DTOs.Identity;
 using PaStudy.Core.Helpers.DTOs.Users;
+using PaStudy.Core.Helpers.StaticData;
 using PaStudy.Infrastructure.ConfigureDependencies;
 using PaStudy.Infrastructure.Models;
 using PaStudy.Infrastructure.Services;
@@ -8,18 +9,26 @@ using PavStudy.API.Extensions;
 
 namespace PavStudy.API.Endpoints;
 
+// ARCH-DEVIATION AD-06: should be used through an IIdentityService interface declared in Core.
 public class Auth : EndpointGroupBase
 {
     public override void Map(WebApplication app)
     {
-        app.MapGroup(this)
+        var group = app.MapGroup(this);
+
+        group
             .MapPost(Login, "login")
             .MapPost(Register, "register")
-            .MapPost(GoogleLogin, "google-login")
+            .MapPost(GoogleLogin, "google-login");
+
+        // Only teachers may create accounts in bulk (including other teachers).
+        group.MapGroup("")
+            .RequireAuthorization(policy => policy.RequireRole(BaseConsts.TeacherRole))
             .MapPost(BulkRegister, "bulk-register");
     }
-    
 
+
+    // ARCH-DEVIATION AD-17: failures should be domain exceptions, not a result object.
     public async Task<IResult> Login(LoginUserDto model, IdentityService identityService)
     {
         var result = await identityService.LoginAsync(model);
@@ -42,8 +51,12 @@ public class Auth : EndpointGroupBase
         return Results.Ok(result);
     }
 
+    // ARCH-DEVIATION AD-07: business logic belongs in a Core service.
     public async Task<IResult> Register(CreateUserDto model, IdentityService identityService)
     {
+        // Public self-registration must never grant elevated roles: ignore the client-supplied role.
+        model.Role = UserRole.Student;
+
         var result = await identityService.RegisterUserAsync(model);
 
         if (!result.Succeeded)
@@ -54,6 +67,7 @@ public class Auth : EndpointGroupBase
         return Results.Ok("User registered successfully.");
     }
 
+    // ARCH-DEVIATION AD-07: business logic belongs in a Core service.
     public async Task<IResult> BulkRegister(List<CreateUserDto> models, IdentityService identityService)
     {
         if (models == null || !models.Any())

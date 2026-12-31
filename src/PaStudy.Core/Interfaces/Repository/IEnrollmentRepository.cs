@@ -1,15 +1,11 @@
 ﻿using PaStudy.Core.Helpers.DTOs.Enrollment;
-using System.Security.Claims;
 
 namespace PaStudy.Core.Interfaces.Repository;
 
 public interface IEnrollmentRepository
 {
-    Task<bool> CreateEnrollmentAsync(int courseId, ClaimsPrincipal user, CancellationToken cancellationToken);
+    Task<bool> IsEnrolledAsync(string userId, int courseId, CancellationToken ct = default);
+    Task<List<int>> GetEnrolledStudentIdsAsync(int courseId, IReadOnlyCollection<int> studentIds, CancellationToken ct = default);
+    Task AddAsync(int courseId, IReadOnlyCollection<int> studentIds, string createdBy, CancellationToken ct = default);
     Task<List<TeacherGradebookDto>> GetCourseGradebookAsync(int courseId, CancellationToken cancellationToken);
-    Task<BulkEnrollmentResult> BulkEnrollStudentsByEmailsAsync(
-    int courseId,
-    List<string> emails,
-    ClaimsPrincipal user,
-    CancellationToken cancellationToken);
 }

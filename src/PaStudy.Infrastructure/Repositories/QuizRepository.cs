@@ -3,6 +3,7 @@ using PaStudy.Core.Entities.Assignments;
 using PaStudy.Core.Helpers.DTOs.Assignment.Quiz;
 using PaStudy.Core.Helpers.DTOs.Attachment;
 using PaStudy.Infrastructure.Data;
+using PaStudy.Core.Helpers.Exceptions;
 using PaStudy.Core.Helpers.Extensions.MapperHelpers;
 using System.Collections.Immutable;
 using PaStudy.Core.Entities.Assignments.Questions;
@@ -11,6 +12,8 @@ using PaStudy.Core.Helpers.Enums;
 
 namespace PaStudy.Infrastructure.Repositories;
 
+// ARCH-DEVIATION AD-09: attempt rules and grading belong in a Core service.
+// ARCH-DEVIATION AD-15: repositories must not depend on other repositories.
 public class QuizRepository: IQuizRepository
 {
     private readonly PaStudyDbContext _dbContext;
@@ -53,13 +56,7 @@ public class QuizRepository: IQuizRepository
                 })
                 .ToImmutableArray();
             var savedAnswers = activeAttempt.Answers
-                .Select(ans => new SavedAnswerDto(
-                    ans.QuestionId,
-                    ans.SelectedOptionId,
-                    ans.SelectedOptionIds,
-                    ans.MatchingAnswers,
-                    ans.TextResponse
-                ))
+                .Select(ans => ans.ToSavedAnswerDto(activeAttempt.Quiz.Questions))
                 .ToImmutableArray();
 
             return activeAttempt.ToAttemptResponseDto(
@@ -79,7 +76,7 @@ public class QuizRepository: IQuizRepository
 
         if (quiz == null)
         {
-            throw new KeyNotFoundException($"Квіз із ID {quizId} не знайдено");
+            throw new NotFoundException($"Квіз із ID {quizId} не знайдено");
         }
 
         var newAttempt = new QuizAttempt
@@ -113,6 +110,7 @@ public class QuizRepository: IQuizRepository
         );
 
     }
+    // ARCH-DEVIATION AD-22: quiz scoring is implemented twice (ScoringService and QuizRepository).
     public async Task<AttemptResultDto> SubmitAttemptAsync(int attemptId, string userId)
     {
         var attempt = await _dbContext.Set<QuizAttempt>()
@@ -128,13 +126,13 @@ public class QuizRepository: IQuizRepository
             .FirstOrDefaultAsync(a => a.Id == attemptId && a.UserId == userId);
         
         if (attempt == null)
-            throw new KeyNotFoundException("Спробу не знайдено або ви не маєте до неї доступу.");
+            throw new NotFoundException("Спробу не знайдено або ви не маєте до неї доступу.");
 
         if (attempt.Status != QuizAttemptStatus.InProgress)
-            throw new InvalidOperationException("Ця спроба вже завершена.");
+            throw new BadRequestException("Ця спроба вже завершена.");
         var student = await _studentRepository.GetByUserIdAsync(userId);
         if (student == null)
-            throw new ArgumentException("Student not found for the given user ID.");
+            throw new ForbiddenException("Student not found for the given user ID.");
 
         decimal totalAttemptScore = 0;
         decimal maxAttemptPoints = 0;
@@ -183,7 +181,7 @@ public class QuizRepository: IQuizRepository
                     {
                         if (studentAnswer.MatchingAnswers.TryGetValue(pair.Id.ToString(), out string? rightIdStr) &&
                             int.TryParse(rightIdStr, out int rightId) &&
-                            rightId == pair.Id)
+                            mq.Pairs.Any(p => p.Id == rightId && p.RightSide == pair.RightSide))
                         {
                             correctPairsCount++;
                         }
@@ -218,6 +216,15 @@ public class QuizRepository: IQuizRepository
         );
     }
 
+    public async Task<int?> GetAttemptCourseIdAsync(int attemptId, CancellationToken ct = default)
+    {
+        return await _dbContext.Set<QuizAttempt>()
+            .AsNoTracking()
+            .Where(a => a.Id == attemptId)
+            .Select(a => (int?)a.Quiz.Section.CourseId)
+            .FirstOrDefaultAsync(ct);
+    }
+
     public async Task<AttemptStartResponseDto> GetQuizAttemptDetailsAsync(int attemptId)
     {
         var attempt = await _dbContext.Set<QuizAttempt>()
@@ -236,11 +243,11 @@ public class QuizRepository: IQuizRepository
 
         if (attempt == null)
         {
-            throw new KeyNotFoundException($"Спробу квізу з ID {attemptId} не знайдено");
+            throw new NotFoundException($"Спробу квізу з ID {attemptId} не знайдено");
         }
 
         var studentQuestions = attempt.Quiz.Questions
-            .Select(q => q.ToStudentQuestionDto())
+            .Select(q => q.ToStudentQuestionDto(withAnswerKey: true))
             .ToImmutableArray();
 
         var attachments = attempt.Quiz.Attachments
@@ -252,13 +259,7 @@ public class QuizRepository: IQuizRepository
             .ToImmutableArray();
 
         var savedAnswers = attempt.Answers
-            .Select(ans => new SavedAnswerDto(
-                ans.QuestionId,
-                ans.SelectedOptionId,
-                ans.SelectedOptionIds,
-                ans.MatchingAnswers,
-                ans.TextResponse
-            ))
+            .Select(ans => ans.ToSavedAnswerDto(attempt.Quiz.Questions))
             .ToImmutableArray();
 
         return attempt.ToAttemptResponseDto(
@@ -277,19 +278,33 @@ public class QuizRepository: IQuizRepository
 
         if (attempt == null)
         {
-            throw new KeyNotFoundException("Спробу не знайдено або ви не маєте до неї доступу.");
+            throw new NotFoundException("Спробу не знайдено або ви не маєте до неї доступу.");
         }
 
         if (attempt.Status != QuizAttemptStatus.InProgress)
         {
-            throw new InvalidOperationException("Неможливо зберегти відповідь: спроба вже завершена.");
+            throw new BadRequestException("Неможливо зберегти відповідь: спроба вже завершена.");
         }
 
         if (attempt.IsExpired)
         {
             attempt.Status = QuizAttemptStatus.Expired;
             await _dbContext.SaveChangesAsync();
-            throw new InvalidOperationException("Час на виконання квіза вичерпано.");
+            throw new BadRequestException("Час на виконання квіза вичерпано.");
+        }
+
+        var matchingAnswers = dto.MatchingAnswers;
+        if (matchingAnswers != null)
+        {
+            var question = await _dbContext.Set<QuizAssignment>()
+                .Where(q => q.Id == attempt.QuizId)
+                .SelectMany(q => q.Questions)
+                .OfType<MatchingQuestion>()
+                .AsNoTracking()
+                .Include(q => q.Pairs)
+                .FirstOrDefaultAsync(q => q.Id == dto.QuestionId)
+                ?? throw new BadRequestException("Питання на відповідність не знайдено в цьому квізі.");
+            matchingAnswers = question.Pairs.ToStoredAnswers(matchingAnswers);
         }
 
         var existingAnswer = attempt.Answers.FirstOrDefault(a => a.QuestionId == dto.QuestionId);
@@ -302,7 +317,7 @@ public class QuizRepository: IQuizRepository
                 QuestionId = dto.QuestionId,
                 SelectedOptionId = dto.SelectedOptionId,
                 SelectedOptionIds = dto.SelectedOptionIds,
-                MatchingAnswers = dto.MatchingAnswers,
+                MatchingAnswers = matchingAnswers,
                 TextResponse = dto.TextResponse
             };
             _dbContext.Set<QuizAttemptAnswer>().Add(existingAnswer);
@@ -311,7 +326,7 @@ public class QuizRepository: IQuizRepository
         {
             existingAnswer.SelectedOptionId = dto.SelectedOptionId;
             existingAnswer.SelectedOptionIds = dto.SelectedOptionIds;
-            existingAnswer.MatchingAnswers = dto.MatchingAnswers;
+            existingAnswer.MatchingAnswers = matchingAnswers;
             existingAnswer.TextResponse = dto.TextResponse;
         }
 

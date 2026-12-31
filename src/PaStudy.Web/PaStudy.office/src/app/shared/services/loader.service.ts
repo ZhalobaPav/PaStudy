@@ -6,14 +6,13 @@ export class LoaderService {
   private busyRequestCount = signal<number>(0);
 
   busy() {
-    this.busyRequestCount.update((count) => count++);
+    this.busyRequestCount.update((count) => count + 1);
     this.spinner.show();
   }
 
   idle() {
-    this.busyRequestCount.update((count) => count--);
-    if (this.busyRequestCount() <= 0) {
-      this.busyRequestCount.set(0);
+    this.busyRequestCount.update((count) => Math.max(0, count - 1));
+    if (this.busyRequestCount() === 0) {
       this.spinner.hide();
     }
   }

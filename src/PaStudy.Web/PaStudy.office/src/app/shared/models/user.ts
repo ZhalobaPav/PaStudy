@@ -7,12 +7,12 @@ export interface User {
   firstName: string;
   lastName: string;
   middleName: string;
-  dateOfBirth: Date;
-  email: string;
+  dateOfBirth: Date | null;
+  email: string | null;
   avatar?: string;
   roles?: any[];
   permissions?: any[];
   role: UserRole;
   groupId: number;
-  phoneNumber: string;
+  phoneNumber: string | null;
 }

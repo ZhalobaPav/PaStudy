@@ -28,6 +28,15 @@
             ></ng-container>
           </div>
         }
+        @if (paged() && hasNextPage) {
+          <button
+            type="button"
+            class="mx-auto my-3 block px-4 py-2 text-blue-600 hover:underline"
+            (click)="emitFetch(true)"
+          >
+            Показати ще
+          </button>
+        }
       </app-scroll-view>
     }
   </div>

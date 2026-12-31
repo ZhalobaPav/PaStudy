@@ -5,6 +5,7 @@ using PaStudy.Core.Interfaces.Repository;
 
 namespace PaStudy.NotificationService.Consumers;
 
+// ARCH-DEVIATION AD-23: should rely on Contracts messages, not Core repositories.
 public class SubmissionGradedConsumer : IConsumer<SubmissionGradedEvent>
 {
     private readonly INotificationRepository _notificationRepository;

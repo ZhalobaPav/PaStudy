@@ -5,6 +5,7 @@ using PaStudy.Core.Interfaces.Repository;
 
 namespace PaStudy.Core.Interfaces.Service;
 
+// ARCH-DEVIATION AD-20: implementation belongs in Core/Services.
 public class QuizSubmissionService: IQuizSubmissionService
 {
     private readonly IQuestionAnswerFactory _answerFactory;

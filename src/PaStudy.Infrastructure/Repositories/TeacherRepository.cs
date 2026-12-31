@@ -51,7 +51,7 @@ public class TeacherRepository : ITeacherRepository
                 FirstName = x.teacher.FirstName,
                 LastName = x.teacher.LastName,
                 MiddleName = x.teacher.MiddleName,
-                Group = new GroupDto()
+                Group = x.teacher.GroupOfCurator == null ? null : new GroupDto()
                 {
                     Id = x.teacher.GroupOfCurator.Id,
                     GroupNumber = x.teacher.GroupOfCurator.GroupNumber,
@@ -64,6 +64,7 @@ public class TeacherRepository : ITeacherRepository
             }).ToImmutableArrayAsync(cancellationToken);
         return teachers;
     }
+    // ARCH-DEVIATION AD-14: business checks belong in a Core service.
     public async Task<Teacher> CreateTeacherAsync(CreateTeacherDto teacherDto)
     {
         var teachers = _dbContext.Set<Teacher>();
@@ -102,6 +103,7 @@ public class TeacherRepository : ITeacherRepository
             .FirstOrDefaultAsync(t => t.Id == teacherId, ct);
     }
 
+    // ARCH-DEVIATION AD-14: business checks belong in a Core service.
     public bool IsTeacher(ClaimsPrincipal user)
     {
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -113,6 +115,12 @@ public class TeacherRepository : ITeacherRepository
         return isTeacher;
     }
 
+    public async Task<bool> TeachesCourseAsync(string userId, int courseId, CancellationToken ct = default)
+    {
+        return await _dbContext.Set<TeacherCourses>()
+            .AnyAsync(tc => tc.Teacher.UserId == userId && tc.CourseId == courseId, ct);
+    }
+
     public async Task<bool> CanTeacherManageCourse(int teacherId, int courseId)
     {
         var teacherCourses = _dbContext.Set<TeacherCourses>();
@@ -121,6 +129,7 @@ public class TeacherRepository : ITeacherRepository
             .AnyAsync(tc => tc.TeacherId == teacherId && tc.CourseId == courseId);
     }
 
+    // ARCH-DEVIATION AD-14: business checks belong in a Core service.
     public async Task<bool> CanUserManageCourse(ClaimsPrincipal user, int courseId)
     {
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);

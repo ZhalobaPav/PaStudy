@@ -24,6 +24,7 @@ public class StudentRepository: IStudentRepository
         _userManager = userManager;
     }
 
+    // ARCH-DEVIATION AD-14: business checks belong in a Core service.
     public async Task<Student> CreateStudentAsync(Student student)
     {
         var students = _context.Set<Student>();
@@ -107,6 +108,18 @@ public class StudentRepository: IStudentRepository
                 }
             }).ToImmutableArrayAsync(cancellationToken);
         return students;
+    }
+
+    public async Task<List<int>> GetIdsByEmailsAsync(IReadOnlyCollection<string> emails, CancellationToken ct = default)
+    {
+        return await _context.Set<Student>()
+            .Join(_context.Set<ApplicationUser>(),
+                student => student.UserId,
+                user => user.Id,
+                (student, user) => new { student.Id, user.Email })
+            .Where(x => emails.Contains(x.Email))
+            .Select(x => x.Id)
+            .ToListAsync(ct);
     }
 
     public async Task<Student?> GetByUserIdAsync(string userId, CancellationToken ct = default)
