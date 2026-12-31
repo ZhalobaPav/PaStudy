@@ -51,7 +51,7 @@ public class TeacherRepository : ITeacherRepository
                 FirstName = x.teacher.FirstName,
                 LastName = x.teacher.LastName,
                 MiddleName = x.teacher.MiddleName,
-                Group = new GroupDto()
+                Group = x.teacher.GroupOfCurator == null ? null : new GroupDto()
                 {
                     Id = x.teacher.GroupOfCurator.Id,
                     GroupNumber = x.teacher.GroupOfCurator.GroupNumber,

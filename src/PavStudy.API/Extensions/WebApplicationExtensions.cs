@@ -11,7 +11,6 @@ namespace PavStudy.API.Extensions
 
             return app.MapGroup
                 ($"/api/{groupName}")
-                .WithGroupName(groupName)
                 .WithTags(groupName);
         }
 

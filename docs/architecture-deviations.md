@@ -39,7 +39,7 @@
 ## Залежності
 
 **AD-01. Cloudinary у Core.** `CloudinaryService` і пакет `CloudinaryDotNet` лежать у Core, а `IImageService` оголошено в тому ж файлі.
-*Як має бути:* `IImageService` у `Core/Interfaces/Service`, клас і пакет в Infrastructure. Пакет `SixLabors.ImageSharp` у Core ніде не використовується, його можна прибрати.
+*Як має бути:* `IImageService` у `Core/Interfaces/Service`, клас і пакет в Infrastructure.
 
 **AD-02. `IFormFile` у Core.** Тип ASP.NET використовують `IFileService`, `FileService`, `IUploadFactory`, `UploadFactory`, `CreateAttachmentRequest` та `IAssignmentRepository.SaveFileAsync`.
 *Як має бути:* ендпоінт передає `Stream`, назву файлу і тип вмісту. `CreateAttachmentRequest` ніде не використовується, його можна видалити.
