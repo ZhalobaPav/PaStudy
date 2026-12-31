@@ -485,3 +485,6 @@ $RECYCLE.BIN/
 
 # uploads should be ignored 
 wwwroot/uploads/*
+
+# Backend coverage report
+/coverage-report/
