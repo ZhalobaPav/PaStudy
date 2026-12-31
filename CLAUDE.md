@@ -10,6 +10,7 @@ Learning platform: Angular 17 + ASP.NET Core (.NET 10) + MSSQL.
 - `docs/architecture.md`: the approved backend architecture.
 - `docs/architecture-deviations.md`: where the code still departs from it.
 - `docs/frontend-issues.md`: known frontend problems (`FE-XX`) and the order of fixing.
+- `docs/backend-issues.md`: known backend problems (`BE-XX`) and the order of fixing.
 - `docs/domain.md`: roles, access, quizzes, points and progress. Read it before changing these rules and update it together with the code.
 - `docs/decisions/`: why things are the way they are. Check the list in its `README.md` before proposing a different approach.
 - `docs/design/`: page mockups, rules in its `README.md`.
