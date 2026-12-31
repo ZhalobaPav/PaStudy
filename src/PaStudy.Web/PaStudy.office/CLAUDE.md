@@ -51,6 +51,7 @@ npm test -- --watch=false --browsers=ChromeHeadless
 
 ## Стилі та доступність
 
+- Вигляд бери з макета сторінки в `docs/design/` (у корені репозиторію), а не з наявних стилів. `preview.html` не читай, він великий.
 - Розмітка й відступи на Tailwind. Складні елементи (діалог, таблиця, дата) з Angular Material. SCSS лише для того, чого не зробити утилітами.
 - Клікабельне це `button` або `a`, а не `div`. Поля мають `label`, кнопки-іконки мають `aria-label`.
 - HTML із редактора показуй лише через `[innerHTML]`, без `bypassSecurityTrustHtml`.
